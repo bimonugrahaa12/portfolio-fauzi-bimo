@@ -1,41 +1,62 @@
+import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { Services } from './components/Services';
-import { Projects } from './components/Projects';
-import { BasketballCommunity } from './components/BasketballCommunity';
-import { ConsultationForm } from './components/ConsultationForm';
-import { Testimonials } from './components/Testimonials';
+import { AboutMe } from './components/AboutMe';
+import { ShowcaseCards } from './components/ShowcaseCards';
+import { JourneyTimeline } from './components/JourneyTimeline';
+import { ConsultationBanner } from './components/ConsultationBanner';
+import { LatestWorks } from './components/LatestWorks';
+import { InsightsBlog } from './components/InsightsBlog';
 import { Footer } from './components/Footer';
+import { BookingModal } from './components/BookingModal';
 
 export function App() {
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [bookingTab, setBookingTab] = useState<'consultation' | 'basketball'>('consultation');
+
+  const handleOpenBooking = (type: 'consultation' | 'basketball' = 'consultation') => {
+    setBookingTab(type);
+    setBookingModalOpen(true);
+  };
+
   return (
-    <div className="min-h-screen bg-[#08090D] text-slate-100 flex flex-col selection:bg-cyan-500 selection:text-white">
-      {/* Top Floating Navbar */}
-      <Navbar />
+    <div className="min-h-screen bg-[#F7F7F8] text-[#111111] flex flex-col selection:bg-[#111111] selection:text-white">
+      {/* Top Floating Minimalist Navbar */}
+      <Navbar onOpenBooking={handleOpenBooking} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections strictly matching wolfpixel Dribbble aesthetic */}
       <main className="flex-grow">
-        {/* Hero Section with Wolfpixel Visual Dribbble Styling */}
-        <Hero />
+        {/* Hero Section: +200 / +50 counters, huge "Hello", subtitle, portrait cutout */}
+        <Hero onOpenBooking={handleOpenBooking} />
 
-        {/* 3 Core Pillars: Perizinan & Nonperizinan, Fasilitasi Investasi, Konsultasi */}
-        <Services />
+        {/* About Me Section: Bento grid, 120% metric, avatar card, experience highlights */}
+        <AboutMe onOpenBooking={handleOpenBooking} />
 
-        {/* Web Development Portfolio for Investment Promotion */}
-        <Projects />
+        {/* Featured Showcase: 3 warm beige minimal cards */}
+        <ShowcaseCards onSelectProject={() => handleOpenBooking('consultation')} />
 
-        {/* Basketball Community: Basket Rabu Bahagia (The Forum Sports Hub Bintaro) */}
-        <BasketballCommunity />
+        {/* Explore My Journey: Timeline rows + featured 3-image preview card */}
+        <JourneyTimeline onOpenBooking={handleOpenBooking} />
 
-        {/* Supabase-integrated Consultation & Public Service Booking Form */}
-        <ConsultationForm />
+        {/* Exclusive Consultation Banner (Dark Container) */}
+        <ConsultationBanner onOpenBooking={() => handleOpenBooking('consultation')} />
 
-        {/* Testimonials from UMKM and Community */}
-        <Testimonials />
+        {/* Latest Works: 3-column portfolio grid */}
+        <LatestWorks onOpenBooking={() => handleOpenBooking('consultation')} />
+
+        {/* Design Insights & Trends: 3-column editorial cards */}
+        <InsightsBlog />
       </main>
 
-      {/* Footer with Office Info, Instagram, and GitHub Links */}
-      <Footer />
+      {/* Dark Footer with "Got a Vision?", giant email header & social links */}
+      <Footer onOpenBooking={handleOpenBooking} />
+
+      {/* Interactive Supabase Consultation & Basketball RSVP Modal */}
+      <BookingModal
+        isOpen={bookingModalOpen}
+        onClose={() => setBookingModalOpen(false)}
+        initialTab={bookingTab}
+      />
     </div>
   );
 }

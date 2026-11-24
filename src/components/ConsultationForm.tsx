@@ -18,7 +18,7 @@ export const ConsultationForm: React.FC = () => {
     email: '',
     businessName: '',
     serviceType: 'NIB_OSS',
-    preferredDate: new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0],
+    preferredDate: '',
     notes: ''
   });
 

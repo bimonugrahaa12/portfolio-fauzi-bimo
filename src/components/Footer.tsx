@@ -1,144 +1,96 @@
-import { 
-  MapPin, 
-  Flame, 
-  ArrowUp, 
-  ShieldCheck 
-} from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { InstagramIcon, GithubIcon } from './Icons';
 
-export const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+interface FooterProps {
+  onOpenBooking: (type?: 'consultation' | 'basketball') => void;
+}
 
+export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
-    <footer className="bg-[#050608] border-t border-white/10 text-slate-400 text-xs pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-          
-          {/* Identity & Bio */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 p-0.5">
-                <div className="w-full h-full bg-[#090A0F] rounded-[10px] flex items-center justify-center font-bold text-white text-xs">
-                  FB
-                </div>
-              </div>
-              <div>
-                <div className="font-bold text-sm text-white">Fauzi Bimo Nugroho</div>
-                <div className="text-[11px] text-emerald-400">ASN UP PMPTSP Kelurahan Bintaro</div>
-              </div>
-            </div>
+    <footer className="bg-[#0E0F12] text-white pt-24 pb-12 border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        {/* Call-to-action Section inside Footer (Got a Vision?) */}
+        <div className="text-center max-w-2xl mx-auto space-y-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white font-display">
+            Got a Vision? Let's Bring It to Life!
+          </h2>
 
-            <p className="text-slate-400 leading-relaxed text-xs">
-              Aparatur Sipil Negara di Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP) Provinsi DKI Jakarta. Mengabdi di UP PMPTSP Kelurahan Bintaro, Kota Administrasi Jakarta Selatan. Melayani perizinan terpadu, fasilitasi promosi investasi daerah, dan Ketua Komunitas Basket Rabu Bahagia.
-            </p>
+          <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
+            Siap bersinergi untuk kemudahan berusaha di Jakarta Selatan, asistensi legalitas izin usaha terpadu, atau bermain bersama di Basket Rabu Bahagia.
+          </p>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href="https://instagram.com/bimonugrahaa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-[#121622] border border-white/10 hover:border-pink-500/40 text-slate-300 hover:text-pink-400 transition-all flex items-center gap-2"
-              >
-                <InstagramIcon className="w-4 h-4" />
-                <span className="text-[11px] font-semibold">@bimonugrahaa</span>
-              </a>
-
-              <a
-                href="https://github.com/bimonugrahaa12"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl bg-[#121622] border border-white/10 hover:border-white/30 text-slate-300 hover:text-white transition-all flex items-center gap-2"
-              >
-                <GithubIcon className="w-4 h-4" />
-                <span className="text-[11px] font-semibold">bimonugrahaa12</span>
-              </a>
-            </div>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => onOpenBooking('consultation')}
+              className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-3 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 transition-all text-xs sm:text-sm font-semibold shadow-lg hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>Let's Talk</span>
+              <span className="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-4 h-4 text-white" />
+              </span>
+            </button>
           </div>
-
-          {/* Quick Navigation Links */}
-          <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Navigasi Utama</h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a href="#beranda" className="hover:text-cyan-400 transition-colors">Beranda & Profil</a>
-              </li>
-              <li>
-                <a href="#layanan" className="hover:text-cyan-400 transition-colors">Pelayanan Perizinan & NIB</a>
-              </li>
-              <li>
-                <a href="#investasi" className="hover:text-cyan-400 transition-colors">Fasilitasi Promosi Investasi</a>
-              </li>
-              <li>
-                <a href="#portofolio-web" className="hover:text-cyan-400 transition-colors">Portofolio Web Bintaro</a>
-              </li>
-              <li>
-                <a href="#basket-rabu-bahagia" className="hover:text-orange-400 transition-colors">Komunitas Basket Rabu Bahagia</a>
-              </li>
-              <li>
-                <a href="#konsultasi" className="hover:text-cyan-400 transition-colors">Jadwal Konsultasi Online</a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Location & Sports Hub */}
-          <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Lokasi & Komunitas</h4>
-            
-            <div className="space-y-2.5 text-xs text-slate-400">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Lokasi Dinas:</strong> UP PMPTSP Kelurahan Bintaro, Jl. Bintaro Permai No. 1, Pesanggrahan, Jakarta Selatan.
-                </span>
-              </div>
-
-              <div className="flex items-start gap-2">
-                <Flame className="w-3.5 h-3.5 text-orange-400 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Homecourt Basket:</strong> The Forum Sports Hub Bintaro, Jakarta Selatan (Rabu 20:00 WIB).
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={scrollToTop}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141824] hover:bg-[#1E2436] text-slate-300 hover:text-white transition-all text-[11px]"
-              >
-                <ArrowUp className="w-3 h-3" />
-                <span>Kembali ke Atas</span>
-              </button>
-            </div>
-          </div>
-
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-          <div>
-            &copy; {new Date().getFullYear()} Fauzi Bimo Nugroho. All rights reserved.
+        {/* Huge Email Header (Exact Dribbble signature element) */}
+        <div className="text-center pt-8 border-t border-white/10">
+          <a
+            href="mailto:fauzibimon@gmail.com"
+            className="inline-block text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-neutral-300 hover:text-white transition-colors font-display select-all"
+          >
+            fauzibimon@gmail.com
+          </a>
+        </div>
+
+        {/* Navigation & Office Links */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-white/10 text-xs text-neutral-400">
+          {/* Nav links */}
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a href="#home" className="hover:text-white transition-colors">Home</a>
+            <a href="#about" className="hover:text-white transition-colors">About Me</a>
+            <a href="#showcase" className="hover:text-white transition-colors">Showcase</a>
+            <a href="#journey" className="hover:text-white transition-colors">Journey</a>
+            <a href="#works" className="hover:text-white transition-colors">Latest Works</a>
+            <a href="#articles" className="hover:text-white transition-colors">Articles</a>
           </div>
+
+          {/* Social icons */}
           <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              Satu Pintu Jakarta Selatan
-            </span>
-            <span>•</span>
-            <span>Database: Supabase</span>
-            <span>•</span>
-            <a 
-              href="https://github.com/bimonugrahaa12" 
-              target="_blank" 
+            <a
+              href="https://instagram.com/bimonugrahaa"
+              target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white"
+              aria-label="Instagram Fauzi Bimo Nugroho"
+              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-neutral-300 hover:text-white"
             >
-              GitHub @bimonugrahaa12
+              <InstagramIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://github.com/bimonugrahaa12"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub bimonugrahaa12"
+              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-neutral-300 hover:text-white"
+            >
+              <GithubIcon className="w-4 h-4" />
             </a>
           </div>
         </div>
+
+        {/* Bottom Copyright */}
+        <div className="pt-4 text-center text-[11px] text-neutral-500">
+          <p>
+            © 2026 Fauzi Bimo Nugroho. ASN DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kelurahan Bintaro) & Ketua Basket Rabu Bahagia.
+          </p>
+          <p className="mt-1 text-neutral-600">
+            Design inspired by wolfpixel Dribbble aesthetic.
+          </p>
+        </div>
+
       </div>
     </footer>
   );

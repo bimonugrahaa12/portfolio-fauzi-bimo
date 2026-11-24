@@ -1,0 +1,84 @@
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
+
+interface ShowcaseCardsProps {
+  onSelectProject?: (title: string) => void;
+}
+
+export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject }) => {
+  const showcaseItems = [
+    {
+      id: 'showcase-1',
+      title: 'Sistem Informasi Pelayanan Terpadu',
+      year: '2024',
+      category: 'Inovasi DPMPTSP',
+      subtitle: 'Digitalisasi verifikasi izin & konsultasi daring kelurahan',
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=700',
+      bgColor: 'bg-[#EDE7DE]', // Warm beige like Dribbble shot
+    },
+    {
+      id: 'showcase-2',
+      title: 'Portal Peta Potensi Investasi Bintaro',
+      year: '2024',
+      category: 'Fasilitasi Investasi',
+      subtitle: 'Katalog peluang penanaman modal & profil UMKM Jakarta Selatan',
+      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=700',
+      bgColor: 'bg-[#E5E5EB]', // Warm soft stone
+    },
+    {
+      id: 'showcase-3',
+      title: 'Komunitas Basket Rabu Bahagia',
+      year: '2024',
+      category: 'Sports & Society',
+      subtitle: 'The Forum Sports Hub Bintaro — platform silaturahmi & kebugaran',
+      image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
+      bgColor: 'bg-[#ECE8E2]', // Minimalist sandy hue
+    },
+  ];
+
+  return (
+    <section id="showcase" className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {showcaseItems.map((item, idx) => (
+          <div
+            key={item.id}
+            onClick={() => onSelectProject?.(item.title)}
+            className="group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-all duration-500 hover:-translate-y-1.5 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-xl bg-white border border-black/[0.05]"
+          >
+            {/* Visual Container with warm beige backdrop */}
+            <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-3`}>
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
+              />
+
+              {/* Floating circular action button (↗) */}
+              <div
+                className={`absolute ${
+                  idx === 1
+                    ? 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
+                    : 'bottom-4 right-4'
+                } w-11 h-11 rounded-full bg-[#111111]/90 text-white flex items-center justify-center backdrop-blur-sm shadow-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#000000]`}
+              >
+                <ArrowUpRight className="w-5 h-5 text-white" />
+              </div>
+            </div>
+
+            {/* Bottom Card Meta (Exact Dribbble layout) */}
+            <div className="px-1 pt-1 pb-2 flex items-baseline justify-between gap-2">
+              <div>
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 group-hover:text-black transition-colors">
+                  {item.title} <span className="text-neutral-400 font-normal">— {item.year}</span>
+                </h3>
+                <p className="text-xs text-neutral-500 mt-0.5 line-clamp-1">
+                  {item.subtitle}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
