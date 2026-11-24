@@ -40,8 +40,10 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject })
       year: '2024',
       category: t('showcaseCat2'),
       subtitle: t('showcaseSub2'),
-      image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=700',
-      bgColor: 'bg-[#E5E5EB] dark:bg-[#1A1C24]',
+      image: '/images/oss-portal.jpg',
+      bgColor: 'bg-[#F2EFE9] dark:bg-[#1E1B18]',
+      url: 'https://oss.go.id',
+      badge: 'oss.go.id',
     },
     {
       id: 'showcase-3',

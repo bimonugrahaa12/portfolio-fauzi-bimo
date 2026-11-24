@@ -48,9 +48,10 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
       year: '2024',
       category: 'Investasi Daerah',
       description: t('worksItem2Desc'),
-      image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=700',
-      tag: 'GIS & Data Analytics',
+      image: '/images/oss-portal.jpg',
+      tag: 'oss.go.id',
       bgTone: 'bg-[#F3EFE6] dark:bg-[#25221B]',
+      url: 'https://oss.go.id',
     },
     {
       id: 'work-3',
