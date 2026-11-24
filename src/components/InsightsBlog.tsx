@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export const InsightsBlog: React.FC = () => {
   const articles = [
@@ -34,30 +35,42 @@ export const InsightsBlog: React.FC = () => {
 
   return (
     <section id="articles" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06]">
-      <div className="space-y-3 mb-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6 }}
+        className="space-y-3 mb-12"
+      >
         <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400">
           * Blog
         </span>
         <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 font-display">
           Design Insights & Trends
         </h2>
-      </div>
+      </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        {articles.map((item) => (
-          <article
+        {articles.map((item, idx) => (
+          <motion.article
             key={item.id}
-            className="group cursor-pointer rounded-3xl overflow-hidden bg-white border border-black/[0.06] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5"
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -6, scale: 1.015 }}
+            whileTap={{ scale: 0.98 }}
+            className="group cursor-pointer rounded-3xl overflow-hidden bg-white border border-black/[0.06] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] hover:shadow-2xl transition-all duration-300"
           >
             <div>
-              {/* Image Thumbnail */}
+              {/* Image Thumbnail with zoom */}
               <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-100 mb-4 relative">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />
-                <span className="absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-neutral-800">
+                <span className="absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-neutral-800 shadow-sm">
                   {item.tag}
                 </span>
               </div>
@@ -81,12 +94,15 @@ export const InsightsBlog: React.FC = () => {
 
             {/* Read Article Link */}
             <div className="pt-4 mt-4 border-t border-black/[0.04] flex items-center justify-between text-xs font-medium text-neutral-800">
-              <span>Baca Selengkapnya</span>
-              <span className="w-7 h-7 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center transition-colors">
+              <span className="group-hover:text-black font-semibold transition-colors">Baca Selengkapnya</span>
+              <motion.span
+                whileHover={{ scale: 1.15, rotate: 45 }}
+                className="w-7 h-7 rounded-full bg-neutral-100 group-hover:bg-[#111111] group-hover:text-white flex items-center justify-center transition-colors"
+              >
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </span>
+              </motion.span>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface JourneyTimelineProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
 }
 
 export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking }) => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(3); // Row 4 expanded by default as in Dribbble mockup
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(3); // Row 4 featured by default
 
   const experiences = [
     {
@@ -35,7 +36,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
       period: '2023 — Sekarang',
       role: 'Community Lead & Sports Coordinator',
       tags: ['Sports Arena', 'Event & Liga'],
-      isFeatured: true, // Expanded 3-image card like Dribbble shot!
+      isFeatured: true,
       images: [
         'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=400',
         'https://images.unsplash.com/photo-1519766304817-4f37bda74a29?auto=format&fit=crop&q=80&w=400',
@@ -56,8 +57,14 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
     <section id="journey" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
-        {/* Left Column: Heading & Description */}
-        <div className="lg:col-span-5 space-y-6">
+        {/* Left Column: Heading & Description with scroll entry */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 space-y-6"
+        >
           <div className="space-y-3">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400">
               * Experience
@@ -72,31 +79,36 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
           </p>
 
           <div className="pt-2">
-            <a
+            <motion.a
               href="#konsultasi"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.96 }}
               onClick={(e) => {
                 e.preventDefault();
                 onOpenBooking('consultation');
               }}
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-neutral-300 text-neutral-900 hover:bg-neutral-50 transition-all text-xs font-medium shadow-xs"
+              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-neutral-300 text-neutral-900 hover:bg-neutral-50 transition-colors text-xs font-medium shadow-xs"
             >
               <span>Unduh Profil & Portofolio Lengkap</span>
               <ArrowUpRight className="w-4 h-4 text-neutral-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Right Column: Timeline Rows */}
+        {/* Right Column: Timeline Rows with accordion physics */}
         <div className="lg:col-span-7 space-y-4">
           {experiences.map((exp, idx) => {
             const isExpanded = expandedIndex === idx;
 
             if (exp.isFeatured) {
-              // Featured row with 3 image thumbnails (exact Dribbble shot style)
               return (
-                <div
+                <motion.div
                   key={exp.company}
-                  className="rounded-3xl bg-neutral-100/80 border border-black/[0.06] p-5 sm:p-6 space-y-4 transition-all"
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.6, delay: idx * 0.08 }}
+                  className="rounded-3xl bg-neutral-100/90 border border-black/[0.06] p-5 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -117,16 +129,20 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     </div>
                   </div>
 
-                  {/* 3 Photos Grid */}
+                  {/* 3 Photos Grid with hover interactions */}
                   <div className="grid grid-cols-3 gap-2.5 pt-1">
                     {exp.images?.map((imgUrl, i) => (
-                      <div key={i} className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200">
+                      <motion.div
+                        key={i}
+                        whileHover={{ scale: 1.05 }}
+                        className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200 cursor-pointer shadow-inner"
+                      >
                         <img
                           src={imgUrl}
                           alt="The Forum Bintaro"
                           className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
                         />
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
 
@@ -136,25 +152,30 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       {exp.details}
                     </p>
 
-                    <button
+                    <motion.button
                       type="button"
+                      whileHover={{ scale: 1.15, rotate: 45 }}
+                      whileTap={{ scale: 0.9 }}
                       onClick={() => onOpenBooking('basketball')}
-                      className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+                      className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 shadow-md hover:bg-black transition-colors"
                       title="Lihat detail komunitas"
                     >
                       <ArrowUpRight className="w-4 h-4 text-white" />
-                    </button>
+                    </motion.button>
                   </div>
-                </div>
+                </motion.div>
               );
             }
 
-            // Normal timeline row
             return (
-              <div
+              <motion.div
                 key={exp.company}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
                 onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] bg-white hover:bg-neutral-50/70 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)]"
+                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] bg-white hover:bg-neutral-50/80 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
@@ -178,13 +199,23 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   </div>
                 </div>
 
-                {/* Optional expanded detail */}
-                {isExpanded && (
-                  <p className="text-xs text-neutral-600 leading-relaxed pt-3 mt-3 border-t border-black/[0.04]">
-                    {exp.details}
-                  </p>
-                )}
-              </div>
+                {/* Animated Accordion Expansion with AnimatePresence */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden"
+                    >
+                      <p className="text-xs text-neutral-600 leading-relaxed pt-3 mt-3 border-t border-black/[0.04]">
+                        {exp.details}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
         </div>
