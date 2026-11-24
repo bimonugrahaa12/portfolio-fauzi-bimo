@@ -1,40 +1,42 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useApp } from '../context';
 
 interface JourneyTimelineProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
 }
 
 export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking }) => {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(3); // Row 4 featured by default
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(3);
+  const { t } = useApp();
 
   const experiences = [
     {
       company: 'UP PMPTSP Kelurahan Bintaro, Jakarta Selatan',
-      period: 'Februari 2021 — Sekarang',
-      role: 'Pengelola Pelayanan Perizinan & Non-Perizinan Terpadu',
+      period: t('journeyRow1Period'),
+      role: t('journeyRow1Role'),
       tags: ['DPMPTSP', 'Pelayanan Publik'],
       details: 'Memimpin loket pelayanan terpadu, pemrosesan izin usaha berbasis risiko (OSS-RBA), perizinan tata ruang dan non-perizinan, serta pendampingan langsung warga masyarakat dan pelaku usaha Bintaro.',
     },
     {
       company: 'DPMPTSP Provinsi DKI Jakarta (Pusat & Wilayah)',
-      period: 'Maret 2018 — Februari 2021',
-      role: 'Analis Fasilitasi & Promosi Investasi Daerah',
+      period: t('journeyRow2Period'),
+      role: t('journeyRow2Role'),
       tags: ['Investasi Daerah', 'Regulasi OSS'],
       details: 'Menyusun kajian potensi investasi sektoral, fasilitasi kendala penanaman modal (debottlenecking), serta penyusunan materi promosi investasi daerah berbasis platform web.',
     },
     {
       company: 'Komunitas Basket Rabu Bahagia',
-      period: 'Februari 2022 — Sekarang',
-      role: 'Founder & Head of Community Sports Organizer',
+      period: t('journeyRow3Period'),
+      role: t('journeyRow3Role'),
       tags: ['The Forum Bintaro', 'Komunitas'],
       details: 'Menginisiasi wadah olahraga basket mingguan rutin setiap Rabu malam di The Forum Sports Hub Bintaro, menyatukan 150+ anggota, turnamen internal, dan sinergi wirausaha lokal.',
     },
     {
-      company: 'The Forum Sports Hub Bintaro — Arena Event & Liga',
+      company: t('journeyRow4Title'),
       period: '2023 — Sekarang',
-      role: 'Community Lead & Sports Coordinator',
+      role: t('journeyRow4Role'),
       tags: ['Sports Arena', 'Event & Liga'],
       isFeatured: true,
       images: [
@@ -42,19 +44,19 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
         'https://images.unsplash.com/photo-1519766304817-4f37bda74a29?auto=format&fit=crop&q=80&w=400',
         'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=400',
       ],
-      details: 'Mengkoordinasikan pertandingan rutin, latihan terstruktur, mini-tournament, dan program kebersamaan di lapangan indoor The Forum Bintaro, menciptakan lingkungan positif dan sehat.',
+      details: t('journeyRow4Desc'),
     },
     {
-      company: 'Klinik Konsultasi Legalitas & NIB UMKM Bintaro',
-      period: 'Januari 2020 — Sekarang',
-      role: 'Fasilitator & Konsultan Legalitas Usaha Mikro',
+      company: t('journeyRow5Title'),
+      period: t('journeyRow5Period'),
+      role: t('journeyRow5Role'),
       tags: ['UMKM Bintaro', 'Legalitas NIB'],
       details: 'Program proaktif jemput bola perizinan untuk membantu pedagang, pengusaha kuliner, dan wirausaha kreatif di Bintaro mendapatkan legalitas usaha lengkap secara cuma-cuma.',
     },
   ];
 
   return (
-    <section id="journey" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06]">
+    <section id="journey" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
         {/* Left Column: Heading & Description with scroll entry */}
@@ -66,16 +68,16 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
           className="lg:col-span-5 space-y-6"
         >
           <div className="space-y-3">
-            <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400">
-              * Experience
+            <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
+              {t('journeyBadge')}
             </span>
-            <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 font-display">
-              Explore My Journey
+            <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+              {t('journeyTitle')}
             </h2>
           </div>
 
-          <p className="text-base text-neutral-600 leading-relaxed">
-            Perjalanan dedikasi sebagai aparatur sipil negara di bidang perizinan, fasilitasi iklim investasi di Jakarta Selatan, serta inisiator komunitas olahraga yang aktif di The Forum Bintaro.
+          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors">
+            {t('journeyDesc')}
           </p>
 
           <div className="pt-2">
@@ -87,10 +89,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                 e.preventDefault();
                 onOpenBooking('consultation');
               }}
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white border border-neutral-300 text-neutral-900 hover:bg-neutral-50 transition-colors text-xs font-medium shadow-xs"
+              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs font-medium shadow-xs"
             >
-              <span>Unduh Profil & Portofolio Lengkap</span>
-              <ArrowUpRight className="w-4 h-4 text-neutral-700 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <span>{t('journeyDownload')}</span>
+              <ArrowUpRight className="w-4 h-4 text-neutral-700 dark:text-neutral-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </motion.a>
           </div>
         </motion.div>
@@ -108,22 +110,22 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.6, delay: idx * 0.08 }}
-                  className="rounded-3xl bg-neutral-100/90 border border-black/[0.06] p-5 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
+                  className="rounded-3xl bg-neutral-100/90 dark:bg-[#181A22] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-semibold text-neutral-900">
+                      <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
                         {exp.company}
                       </h3>
-                      <div className="text-xs text-neutral-500 mt-0.5">
+                      <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                         {exp.role} · {exp.period}
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      {exp.tags.map((t) => (
-                        <span key={t} className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-900 text-white">
-                          {t}
+                      {exp.tags.map((tTag) => (
+                        <span key={tTag} className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black">
+                          {tTag}
                         </span>
                       ))}
                     </div>
@@ -135,7 +137,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       <motion.div
                         key={i}
                         whileHover={{ scale: 1.05 }}
-                        className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200 cursor-pointer shadow-inner"
+                        className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 cursor-pointer shadow-inner"
                       >
                         <img
                           src={imgUrl}
@@ -148,7 +150,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
 
                   {/* Description & Circular Action */}
                   <div className="flex items-center justify-between pt-2 gap-4">
-                    <p className="text-xs text-neutral-600 leading-relaxed max-w-lg">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-lg">
                       {exp.details}
                     </p>
 
@@ -157,10 +159,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       whileHover={{ scale: 1.15, rotate: 45 }}
                       whileTap={{ scale: 0.9 }}
                       onClick={() => onOpenBooking('basketball')}
-                      className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0 shadow-md hover:bg-black transition-colors"
+                      className="w-10 h-10 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-md hover:bg-black dark:hover:bg-neutral-100 transition-colors"
                       title="Lihat detail komunitas"
                     >
-                      <ArrowUpRight className="w-4 h-4 text-white" />
+                      <ArrowUpRight className="w-4 h-4 text-white dark:text-black" />
                     </motion.button>
                   </div>
                 </motion.div>
@@ -175,15 +177,15 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] bg-white hover:bg-neutral-50/80 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
+                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] dark:border-white/[0.08] bg-white dark:bg-[#14151B] hover:bg-neutral-50/80 dark:hover:bg-neutral-800/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900">
+                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white">
                       {exp.company}
                     </h3>
-                    <div className="text-xs text-neutral-500 mt-0.5">
-                      {exp.period} · <span className="text-neutral-700 font-medium">{exp.role}</span>
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                      {exp.period} · <span className="text-neutral-700 dark:text-neutral-300 font-medium">{exp.role}</span>
                     </div>
                   </div>
 
@@ -191,7 +193,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600 border border-black/[0.04]"
+                        className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-black/[0.04] dark:border-white/[0.06]"
                       >
                         {tag}
                       </span>
@@ -209,7 +211,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-xs text-neutral-600 leading-relaxed pt-3 mt-3 border-t border-black/[0.04]">
+                      <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed pt-3 mt-3 border-t border-black/[0.04] dark:border-white/[0.06]">
                         {exp.details}
                       </p>
                     </motion.div>

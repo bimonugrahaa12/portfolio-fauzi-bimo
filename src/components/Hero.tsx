@@ -1,12 +1,15 @@
 import React from 'react';
 import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useApp } from '../context';
 
 interface HeroProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
+  const { t } = useApp();
+
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
     const target = document.getElementById('about');
@@ -24,9 +27,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           opacity: [0.35, 0.5, 0.35],
         }}
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-20 right-10 w-[500px] h-[500px] bg-gradient-to-b from-neutral-200/50 via-neutral-100/30 to-transparent blur-[120px] pointer-events-none rounded-full"
+        className="absolute top-20 right-10 w-[500px] h-[500px] bg-gradient-to-b from-neutral-200/50 dark:from-white/[0.05] via-neutral-100/30 dark:via-neutral-900/10 to-transparent blur-[120px] pointer-events-none rounded-full"
       />
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-stone-200/40 to-transparent blur-[100px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-stone-200/40 dark:from-neutral-800/20 to-transparent blur-[100px] pointer-events-none rounded-full" />
 
       {/* Main Grid: Left Typography & Counters | Right Portrait Cutout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-grow">
@@ -41,11 +44,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 font-display">
-                +200
+              <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+                {t('heroMetricClients')}
               </div>
-              <div className="text-[11px] sm:text-xs text-neutral-500 font-medium tracking-wide mt-1">
-                Happy Clients & Mitra
+              <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium tracking-wide mt-1">
+                {t('heroLabelClients')}
               </div>
             </motion.div>
 
@@ -54,11 +57,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 font-display">
-                +50
+              <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+                {t('heroMetricProjects')}
               </div>
-              <div className="text-[11px] sm:text-xs text-neutral-500 font-medium tracking-wide mt-1">
-                Inisiatif & Layanan Digital
+              <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium tracking-wide mt-1">
+                {t('heroLabelProjects')}
               </div>
             </motion.div>
           </div>
@@ -69,18 +72,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               initial={{ y: 70, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-7xl sm:text-8xl md:text-9xl lg:text-[130px] font-normal tracking-tight text-neutral-900 leading-none select-none font-display cursor-default hover:tracking-normal transition-all duration-500"
+              className="text-7xl sm:text-8xl md:text-9xl lg:text-[130px] font-normal tracking-tight text-neutral-900 dark:text-white leading-none select-none font-display cursor-default hover:tracking-normal transition-all duration-500"
             >
-              Hello
+              {t('heroGreeting')}
             </motion.h1>
             
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-base sm:text-lg md:text-xl text-neutral-600 font-normal leading-relaxed max-w-xl"
+              className="text-base sm:text-lg md:text-xl text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed max-w-xl transition-colors"
             >
-              — I'm <span className="font-semibold text-neutral-900">Fauzi Bimo Nugroho</span>, ASN di DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kelurahan Bintaro, Jakarta Selatan) & Founder of <span className="text-neutral-900 font-medium">Basket Rabu Bahagia</span>.
+              {t('heroBioPrefix')}
+              <span className="font-semibold text-neutral-900 dark:text-white">{t('heroBioName')}</span>
+              {t('heroBioRole')}
+              <span className="text-neutral-900 dark:text-white font-medium">{t('heroBioCommunity')}</span>.
             </motion.p>
           </div>
 
@@ -96,11 +102,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => onOpenBooking('consultation')}
-              className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#111111] text-white hover:bg-neutral-800 transition-colors text-xs sm:text-sm font-medium shadow-md shadow-black/10"
+              className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs sm:text-sm font-semibold shadow-md shadow-black/10 dark:shadow-none"
             >
-              <span>Konsultasi Perizinan Online</span>
-              <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="w-4 h-4 text-white" />
+              <span>{t('heroCtaConsult')}</span>
+              <span className="w-7 h-7 rounded-full bg-white/15 dark:bg-black/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900" />
               </span>
             </motion.button>
 
@@ -109,15 +115,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => onOpenBooking('basketball')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-neutral-300/80 text-neutral-800 hover:bg-neutral-50 hover:border-neutral-400 transition-colors text-xs sm:text-sm font-medium shadow-xs"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300/80 dark:border-white/10 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs sm:text-sm font-medium shadow-xs"
             >
-              <span>Join Basket Rabu Bahagia</span>
+              <span>{t('heroCtaBasket')}</span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
             </motion.button>
           </motion.div>
         </div>
 
-        {/* Right Column: Monochrome Portrait Cutout with Gentle Floating Physics */}
+        {/* Right Column: Monochrome Portrait Cutout */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -125,16 +131,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="relative w-full max-w-[380px] sm:max-w-[430px] lg:max-w-none"
           >
-            
             {/* Ambient card frame with soft floating animation */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
-              className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-neutral-200/50 via-neutral-100/40 to-transparent p-2 border border-black/[0.04] shadow-sm hover:shadow-xl transition-shadow"
+              className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-neutral-200/50 dark:from-white/10 via-neutral-100/40 dark:via-white/[0.04] to-transparent p-2 border border-black/[0.04] dark:border-white/[0.08] shadow-sm hover:shadow-2xl transition-all"
             >
-              
               {/* Image Container */}
-              <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 aspect-[4/5] flex items-end justify-center shadow-inner group">
+              <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 dark:bg-neutral-800 aspect-[4/5] flex items-end justify-center shadow-inner group">
                 <img
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800"
                   alt="Fauzi Bimo Nugroho"
@@ -146,18 +150,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 />
 
                 {/* Subtle soft gradient fade at bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
 
-                {/* Floating micro-badge inside image with hover reaction */}
+                {/* Floating micro-badge inside image */}
                 <motion.div
                   whileHover={{ scale: 1.02 }}
-                  className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3 border border-white/40 shadow-lg flex items-center justify-between"
+                  className="absolute bottom-4 left-4 right-4 bg-white/95 dark:bg-[#14151B]/95 backdrop-blur-md rounded-2xl p-3 border border-white/40 dark:border-white/10 shadow-lg flex items-center justify-between"
                 >
                   <div>
-                    <div className="text-xs font-bold text-neutral-900">UP PMPTSP Kel. Bintaro</div>
-                    <div className="text-[10px] text-neutral-500">Jakarta Selatan, DKI Jakarta</div>
+                    <div className="text-xs font-bold text-neutral-900 dark:text-white">{t('heroLocationTitle')}</div>
+                    <div className="text-[10px] text-neutral-500 dark:text-neutral-400">{t('heroLocationSubtitle')}</div>
                   </div>
-                  <div className="w-7 h-7 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                  <div className="w-7 h-7 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                 </motion.div>
@@ -168,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
-              className="absolute -top-3 -right-3 w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-400 text-xs select-none"
+              className="absolute -top-3 -right-3 w-8 h-8 rounded-full border border-neutral-300 dark:border-neutral-700 flex items-center justify-center text-neutral-400 text-xs select-none"
             >
               ✦
             </motion.div>
@@ -181,30 +185,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.6 }}
-        className="pt-10 flex items-center justify-between border-t border-black/[0.06] mt-12 text-xs text-neutral-500 font-medium"
+        className="pt-10 flex items-center justify-between border-t border-black/[0.06] dark:border-white/[0.08] mt-12 text-xs text-neutral-500 dark:text-neutral-400 font-medium transition-colors"
       >
         <motion.a
           href="#about"
           onClick={scrollToAbout}
           whileHover={{ x: 3 }}
-          className="inline-flex items-center gap-2 hover:text-neutral-900 transition-colors group cursor-pointer"
+          className="inline-flex items-center gap-2 hover:text-neutral-900 dark:hover:text-white transition-colors group cursor-pointer"
         >
-          <span>Scroll Down</span>
+          <span>{t('heroScrollDown')}</span>
           <motion.span
             animate={{ y: [0, 4, 0] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-            className="w-5 h-5 rounded-full border border-neutral-300 flex items-center justify-center group-hover:border-neutral-900 transition-colors"
+            className="w-5 h-5 rounded-full border border-neutral-300 dark:border-neutral-700 flex items-center justify-center group-hover:border-neutral-900 dark:group-hover:border-white transition-colors"
           >
-            <ArrowDown className="w-3 h-3 text-neutral-600 group-hover:text-neutral-900" />
+            <ArrowDown className="w-3 h-3 text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-white" />
           </motion.span>
         </motion.a>
 
-        <div className="hidden sm:flex items-center gap-6 text-[11px] text-neutral-400">
-          <span>Pelayanan Perizinan Terpadu</span>
+        <div className="hidden sm:flex items-center gap-6 text-[11px] text-neutral-400 dark:text-neutral-500">
+          <span>{t('heroPill1')}</span>
           <span>•</span>
-          <span>Fasilitasi Investasi</span>
+          <span>{t('heroPill2')}</span>
           <span>•</span>
-          <span>The Forum Sports Hub</span>
+          <span>{t('heroPill3')}</span>
         </div>
       </motion.div>
     </section>

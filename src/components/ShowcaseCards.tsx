@@ -1,39 +1,42 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useApp } from '../context';
 
 interface ShowcaseCardsProps {
   onSelectProject?: (title: string) => void;
 }
 
 export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject }) => {
+  const { t } = useApp();
+
   const showcaseItems = [
     {
       id: 'showcase-1',
-      title: 'Sistem Informasi Pelayanan Terpadu',
+      title: t('showcaseTitle1'),
       year: '2024',
-      category: 'Inovasi DPMPTSP',
-      subtitle: 'Digitalisasi verifikasi izin & konsultasi daring kelurahan',
+      category: t('showcaseCat1'),
+      subtitle: t('showcaseSub1'),
       image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=700',
-      bgColor: 'bg-[#EDE7DE]',
+      bgColor: 'bg-[#EDE7DE] dark:bg-[#1D1E26]',
     },
     {
       id: 'showcase-2',
-      title: 'Portal Peta Potensi Investasi Bintaro',
+      title: t('showcaseTitle2'),
       year: '2024',
-      category: 'Fasilitasi Investasi',
-      subtitle: 'Katalog peluang penanaman modal & profil UMKM Jakarta Selatan',
+      category: t('showcaseCat2'),
+      subtitle: t('showcaseSub2'),
       image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=700',
-      bgColor: 'bg-[#E5E5EB]',
+      bgColor: 'bg-[#E5E5EB] dark:bg-[#1A1C24]',
     },
     {
       id: 'showcase-3',
-      title: 'Komunitas Basket Rabu Bahagia',
+      title: t('showcaseTitle3'),
       year: '2024',
-      category: 'Sports & Society',
-      subtitle: 'The Forum Sports Hub Bintaro — platform silaturahmi & kebugaran',
+      category: t('showcaseCat3'),
+      subtitle: t('showcaseSub3'),
       image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
-      bgColor: 'bg-[#ECE8E2]',
+      bgColor: 'bg-[#ECE8E2] dark:bg-[#20222B]',
     },
   ];
 
@@ -50,17 +53,17 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject })
             whileHover={{ y: -6, scale: 1.015 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onSelectProject?.(item.title)}
-            className="group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-2xl bg-white border border-black/[0.05]"
+            className="group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] bg-white dark:bg-[#14151B] border border-black/[0.05] dark:border-white/[0.08]"
           >
-            {/* Visual Container with warm beige backdrop */}
-            <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-3`}>
+            {/* Visual Container */}
+            <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-3 transition-colors`}>
               <img
                 src={item.image}
                 alt={item.title}
                 className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-108"
               />
 
-              {/* Floating circular action button (↗) with magnetic spring interaction */}
+              {/* Floating circular action button (↗) */}
               <motion.div
                 whileHover={{ scale: 1.15, rotate: 45 }}
                 whileTap={{ scale: 0.9 }}
@@ -68,19 +71,19 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject })
                   idx === 1
                     ? 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
                     : 'bottom-4 right-4'
-                } w-11 h-11 rounded-full bg-[#111111]/90 text-white flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000]`}
+                } w-11 h-11 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white`}
               >
-                <ArrowUpRight className="w-5 h-5 text-white" />
+                <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
               </motion.div>
             </div>
 
             {/* Bottom Card Meta */}
             <div className="px-1 pt-1 pb-2 flex items-baseline justify-between gap-2">
               <div>
-                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 group-hover:text-black transition-colors">
-                  {item.title} <span className="text-neutral-400 font-normal">— {item.year}</span>
+                <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
+                  {item.title} <span className="text-neutral-400 dark:text-neutral-500 font-normal">— {item.year}</span>
                 </h3>
-                <p className="text-xs text-neutral-500 mt-0.5 line-clamp-1">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">
                   {item.subtitle}
                 </p>
               </div>

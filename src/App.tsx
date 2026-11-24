@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AppProvider } from './context/AppContext';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ClickEffect } from './components/ClickEffect';
 import { Navbar } from './components/Navbar';
@@ -12,7 +13,7 @@ import { InsightsBlog } from './components/InsightsBlog';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 
-export function App() {
+function AppContent() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [bookingTab, setBookingTab] = useState<'consultation' | 'basketball'>('consultation');
 
@@ -22,50 +23,58 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F8] text-[#111111] flex flex-col selection:bg-[#111111] selection:text-white relative">
-      {/* Scroll Progress Bar at the top of the viewport */}
+    <div className="min-h-screen bg-[#F7F7F8] dark:bg-[#0A0B0E] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative transition-colors duration-300">
+      {/* Scroll Progress Bar with dark mode support */}
       <ScrollProgress />
 
-      {/* Global Click Ripple Effect on every click */}
+      {/* Global Click Ripple Effect with dark mode support */}
       <ClickEffect />
 
-      {/* Top Floating Minimalist Navbar with active pill & spring physics */}
+      {/* Top Floating Minimalist Navbar with Language & Theme toggles */}
       <Navbar onOpenBooking={handleOpenBooking} />
 
-      {/* Main Content Sections with scroll reveals and micro-interactions */}
+      {/* Main Content Sections with bilingual and dark mode support */}
       <main className="flex-grow">
-        {/* Hero Section: +200 / +50 counters, huge "Hello", subtitle, floating portrait */}
+        {/* Hero Section */}
         <Hero onOpenBooking={handleOpenBooking} />
 
-        {/* About Me Section: Bento grid, 120% metric, avatar card, animated arrow SVG */}
+        {/* About Me Section */}
         <AboutMe onOpenBooking={handleOpenBooking} />
 
-        {/* Featured Showcase: 3 warm beige minimal cards with magnetic hover */}
+        {/* Featured Showcase Cards */}
         <ShowcaseCards onSelectProject={() => handleOpenBooking('consultation')} />
 
-        {/* Explore My Journey: Timeline rows with animated accordion expansion */}
+        {/* Explore My Journey */}
         <JourneyTimeline onOpenBooking={handleOpenBooking} />
 
-        {/* Exclusive Consultation Banner with glowing backdrop & spring button */}
+        {/* Exclusive Consultation Banner */}
         <ConsultationBanner onOpenBooking={() => handleOpenBooking('consultation')} />
 
-        {/* Latest Works: 3-column portfolio grid with animated sliding filter pills */}
+        {/* Latest Works */}
         <LatestWorks onOpenBooking={() => handleOpenBooking('consultation')} />
 
-        {/* Design Insights & Trends: 3-column editorial cards with hover zoom */}
+        {/* Design Insights & Trends */}
         <InsightsBlog />
       </main>
 
-      {/* Dark Footer with "Got a Vision?", copyable email feedback & social links */}
+      {/* Dark Footer with copyable email & social links */}
       <Footer onOpenBooking={handleOpenBooking} />
 
-      {/* Interactive Supabase Consultation & Basketball RSVP Modal with spring entrance */}
+      {/* Interactive Supabase Consultation & Basketball RSVP Modal */}
       <BookingModal
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         initialTab={bookingTab}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <AppProvider>
+      <AppContent />
+    </AppProvider>
   );
 }
 

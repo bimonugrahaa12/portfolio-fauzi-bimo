@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useApp } from '../context';
 import { InstagramIcon, GithubIcon } from './Icons';
 
 interface FooterProps {
@@ -9,6 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   const [copied, setCopied] = useState(false);
+  const { t } = useApp();
   const email = 'fauzibimon@gmail.com';
 
   const handleCopyEmail = (e: React.MouseEvent) => {
@@ -19,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <footer className="bg-[#0E0F12] text-white pt-24 pb-12 border-t border-white/5 relative overflow-hidden">
+    <footer className="bg-[#0E0F12] dark:bg-[#07080A] text-white pt-24 pb-12 border-t border-white/5 relative overflow-hidden transition-colors">
       {/* Background soft glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-white/[0.02] blur-[100px] pointer-events-none rounded-full" />
 
@@ -34,11 +36,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           className="text-center max-w-2xl mx-auto space-y-6"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-white font-display">
-            Got a Vision? Let's Bring It to Life!
+            {t('footerCtaTitle')}
           </h2>
 
           <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
-            Siap bersinergi untuk kemudahan berusaha di Jakarta Selatan, asistensi legalitas izin usaha terpadu, atau bermain bersama di Basket Rabu Bahagia.
+            {t('footerCtaDesc')}
           </p>
 
           <div className="pt-2">
@@ -49,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               onClick={() => onOpenBooking('consultation')}
               className="group inline-flex items-center gap-3 pl-6 pr-2.5 py-3 rounded-full bg-white text-neutral-900 hover:bg-neutral-100 transition-colors text-xs sm:text-sm font-semibold shadow-lg"
             >
-              <span>Let's Talk</span>
+              <span>{t('footerCtaBtn')}</span>
               <span className="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="w-4 h-4 text-white" />
               </span>
@@ -74,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               whileTap={{ scale: 0.9 }}
               onClick={handleCopyEmail}
               className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white transition-colors"
-              title="Salin alamat email"
+              title={t('footerCopyTitle')}
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </motion.button>
@@ -88,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 exit={{ opacity: 0, y: -5 }}
                 className="text-xs text-emerald-400 font-medium mt-2"
               >
-                ✓ Email disalin ke clipboard!
+                {t('footerCopyToast')}
               </motion.span>
             )}
           </AnimatePresence>
@@ -98,12 +100,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-6 border-t border-white/10 text-xs text-neutral-400">
           {/* Nav links */}
           <div className="flex flex-wrap items-center justify-center gap-6">
-            <a href="#home" className="hover:text-white transition-colors">Home</a>
-            <a href="#about" className="hover:text-white transition-colors">About Me</a>
-            <a href="#showcase" className="hover:text-white transition-colors">Showcase</a>
-            <a href="#journey" className="hover:text-white transition-colors">Journey</a>
-            <a href="#works" className="hover:text-white transition-colors">Latest Works</a>
-            <a href="#articles" className="hover:text-white transition-colors">Articles</a>
+            <a href="#home" className="hover:text-white transition-colors">{t('navHome')}</a>
+            <a href="#about" className="hover:text-white transition-colors">{t('navAbout')}</a>
+            <a href="#showcase" className="hover:text-white transition-colors">{t('navShowcase')}</a>
+            <a href="#journey" className="hover:text-white transition-colors">{t('navJourney')}</a>
+            <a href="#works" className="hover:text-white transition-colors">{t('navWorks')}</a>
+            <a href="#articles" className="hover:text-white transition-colors">{t('navArticles')}</a>
           </div>
 
           {/* Social icons */}
@@ -137,10 +139,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         {/* Bottom Copyright */}
         <div className="pt-4 text-center text-[11px] text-neutral-500">
           <p>
-            © 2026 Fauzi Bimo Nugroho. ASN DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kelurahan Bintaro) & Ketua Basket Rabu Bahagia.
+            {t('footerCopyright')}
           </p>
           <p className="mt-1 text-neutral-600">
-            Design inspired by wolfpixel Dribbble aesthetic.
+            {t('footerInspiration')}
           </p>
         </div>
 

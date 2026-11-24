@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useApp } from '../context';
 
 interface LatestWorksProps {
   onOpenBooking?: () => void;
@@ -8,37 +9,45 @@ interface LatestWorksProps {
 
 export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const { t } = useApp();
+
+  const filterTabs = [
+    { key: 'All', label: t('worksFilterAll') },
+    { key: 'Perizinan & Digital', label: t('worksFilterLicensing') },
+    { key: 'Investasi Daerah', label: t('worksFilterInvest') },
+    { key: 'Komunitas Olahraga', label: t('worksFilterSports') },
+  ];
 
   const projects = [
     {
       id: 'work-1',
-      title: 'Sistem Verifikasi & Antrean Digital',
+      title: t('worksItem1Title'),
       year: '2024',
       category: 'Perizinan & Digital',
-      description: 'Platform antrean digital dan unggah berkas perizinan untuk mempercepat verifikasi dokumen di UP PMPTSP Kelurahan Bintaro.',
+      description: t('worksItem1Desc'),
       image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=700',
       tag: 'UI/UX & Web Portal',
-      bgTone: 'bg-[#E5ECEC]',
+      bgTone: 'bg-[#E5ECEC] dark:bg-[#1A2222]',
     },
     {
       id: 'work-2',
-      title: 'Peta Potensi Investasi Bintaro',
+      title: t('worksItem2Title'),
       year: '2024',
       category: 'Investasi Daerah',
-      description: 'Dashboard interaktif pemetaan lokasi strategis, demografi konsumen, dan sektor potensial penanaman modal di Jakarta Selatan.',
+      description: t('worksItem2Desc'),
       image: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&q=80&w=700',
       tag: 'GIS & Data Analytics',
-      bgTone: 'bg-[#F3EFE6]',
+      bgTone: 'bg-[#F3EFE6] dark:bg-[#25221B]',
     },
     {
       id: 'work-3',
-      title: 'Basket Rabu Bahagia Hub',
+      title: t('worksItem3Title'),
       year: '2024',
       category: 'Komunitas Olahraga',
-      description: 'Website resmi jadwal mingguan, statistik laga mini-turnamen, dan registrasi anggota The Forum Sports Hub Bintaro.',
+      description: t('worksItem3Desc'),
       image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
       tag: 'Community Platform',
-      bgTone: 'bg-[#ECE8F0]',
+      bgTone: 'bg-[#ECE8F0] dark:bg-[#221D28]',
     },
   ];
 
@@ -47,7 +56,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
     : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="works" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06]">
+    <section id="works" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
       {/* Header with Title and Category Filters */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -57,35 +66,37 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
         className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
       >
         <div className="space-y-3">
-          <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400">
-            * Portfolio
+          <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
+            {t('worksBadge')}
           </span>
-          <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 font-display">
-            Latest Works
+          <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+            {t('worksTitle')}
           </h2>
         </div>
 
         {/* Filter Tabs with Shared Layout Pill Animation */}
-        <div className="flex flex-wrap items-center gap-2 p-1 bg-neutral-100/70 rounded-full border border-black/[0.04]">
-          {['All', 'Perizinan & Digital', 'Investasi Daerah', 'Komunitas Olahraga'].map((filter) => (
+        <div className="flex flex-wrap items-center gap-2 p-1 bg-neutral-100/70 dark:bg-[#181A22] rounded-full border border-black/[0.04] dark:border-white/[0.06]">
+          {filterTabs.map((tab) => (
             <motion.button
-              key={filter}
+              key={tab.key}
               type="button"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => setActiveFilter(tab.key)}
               className={`relative px-4 py-2 rounded-full text-xs font-medium transition-colors ${
-                activeFilter === filter ? 'text-white' : 'text-neutral-600 hover:text-black'
+                activeFilter === tab.key 
+                  ? 'text-white dark:text-neutral-900' 
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
               }`}
             >
-              {activeFilter === filter && (
+              {activeFilter === tab.key && (
                 <motion.div
                   layoutId="active-work-filter"
-                  className="absolute inset-0 bg-neutral-900 rounded-full shadow-sm"
+                  className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-full shadow-sm"
                   transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                 />
               )}
-              <span className="relative z-10">{filter}</span>
+              <span className="relative z-10">{tab.label}</span>
             </motion.button>
           ))}
         </div>
@@ -105,10 +116,10 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
               whileHover={{ y: -6, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
               onClick={onOpenBooking}
-              className="group cursor-pointer rounded-3xl overflow-hidden bg-white border border-black/[0.06] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] hover:shadow-2xl transition-all duration-300"
+              className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
             >
               {/* Visual Header */}
-              <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-5 flex items-center justify-center p-3`}>
+              <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-5 flex items-center justify-center p-3 transition-colors`}>
                 <img
                   src={work.image}
                   alt={work.title}
@@ -119,22 +130,22 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                 <motion.div
                   whileHover={{ scale: 1.15, rotate: 45 }}
                   whileTap={{ scale: 0.9 }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 text-white flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000]"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white"
                 >
-                  <ArrowUpRight className="w-5 h-5 text-white" />
+                  <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
                 </motion.div>
               </div>
 
               {/* Title & Info */}
               <div className="px-1 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-neutral-400">
+                <div className="flex items-center justify-between text-xs text-neutral-400 dark:text-neutral-500">
                   <span>{work.tag}</span>
                   <span>{work.year}</span>
                 </div>
-                <h3 className="text-base font-semibold text-neutral-900 group-hover:text-black transition-colors">
+                <h3 className="text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
                   {work.title}
                 </h3>
-                <p className="text-xs text-neutral-500 leading-relaxed line-clamp-2">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2">
                   {work.description}
                 </p>
               </div>

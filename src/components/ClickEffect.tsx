@@ -12,9 +12,8 @@ export const ClickEffect: React.FC = () => {
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
-      // Don't spawn if clicked inside input or textarea to avoid interference
       const target = e.target as HTMLElement;
-      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') return;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return;
 
       const newRipple = {
         id: Date.now() + Math.random(),
@@ -49,7 +48,7 @@ export const ClickEffect: React.FC = () => {
               width: 28,
               height: 28,
             }}
-            className="rounded-full border border-neutral-900/40 bg-neutral-900/10"
+            className="rounded-full border border-neutral-900/40 dark:border-white/40 bg-neutral-900/10 dark:bg-white/10"
           />
         ))}
       </AnimatePresence>
