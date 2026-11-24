@@ -54,7 +54,7 @@ function AppContent() {
         <LatestWorks onOpenBooking={() => handleOpenBooking('consultation')} />
 
         {/* Design Insights & Trends */}
-        <InsightsBlog />
+        <InsightsBlog onOpenBooking={handleOpenBooking} />
       </main>
 
       {/* Dark Footer with copyable email & social links */}
