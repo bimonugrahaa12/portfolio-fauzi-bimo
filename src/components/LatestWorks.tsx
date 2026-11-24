@@ -7,6 +7,18 @@ interface LatestWorksProps {
   onOpenBooking?: () => void;
 }
 
+interface WorkItem {
+  id: string;
+  title: string;
+  year: string;
+  category: string;
+  description: string;
+  image: string;
+  tag: string;
+  bgTone: string;
+  url?: string;
+}
+
 export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   const [activeFilter, setActiveFilter] = useState('All');
   const { t } = useApp();
@@ -18,16 +30,17 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
     { key: 'Komunitas Olahraga', label: t('worksFilterSports') },
   ];
 
-  const projects = [
+  const projects: WorkItem[] = [
     {
       id: 'work-1',
       title: t('worksItem1Title'),
       year: '2024',
       category: 'Perizinan & Digital',
       description: t('worksItem1Desc'),
-      image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=700',
-      tag: 'UI/UX & Web Portal',
+      image: '/images/jakevo-portal.jpg',
+      tag: 'jakevo.jakarta.go.id',
       bgTone: 'bg-[#E5ECEC] dark:bg-[#1A2222]',
+      url: 'https://jakevo.jakarta.go.id',
     },
     {
       id: 'work-2',
@@ -50,6 +63,14 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
       bgTone: 'bg-[#ECE8F0] dark:bg-[#221D28]',
     },
   ];
+
+  const handleWorkClick = (work: WorkItem) => {
+    if (work.url) {
+      window.open(work.url, '_blank', 'noopener,noreferrer');
+    } else {
+      onOpenBooking?.();
+    }
+  };
 
   const filteredProjects = activeFilter === 'All' 
     ? projects 
@@ -115,7 +136,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
               transition={{ duration: 0.4 }}
               whileHover={{ y: -6, scale: 1.015 }}
               whileTap={{ scale: 0.98 }}
-              onClick={onOpenBooking}
+              onClick={() => handleWorkClick(work)}
               className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
             >
               {/* Visual Header */}
@@ -123,14 +144,22 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                 <img
                   src={work.image}
                   alt={work.title}
-                  className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-108"
+                  className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-108"
                 />
+
+                {/* Verified Domain Badge if present */}
+                {work.url && (
+                  <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[11px] font-medium tracking-wide flex items-center gap-2 shadow-lg border border-white/10 z-10">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>{work.tag}</span>
+                  </div>
+                )}
 
                 {/* Circular Action Button with magnetic rotation */}
                 <motion.div
                   whileHover={{ scale: 1.15, rotate: 45 }}
                   whileTap={{ scale: 0.9 }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white z-10"
                 >
                   <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
                 </motion.div>
