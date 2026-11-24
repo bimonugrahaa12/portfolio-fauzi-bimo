@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Menu, X, Sun, Moon, Globe } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import { isSupabaseConfigured } from '../lib/supabase';
@@ -12,7 +12,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('#home');
-  const { language, toggleLanguage, theme, toggleTheme, t } = useApp();
+  const { language, setLanguage, theme, toggleTheme, t } = useApp();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               href="#home"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 group"
+              className="flex items-center gap-2.5 group cursor-pointer"
             >
               <div className="w-9 h-9 rounded-xl bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm tracking-tight shadow-sm transition-colors">
                 <span>FB</span>
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             </motion.a>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1 bg-white/80 dark:bg-[#14151B]/80 border border-black/[0.06] dark:border-white/[0.08] p-1.5 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-none backdrop-blur-sm">
+            <nav className="hidden lg:flex items-center gap-1 bg-white/80 dark:bg-[#14151B]/80 border border-black/[0.06] dark:border-white/[0.08] p-1.5 rounded-full shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-none backdrop-blur-sm">
               {navLinks.map((link) => (
                 <motion.a
                   key={link.label}
@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   onClick={() => setActiveLink(link.href)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors ${
+                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
                     activeLink === link.href 
                       ? 'text-black dark:text-white' 
                       : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white'
@@ -92,29 +92,59 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               ))}
             </nav>
 
-            {/* Actions: Language Switcher, Dark Mode Switcher, and CTA Button */}
+            {/* Actions: Dual-Pill Language Switcher, Dark Mode Switcher, and CTA Button */}
             <div className="hidden sm:flex items-center gap-2.5">
-              {/* Language Switcher Button */}
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.94 }}
-                onClick={toggleLanguage}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-xs font-semibold text-neutral-700 dark:text-neutral-200 border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors"
-                title={language === 'id' ? 'Beralih ke Bahasa Inggris (Switch to English)' : 'Switch to Indonesian (Beralih ke Bahasa Indonesia)'}
-              >
-                <Globe className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
-                <span className="uppercase tracking-wider text-[11px] font-bold">{language}</span>
-              </motion.button>
+              {/* Dual-Pill Language Switcher (ID | EN) */}
+              <div className="flex items-center p-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] border border-black/[0.06] dark:border-white/[0.08] text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('id')}
+                  className={`relative px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                    language === 'id'
+                      ? 'text-white dark:text-neutral-900 font-extrabold'
+                      : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  title="Bahasa Indonesia"
+                >
+                  {language === 'id' && (
+                    <motion.div
+                      layoutId="active-lang-pill"
+                      className="absolute inset-0 bg-[#111111] dark:bg-white rounded-full shadow-xs"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10">ID</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`relative px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                    language === 'en'
+                      ? 'text-white dark:text-neutral-900 font-extrabold'
+                      : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+                  }`}
+                  title="English"
+                >
+                  {language === 'en' && (
+                    <motion.div
+                      layoutId="active-lang-pill"
+                      className="absolute inset-0 bg-[#111111] dark:bg-white rounded-full shadow-xs"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10">EN</span>
+                </button>
+              </div>
 
               {/* Dark Mode Toggle Button */}
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.06 }}
+                whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92, rotate: 180 }}
                 onClick={toggleTheme}
-                className="w-8 h-8 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center text-neutral-700 dark:text-neutral-200 border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors"
-                title={theme === 'dark' ? 'Ganti ke Mode Terang (Light Mode)' : 'Ganti ke Mode Gelap (Dark Mode)'}
+                className="w-8 h-8 rounded-full bg-black/[0.04] dark:bg-white/[0.08] flex items-center justify-center text-neutral-700 dark:text-neutral-200 border border-black/[0.06] dark:border-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] transition-colors cursor-pointer"
+                title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
                 {theme === 'dark' ? (
                   <Sun className="w-4 h-4 text-amber-400" />
@@ -135,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => onOpenBooking('consultation')}
-                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-semibold shadow-sm ml-1"
+                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-semibold shadow-sm ml-1 cursor-pointer"
               >
                 <span>{t('navLetsChat')}</span>
                 <span className="w-6 h-6 rounded-full bg-white/15 dark:bg-black/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -144,32 +174,41 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               </motion.button>
             </div>
 
-            {/* Mobile Actions: Language, Theme, & Hamburger */}
-            <div className="flex md:hidden items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleLanguage}
-                className="px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-[11px] font-bold uppercase text-neutral-800 dark:text-white"
-              >
-                {language}
-              </button>
+            {/* Mobile Actions: Language Dual Pill, Theme Toggle, & Hamburger */}
+            <div className="flex sm:hidden items-center gap-1.5">
+              <div className="flex items-center p-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-[10px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('id')}
+                  className={`px-2 py-0.5 rounded-full ${language === 'id' ? 'bg-[#111111] dark:bg-white text-white dark:text-black' : 'text-neutral-500'}`}
+                >
+                  ID
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`px-2 py-0.5 rounded-full ${language === 'en' ? 'bg-[#111111] dark:bg-white text-white dark:text-black' : 'text-neutral-500'}`}
+                >
+                  EN
+                </button>
+              </div>
 
               <button
                 type="button"
                 onClick={toggleTheme}
                 className="p-1.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-neutral-800 dark:text-white"
               >
-                {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
+                {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
               </button>
 
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-white"
+                className="p-1.5 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-white"
                 aria-label="Toggle menu"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </motion.button>
             </div>
           </div>

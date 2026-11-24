@@ -11,7 +11,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   const [copied, setCopied] = useState(false);
   const { t } = useApp();
-  const email = 'fauzibimon@gmail.com';
+  const email = 'bimonugroho.12jan@gmail.com';
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 relative z-10">
         
-        {/* Call-to-action Section inside Footer (Got a Vision?) */}
+        {/* Call-to-action Section inside Footer */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -59,13 +59,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </div>
         </motion.div>
 
-        {/* Huge Email Header with Click-to-Copy Feedback */}
+        {/* Clean Luxury Email Capsule with Click-to-Copy */}
         <div className="text-center pt-8 border-t border-white/10 flex flex-col items-center">
-          <div className="relative inline-flex items-center gap-3">
+          <div className="relative inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-6 sm:px-8 py-3.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-white/20 transition-all group">
             <motion.a
               href={`mailto:${email}`}
-              whileHover={{ scale: 1.02 }}
-              className="inline-block text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-neutral-300 hover:text-white transition-colors font-display select-all"
+              whileHover={{ scale: 1.01 }}
+              className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-light tracking-tight text-neutral-200 group-hover:text-white transition-colors font-display select-all"
             >
               {email}
             </motion.a>
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               whileHover={{ scale: 1.15 }}
               whileTap={{ scale: 0.9 }}
               onClick={handleCopyEmail}
-              className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white transition-colors"
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-neutral-300 hover:text-white flex items-center justify-center transition-all shrink-0 shadow-sm"
               title={t('footerCopyTitle')}
             >
               {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
-                className="text-xs text-emerald-400 font-medium mt-2"
+                className="text-xs text-emerald-400 font-medium mt-3"
               >
                 {t('footerCopyToast')}
               </motion.span>
