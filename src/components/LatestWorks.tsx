@@ -1,27 +1,19 @@
 import React, { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
+import { worksDetailData, type WorkDetailData } from '../data/works';
+import { WorkDetailModal } from './WorkDetailModal';
 
 interface LatestWorksProps {
   onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
 }
 
-interface WorkItem {
-  id: string;
-  title: string;
-  year: string;
-  category: string;
-  description: string;
-  image: string;
-  tag: string;
-  bgTone: string;
-  url?: string;
-}
-
 export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   const [activeFilter, setActiveFilter] = useState('All');
-  const { t } = useApp();
+  const [selectedWork, setSelectedWork] = useState<WorkDetailData | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const { language, t } = useApp();
 
   const filterTabs = [
     { key: 'All', label: t('worksFilterAll') },
@@ -30,54 +22,14 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
     { key: 'Komunitas Olahraga', label: t('worksFilterSports') },
   ];
 
-  const projects: WorkItem[] = [
-    {
-      id: 'work-1',
-      title: t('worksItem1Title'),
-      year: '2024',
-      category: 'Perizinan & Digital',
-      description: t('worksItem1Desc'),
-      image: '/images/jakevo-portal.jpg',
-      tag: 'jakevo.jakarta.go.id',
-      bgTone: 'bg-[#E5ECEC] dark:bg-[#1A2222]',
-      url: 'https://jakevo.jakarta.go.id',
-    },
-    {
-      id: 'work-2',
-      title: t('worksItem2Title'),
-      year: '2024',
-      category: 'Investasi Daerah',
-      description: t('worksItem2Desc'),
-      image: '/images/oss-portal.jpg',
-      tag: 'oss.go.id',
-      bgTone: 'bg-[#F3EFE6] dark:bg-[#25221B]',
-      url: 'https://oss.go.id',
-    },
-    {
-      id: 'work-3',
-      title: t('worksItem3Title'),
-      year: '2025',
-      category: 'Komunitas Olahraga',
-      description: t('worksItem3Desc'),
-      image: '/images/basket-court.jpg',
-      tag: 'FIBA 3x3 & The Forum Bintaro',
-      bgTone: 'bg-[#ECE8F0] dark:bg-[#221D28]',
-    },
-  ];
-
-  const handleWorkClick = (work: WorkItem) => {
-    if (work.url) {
-      window.open(work.url, '_blank', 'noopener,noreferrer');
-    } else if (work.id === 'work-3') {
-      onOpenBooking?.('basketball');
-    } else {
-      onOpenBooking?.('consultation');
-    }
+  const handleWorkClick = (work: WorkDetailData) => {
+    setSelectedWork(work);
+    setDetailOpen(true);
   };
 
   const filteredProjects = activeFilter === 'All' 
-    ? projects 
-    : projects.filter((p) => p.category === activeFilter);
+    ? worksDetailData 
+    : worksDetailData.filter((p) => p.category === activeFilter);
 
   return (
     <section id="works" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
@@ -129,62 +81,88 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
       {/* 3-Column Grid with layout animations */}
       <motion.div layout className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((work) => (
-            <motion.div
-              layout
-              key={work.id}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4 }}
-              whileHover={{ y: -6, scale: 1.015 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => handleWorkClick(work)}
-              className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
-            >
-              {/* Visual Header */}
-              <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-5 flex items-center justify-center p-3 transition-colors`}>
-                <img
-                  src={work.image}
-                  alt={work.title}
-                  className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-108"
-                />
+          {filteredProjects.map((work) => {
+            const title = language === 'en' ? work.title.en : work.title.id;
+            const shortDesc = language === 'en' ? work.shortDesc.en : work.shortDesc.id;
 
-                {/* Verified Domain Badge if present */}
-                {work.url && (
-                  <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[11px] font-medium tracking-wide flex items-center gap-2 shadow-lg border border-white/10 z-10">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>{work.tag}</span>
+            return (
+              <motion.div
+                layout
+                key={work.id}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.4 }}
+                whileHover={{ y: -6, scale: 1.015 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => handleWorkClick(work)}
+                className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
+              >
+                <div>
+                  {/* Visual Header */}
+                  <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-5 flex items-center justify-center p-3 transition-colors`}>
+                    <img
+                      src={work.image}
+                      alt={title}
+                      className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-108"
+                    />
+
+                    {/* Verified Domain Badge if present */}
+                    {work.externalUrl && (
+                      <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[11px] font-medium tracking-wide flex items-center gap-2 shadow-lg border border-white/10 z-10">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>{work.tag}</span>
+                      </div>
+                    )}
+
+                    {/* Circular Action Button with magnetic rotation */}
+                    <motion.div
+                      whileHover={{ scale: 1.15, rotate: 45 }}
+                      whileTap={{ scale: 0.9 }}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white z-10"
+                    >
+                      <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
+                    </motion.div>
                   </div>
-                )}
 
-                {/* Circular Action Button with magnetic rotation */}
-                <motion.div
-                  whileHover={{ scale: 1.15, rotate: 45 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white z-10"
-                >
-                  <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
-                </motion.div>
-              </div>
-
-              {/* Title & Info */}
-              <div className="px-1 space-y-1.5">
-                <div className="flex items-center justify-between text-xs text-neutral-400 dark:text-neutral-500">
-                  <span>{work.tag}</span>
-                  <span>{work.year}</span>
+                  {/* Title & Full Readable Info (no truncation) */}
+                  <div className="px-1 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-neutral-400 dark:text-neutral-500">
+                      <span>{work.tag}</span>
+                      <span>{work.year}</span>
+                    </div>
+                    <h3 className="text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
+                      {title}
+                    </h3>
+                    <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                      {shortDesc}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
-                  {work.title}
-                </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed line-clamp-2">
-                  {work.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+
+                {/* Explicit Detail Action Footer */}
+                <div className="pt-4 mt-4 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs font-medium text-neutral-800 dark:text-neutral-200 px-1">
+                  <span className="flex items-center gap-1.5 font-semibold group-hover:text-black dark:group-hover:text-white transition-colors">
+                    <FileText className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black dark:group-hover:text-white transition-colors" />
+                    <span>{t('worksReadDetail')}</span>
+                  </span>
+                  <span className="w-7 h-7 rounded-full bg-neutral-100 dark:bg-neutral-800 group-hover:bg-[#111111] dark:group-hover:bg-white text-neutral-800 dark:text-neutral-200 group-hover:text-white dark:group-hover:text-black flex items-center justify-center transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </motion.div>
+            );
+          })}
         </AnimatePresence>
       </motion.div>
+
+      {/* Interactive Work Description & Links Modal */}
+      <WorkDetailModal
+        work={selectedWork}
+        isOpen={detailOpen}
+        onClose={() => setDetailOpen(false)}
+        onOpenBooking={onOpenBooking}
+      />
     </section>
   );
 };
