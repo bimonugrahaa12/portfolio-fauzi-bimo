@@ -6,7 +6,7 @@ export const translations = {
     // Navbar
     navHome: 'Beranda',
     navAbout: 'Tentang Saya',
-    navShowcase: 'Karya Unggulan',
+    navShowcase: 'Prestasi',
     navJourney: 'Perjalanan',
     navWorks: 'Portofolio',
     navArticles: 'Panduan & Wawasan',
@@ -50,7 +50,16 @@ export const translations = {
     aboutExp2Title: 'Atlet FIBA 3x3 & Founder Basket Rabu Bahagia (The Forum Bintaro)',
     aboutExp2Desc: 'Terdaftar di play.fiba3x3.com (berlaga di Kapolri 3x3 Cup 2023 & 2025 serta Mandiri SSS 3x3 Indonesia bersama tim Slamdank INA) sekaligus memimpin 150+ anggota komunitas basket setiap Rabu malam di The Forum Sports Hub.',
 
-    // Showcase
+    // Achievements Showcase
+    achBadge: '* Prestasi & Penghargaan',
+    achTitle: 'Prestasi ASN & Bola Basket',
+    achSubtitle: 'Catatan capaian pengabdian sebagai Aparatur Sipil Negara DPMPTSP DKI Jakarta dan pencapaian kompetitif di dunia bola basket.',
+    achFilterAll: 'Semua',
+    achFilterAsn: 'Prestasi ASN',
+    achFilterBasket: 'Prestasi Basket',
+    achAddBtn: 'Tambah Prestasi',
+
+    // Showcase (Legacy / Fallback)
     showcaseTitle1: 'JAKEVO — Pelayanan Perizinan & Non-Perizinan',
     showcaseCat1: 'Portal Resmi DPMPTSP DKI Jakarta',
     showcaseSub1: 'jakevo.jakarta.go.id — Gerbang perizinan usaha, investasi, dan non-perizinan terpadu',
@@ -154,7 +163,7 @@ export const translations = {
     // Navbar
     navHome: 'Home',
     navAbout: 'About Me',
-    navShowcase: 'Showcase',
+    navShowcase: 'Achievements',
     navJourney: 'Journey',
     navWorks: 'Latest Works',
     navArticles: 'Guides & Insights',
@@ -198,7 +207,16 @@ export const translations = {
     aboutExp2Title: 'FIBA 3x3 Athlete & Founder of Basket Rabu Bahagia (The Forum Bintaro)',
     aboutExp2Desc: 'Registered at play.fiba3x3.com (competing in Kapolri 3x3 Cup 2023 & 2025 and Mandiri SSS 3x3 Indonesia with Slamdank INA) while uniting 150+ community members every Wednesday at 20:00 WIB.',
 
-    // Showcase
+    // Achievements Showcase
+    achBadge: '* Achievements & Honours',
+    achTitle: 'Civil Service & Basketball Achievements',
+    achSubtitle: 'Verified milestones from serving as a Civil Servant (ASN) at DPMPTSP DKI Jakarta alongside competitive basketball honours.',
+    achFilterAll: 'All',
+    achFilterAsn: 'Civil Service (ASN)',
+    achFilterBasket: 'Basketball',
+    achAddBtn: 'Add Achievement',
+
+    // Showcase (Legacy / Fallback)
     showcaseTitle1: 'JAKEVO — Licensing & Non-Licensing Portal',
     showcaseCat1: 'Official DPMPTSP DKI Jakarta Portal',
     showcaseSub1: 'jakevo.jakarta.go.id — Integrated civic licensing, business permits & investment gateway',
