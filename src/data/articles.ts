@@ -343,7 +343,7 @@ export const articlesData: ArticleData[] = [
     },
     date: '28 Feb 2024',
     readTime: '4 min read',
-    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=900',
+    image: '/images/basket-action.jpg',
     externalUrl: 'https://play.fiba3x3.com',
     ctaAction: 'basketball',
     externalLabel: {

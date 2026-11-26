@@ -41,9 +41,9 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
       tags: ['The Forum Bintaro', 'Event & Liga'],
       isFeatured: true,
       images: [
-        'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=400',
-        'https://images.unsplash.com/photo-1519766304817-4f37bda74a29?auto=format&fit=crop&q=80&w=400',
-        'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=400',
+        '/images/basket-court.jpg',
+        '/images/basket-action.jpg',
+        '/images/basket-hoop.jpg',
       ],
       details: t('journeyRow4Desc'),
     },
@@ -149,8 +149,8 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       >
                         <img
                           src={imgUrl}
-                          alt="The Forum Bintaro"
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                          alt="Basket Rabu Bahagia - The Forum Sports Hub Bintaro"
+                          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </motion.div>
                     ))}

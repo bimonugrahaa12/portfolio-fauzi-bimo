@@ -59,7 +59,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
       year: '2025',
       category: 'Komunitas Olahraga',
       description: t('worksItem3Desc'),
-      image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
+      image: '/images/basket-court.jpg',
       tag: 'FIBA 3x3 & The Forum Bintaro',
       bgTone: 'bg-[#ECE8F0] dark:bg-[#221D28]',
     },
