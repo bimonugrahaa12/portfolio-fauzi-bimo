@@ -8,6 +8,7 @@ import {
   type AchievementItem,
 } from '../data/achievements';
 import { AchievementDetailModal, AddAchievementModal } from './AchievementModal';
+import { FormattedText } from './FormattedText';
 
 const STORAGE_KEY = 'bimo_achievements_v1';
 
@@ -196,7 +197,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                       {title}
                     </h3>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                      {subtitle}
+                      <FormattedText text={subtitle} />
                     </p>
                   </div>
                 </div>

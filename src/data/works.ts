@@ -171,7 +171,7 @@ export const worksDetailData: WorkDetailData[] = [
       id: {
         subtitle: 'Rekam Jejak Atlet FIBA 3x3 Indonesia & Komunitas Olahraga Jakarta Selatan',
         overview: [
-          'Fauzi Bimo Nugroho merupakan atlet bola basket 3x3 aktif yang terdaftar resmi di direktori FIBA 3x3 (play.fiba3x3.com), dengan pengalaman berlaga di turnamen nasional bergengsi seperti Kapolri 3x3 Basketball Cup (2023 & 2025) dan Mandiri SSS 3x3 Indonesia Tournament bersama skuad Slamdank INA.',
+          'Fauzi Bimo Nugroho merupakan atlet bola basket 3x3 aktif yang terdaftar resmi di direktori FIBA 3x3 (play.fiba3x3.com), dengan pengalaman berlaga di turnamen nasional bergengsi seperti Kapolri 3x3 Basketball Cup (2023 & 2025) dan Mandiri SSS 3x3 Indonesia Tournament membela tim MI FAMILIA INA dan KONCOKU INA.',
           'Semangat sportivitas dari arena 3x3 tersebut disalurkan melalui kepemimpinannya sebagai Ketua komunitas Basket Rabu Bahagia di The Forum Sports Hub Bintaro — wadah latihan rutin, mini-turnamen, dan silaturahmi sehat bagi 150+ aparatur, pelaku usaha, dan warga sekitar.',
         ],
         roleTitle: 'Aktivitas & Jadwal Rutin Komunitas',
@@ -190,7 +190,7 @@ export const worksDetailData: WorkDetailData[] = [
       en: {
         subtitle: 'Official FIBA 3x3 Basketball Athlete & South Jakarta Sports Community Hub',
         overview: [
-          'Fauzi Bimo Nugroho is an officially registered 3x3 basketball player on FIBA 3x3 (play.fiba3x3.com), competing in sanctioned Indonesian tournaments including the Kapolri 3x3 Basketball Cup (2023 & 2025) and Mandiri SSS 3x3 Indonesia Tournament with Slamdank INA.',
+          'Fauzi Bimo Nugroho is an officially registered 3x3 basketball player on FIBA 3x3 (play.fiba3x3.com), competing in sanctioned Indonesian tournaments including the Kapolri 3x3 Basketball Cup (2023 & 2025) and Mandiri SSS 3x3 Indonesia Tournament for MI FAMILIA INA and KONCOKU INA.',
           'Channeling that competitive passion into community leadership, he serves as Chairman of Basket Rabu Bahagia at The Forum Sports Hub Bintaro — uniting 150+ civil servants, entrepreneurs, and local athletes every week.',
         ],
         roleTitle: 'Community Activities & Weekly Schedule',

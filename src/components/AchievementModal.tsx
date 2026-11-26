@@ -3,6 +3,7 @@ import { X, ArrowUpRight, Award, Trophy, ShieldCheck, CheckCircle2, Plus, Trash2
 import { motion, AnimatePresence } from 'motion/react';
 import type { AchievementCategory, AchievementItem } from '../data/achievements';
 import { useApp } from '../context';
+import { FormattedText } from './FormattedText';
 
 interface AchievementDetailModalProps {
   achievement: AchievementItem | null;
@@ -107,7 +108,7 @@ export const AchievementDetailModal: React.FC<AchievementDetailModalProps> = ({
                   {title}
                 </h2>
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  {subtitle}
+                  <FormattedText text={subtitle} />
                 </p>
               </div>
 
@@ -119,7 +120,7 @@ export const AchievementDetailModal: React.FC<AchievementDetailModalProps> = ({
                   {details.map((line, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{line}</span>
+                      <FormattedText text={line} />
                     </li>
                   ))}
                 </ul>

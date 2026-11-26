@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, TrendingUp, ShieldCheck, HeartHandshake } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useApp } from '../context';
+import { FormattedText } from './FormattedText';
 
 interface AboutMeProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -178,7 +179,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
                 {t('aboutExp2Title')}
               </div>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                {t('aboutExp2Desc')}
+                <FormattedText text={t('aboutExp2Desc')} />
               </p>
             </div>
           </motion.div>

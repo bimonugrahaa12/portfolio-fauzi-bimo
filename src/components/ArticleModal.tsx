@@ -3,6 +3,7 @@ import { X, ArrowUpRight, CheckCircle2, ShieldCheck, Lightbulb, Info, Calendar, 
 import { motion, AnimatePresence } from 'motion/react';
 import type { ArticleData } from '../data/articles';
 import { useApp } from '../context';
+import { FormattedText } from './FormattedText';
 
 interface ArticleModalProps {
   article: ArticleData | null;
@@ -179,7 +180,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                         {section.bullets.map((b, bIdx) => (
                           <li key={bIdx} className="flex items-start gap-3 text-sm text-neutral-600 dark:text-neutral-300">
                             <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 dark:bg-white mt-2 flex-shrink-0" />
-                            <span>{b}</span>
+                            <FormattedText text={b} />
                           </li>
                         ))}
                       </ul>

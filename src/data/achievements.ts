@@ -72,19 +72,19 @@ export const defaultAchievements: AchievementItem[] = [
       en: 'FIBA 3x3 Registered Athlete — Kapolri Cup & Mandiri SSS 3x3',
     },
     subtitle: {
-      id: 'Berlaga pada kompetisi resmi terakreditasi FIBA 3x3 kategori Open Men bersama tim Slamdank INA di kancah turnamen 3x3 Indonesia.',
-      en: 'Competed in FIBA 3x3 sanctioned national Open Men tournaments representing Indonesian squad Slamdank INA.',
+      id: 'Berlaga pada kompetisi resmi terakreditasi FIBA 3x3 kategori Open Men membela tim MI FAMILIA INA dan KONCOKU INA di kancah turnamen 3x3 Indonesia.',
+      en: 'Competed in FIBA 3x3 sanctioned national Open Men tournaments representing Indonesian squads MI FAMILIA INA and KONCOKU INA.',
     },
     details: {
       id: [
         'Terdaftar resmi di sistem direktori atlet internasional FIBA 3x3 (play.fiba3x3.com) atas nama Fauzi Bimo Nugroho.',
         'Berpartisipasi aktif di turnamen bergengsi Kapolri 3x3 Basketball Cup edisi 2023 & 2025 (kategori Open Men / Umum).',
-        'Berkompetisi pada Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa 2025) bersama tim kompetitif seperti Slamdank INA.',
+        'Berkompetisi pada Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa 2025) membela tim MI FAMILIA INA dan KONCOKU INA.',
       ],
       en: [
         'Officially listed in the global FIBA 3x3 player directory (play.fiba3x3.com) as Fauzi Bimo Nugroho.',
         'Competed in the prestigious Kapolri 3x3 Basketball Cup (2023 & 2025 editions) in the Open Men category.',
-        'Participated in the Mandiri SSS 3x3 Indonesia Tournament (2025 Java Island Circuit) alongside competitive squads such as Slamdank INA.',
+        'Participated in the Mandiri SSS 3x3 Indonesia Tournament (2025 Java Island Circuit) representing MI FAMILIA INA and KONCOKU INA.',
       ],
     },
   },

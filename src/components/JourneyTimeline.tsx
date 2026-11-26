@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
+import { FormattedText } from './FormattedText';
 
 interface JourneyTimelineProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -198,7 +199,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
                       <span className="font-medium text-neutral-600 dark:text-neutral-300">{exp.period}</span>
                       <span className="mx-1.5">·</span>
-                      <span>{exp.role}</span>
+                      <FormattedText text={exp.role} />
                     </div>
                   </div>
 
@@ -226,7 +227,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     >
                       <div className="pt-3 mt-3 border-t border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
                         <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                          {exp.details}
+                          <FormattedText text={exp.details} />
                         </p>
                         {exp.externalUrl && (
                           <a

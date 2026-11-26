@@ -48,7 +48,7 @@ export const translations = {
     aboutExp1Title: 'Pengalaman 8+ Tahun Pelayanan Publik DPMPTSP DKI Jakarta',
     aboutExp1Desc: 'Spesialisasi dalam tata kelola perizinan terpadu, verifikasi izin usaha berbasis risiko (OSS-RBA), izin lingkungan, rekomendasi teknis, dan konsultasi investasi daerah Jakarta Selatan.',
     aboutExp2Title: 'Atlet FIBA 3x3 & Ketua Basket Rabu Bahagia (The Forum Bintaro)',
-    aboutExp2Desc: 'Terdaftar di play.fiba3x3.com (berlaga di Kapolri 3x3 Cup 2023 & 2025 serta Mandiri SSS 3x3 Indonesia bersama tim Slamdank INA) sekaligus memimpin 150+ anggota komunitas basket setiap Rabu malam di The Forum Sports Hub.',
+    aboutExp2Desc: 'Terdaftar di play.fiba3x3.com (berlaga di Kapolri 3x3 Cup 2023 & 2025 serta Mandiri SSS 3x3 Indonesia bersama tim MI FAMILIA INA dan KONCOKU INA) sekaligus memimpin 150+ anggota komunitas basket setiap Rabu malam di The Forum Sports Hub.',
 
     // Achievements Showcase
     achBadge: '* Prestasi & Penghargaan',
@@ -82,7 +82,7 @@ export const translations = {
     journeyRow2Period: 'Maret 2018 — Sekarang (Nov 2026)',
     journeyRow2Desc: 'Berkarier di DPMPTSP Provinsi DKI Jakarta sejak Maret 2018 hingga sekarang (November 2026) dalam tata kelola perizinan terpadu, kajian potensi investasi sektoral, debottlenecking penanaman modal, serta penguatan layanan administrasi teknis Pemprov DKI Jakarta.',
     journeyRow3Title: 'FIBA 3x3 Basketball — Atlet Terdaftar Nasional',
-    journeyRow3Role: 'Pemain Kategori Open Men (Tim Slamdank INA & Komunitas)',
+    journeyRow3Role: 'Pemain Kategori Open Men (Tim MI FAMILIA INA & KONCOKU INA)',
     journeyRow3Period: '2023 — Sekarang',
     journeyRow3Desc: 'Terdaftar resmi di sistem FIBA 3x3 (play.fiba3x3.com) dengan partisipasi di kompetisi resmi seperti Kapolri 3x3 Basketball Cup (2023 & 2025) dan Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa).',
     journeyRow4Title: 'The Forum Sports Hub Bintaro & Basket Rabu Bahagia',
@@ -205,7 +205,7 @@ export const translations = {
     aboutExp1Title: '8+ Years Public Service Experience in DPMPTSP DKI Jakarta',
     aboutExp1Desc: 'Specialized in integrated public administration, risk-based business permits (OSS-RBA), environmental clearances, spatial permits, and regional investment advisory.',
     aboutExp2Title: 'FIBA 3x3 Athlete & Chairman of Basket Rabu Bahagia (The Forum Bintaro)',
-    aboutExp2Desc: 'Registered at play.fiba3x3.com (competing in Kapolri 3x3 Cup 2023 & 2025 and Mandiri SSS 3x3 Indonesia with Slamdank INA) while uniting 150+ community members every Wednesday at 20:00 WIB.',
+    aboutExp2Desc: 'Registered at play.fiba3x3.com (competing in Kapolri 3x3 Cup 2023 & 2025 and Mandiri SSS 3x3 Indonesia for MI FAMILIA INA and KONCOKU INA) while uniting 150+ community members every Wednesday at 20:00 WIB.',
 
     // Achievements Showcase
     achBadge: '* Achievements & Honours',
@@ -239,7 +239,7 @@ export const translations = {
     journeyRow2Period: 'March 2018 — Present (Nov 2026)',
     journeyRow2Desc: 'Serving at DPMPTSP DKI Jakarta Provincial Government from March 2018 to the present (November 2026), covering integrated licensing governance, sectoral investment studies, and capital investment facilitation.',
     journeyRow3Title: 'FIBA 3x3 Basketball — Registered National Athlete',
-    journeyRow3Role: 'Open Men Category Player (Slamdank INA & Community Squads)',
+    journeyRow3Role: 'Open Men Category Player (MI FAMILIA INA & KONCOKU INA)',
     journeyRow3Period: '2023 — Present',
     journeyRow3Desc: 'Officially registered on FIBA 3x3 (play.fiba3x3.com), competing in sanctioned tournaments including Kapolri 3x3 Basketball Cup (2023 & 2025) and Mandiri SSS 3x3 Indonesia Tournament (Java Circuit).',
     journeyRow4Title: 'The Forum Sports Hub Bintaro & Basket Rabu Bahagia',

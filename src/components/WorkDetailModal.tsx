@@ -3,6 +3,7 @@ import { X, ArrowUpRight, CheckCircle2, Globe, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import type { WorkDetailData } from '../data/works';
 import { useApp } from '../context';
+import { FormattedText } from './FormattedText';
 
 interface WorkDetailModalProps {
   work: WorkDetailData | null;
@@ -120,7 +121,9 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
               {/* Overview Paragraphs */}
               <div className="space-y-3 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
                 {detail.overview.map((p, idx) => (
-                  <p key={idx}>{p}</p>
+                  <p key={idx}>
+                    <FormattedText text={p} />
+                  </p>
                 ))}
               </div>
 

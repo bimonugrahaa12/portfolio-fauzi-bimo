@@ -379,7 +379,7 @@ export const articlesData: ArticleData[] = [
               'Dalam format permainan cepat 3x3 (half-court 10 menit), ketahanan fisik, pengambilan keputusan cepat, dan kerja sama tim menjadi kunci utama. Beberapa ajang resmi berlisensi FIBA 3x3 yang saya ikuti antara lain:',
             ],
             bullets: [
-              'Kapolri 3x3 Basketball Cup (Edisi 2023 & 2025): Berlaga pada kategori Open Men / Umum bersama skuad seperti Slamdank INA.',
+              'Kapolri 3x3 Basketball Cup (Edisi 2023 & 2025): Berlaga pada kategori Open Men / Umum membela tim MI FAMILIA INA dan KONCOKU INA.',
               'Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa 2025): Berkompetisi melawan tim-tim 3x3 terbaik lintas daerah.',
               'Terdaftar Resmi di Direktori Pemain FIBA 3x3 (play.fiba3x3.com) dengan statistik turnamen terverifikasi.',
             ],
@@ -431,7 +431,7 @@ export const articlesData: ArticleData[] = [
               'In fast-paced 3x3 basketball, agility, split-second decision-making, and teamwork define every possession. Key FIBA-sanctioned tournaments on my record include:',
             ],
             bullets: [
-              'Kapolri 3x3 Basketball Cup (2023 & 2025 Editions): Competed in the Open Men division representing Indonesian 3x3 squads such as Slamdank INA.',
+              'Kapolri 3x3 Basketball Cup (2023 & 2025 Editions): Competed in the Open Men division representing MI FAMILIA INA and KONCOKU INA.',
               'Mandiri SSS 3x3 Indonesia Tournament (2025 Java Circuit): Tested against top regional 3x3 rosters across Java.',
               'Verified Player Listing on FIBA 3x3 Play (play.fiba3x3.com) documenting sanctioned event appearances.',
             ],
