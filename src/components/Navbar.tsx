@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               href="#home"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center gap-2.5 group cursor-pointer"
+              className="flex items-center gap-2.5 group cursor-pointer shrink-0 whitespace-nowrap"
             >
               <div className="w-9 h-9 rounded-xl bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-sm tracking-tight shadow-sm transition-colors">
                 <span>FB</span>
@@ -74,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   onClick={() => setActiveLink(link.href)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className={`relative px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer ${
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-full transition-colors cursor-pointer whitespace-nowrap ${
                     activeLink === link.href 
                       ? 'text-black dark:text-white' 
                       : 'text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white'
@@ -165,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 onClick={() => onOpenBooking('consultation')}
-                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-semibold shadow-sm ml-1 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 pl-5 pr-2 py-1.5 rounded-full bg-[#111111] dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-semibold shadow-sm ml-1 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>{t('navLetsChat')}</span>
                 <span className="w-6 h-6 rounded-full bg-white/15 dark:bg-black/10 flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

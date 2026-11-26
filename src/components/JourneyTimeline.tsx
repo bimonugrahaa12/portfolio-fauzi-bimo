@@ -120,19 +120,22 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   transition={{ duration: 0.6, delay: idx * 0.08 }}
                   className="rounded-3xl bg-neutral-100/90 dark:bg-[#181A22] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <h3 className="text-base font-semibold text-neutral-900 dark:text-white">
+                  <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-base font-semibold text-neutral-900 dark:text-white leading-snug">
                         {exp.company}
                       </h3>
-                      <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                      <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
                         {exp.role} · {exp.period}
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center xl:justify-end gap-1.5 shrink-0">
                       {exp.tags.map((tTag) => (
-                        <span key={tTag} className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black">
+                        <span
+                          key={tTag}
+                          className="whitespace-nowrap text-[11px] font-medium px-3 py-1 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-black"
+                        >
                           {tTag}
                         </span>
                       ))}
@@ -187,21 +190,23 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                 onClick={() => setExpandedIndex(isExpanded ? null : idx)}
                 className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] dark:border-white/[0.08] bg-white dark:bg-[#14151B] hover:bg-neutral-50/80 dark:hover:bg-neutral-800/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white">
+                <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white leading-snug">
                       {exp.company}
                     </h3>
-                    <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                      {exp.period} · <span className="text-neutral-700 dark:text-neutral-300 font-medium">{exp.role}</span>
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
+                      <span className="font-medium text-neutral-600 dark:text-neutral-300">{exp.period}</span>
+                      <span className="mx-1.5">·</span>
+                      <span>{exp.role}</span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center xl:justify-end gap-1.5 shrink-0">
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-medium px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-black/[0.04] dark:border-white/[0.06]"
+                        className="whitespace-nowrap text-[11px] font-medium px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 border border-black/[0.04] dark:border-white/[0.06]"
                       >
                         {tag}
                       </span>

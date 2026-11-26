@@ -104,7 +104,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
               >
                 <TrendingUp className="w-6 h-6" />
               </motion.div>
-              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
                 {t('aboutSurveyBadge')}
               </span>
             </div>

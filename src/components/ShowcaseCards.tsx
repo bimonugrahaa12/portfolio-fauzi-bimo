@@ -117,7 +117,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject })
                 <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
                   {item.title} <span className="text-neutral-400 dark:text-neutral-500 font-normal">— {item.year}</span>
                 </h3>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
                   {item.subtitle}
                 </p>
               </div>
