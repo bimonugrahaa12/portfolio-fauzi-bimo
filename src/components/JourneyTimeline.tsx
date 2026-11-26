@@ -16,14 +16,14 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
       company: 'UP PMPTSP Kelurahan Bintaro, Jakarta Selatan',
       period: t('journeyRow1Period'),
       role: t('journeyRow1Role'),
-      tags: ['DPMPTSP', 'JAKEVO & OSS-RBA'],
+      tags: ['UP PMPTSP', 'JAKEVO & OSS-RBA'],
       details: t('journeyRow1Desc'),
     },
     {
-      company: 'DPMPTSP Provinsi DKI Jakarta (Pusat & Wilayah)',
+      company: 'DPMPTSP Provinsi DKI Jakarta',
       period: t('journeyRow2Period'),
       role: t('journeyRow2Role'),
-      tags: ['Investasi Daerah', 'Pemprov DKI Jakarta'],
+      tags: ['DPMPTSP', 'Pemprov DKI Jakarta'],
       details: t('journeyRow2Desc'),
     },
     {
