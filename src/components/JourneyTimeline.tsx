@@ -90,19 +90,16 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
           </p>
 
           <div className="pt-2">
-            <motion.a
-              href="#konsultasi"
+            <motion.button
+              type="button"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenBooking('consultation');
-              }}
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs font-medium shadow-xs"
+              onClick={() => onOpenBooking('consultation')}
+              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs font-medium shadow-xs cursor-pointer"
             >
               <span>{t('journeyDownload')}</span>
               <ArrowUpRight className="w-4 h-4 text-neutral-700 dark:text-neutral-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </motion.a>
+            </motion.button>
           </div>
         </motion.div>
 
