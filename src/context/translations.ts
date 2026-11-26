@@ -23,7 +23,7 @@ export const translations = {
     heroGreeting: 'Halo',
     heroBioPrefix: "— Saya ",
     heroBioName: 'Fauzi Bimo Nugroho',
-    heroBioRole: ', ASN di DPMPTSP Provinsi DKI Jakarta bertugas di UP PMPTSP Kelurahan Bintaro, Atlet Basket terdaftar FIBA 3x3, serta Founder ',
+    heroBioRole: ', ASN di DPMPTSP Provinsi DKI Jakarta bertugas di UP PMPTSP Kelurahan Bintaro, Atlet Basket terdaftar FIBA 3x3, serta Ketua ',
     heroBioCommunity: 'Basket Rabu Bahagia',
     heroCtaConsult: 'Konsultasi Perizinan Online',
     heroCtaBasket: 'Join Basket Rabu Bahagia',
@@ -38,7 +38,7 @@ export const translations = {
     aboutBadge: '* Profil Singkat',
     aboutTitle: 'Tentang Saya',
     aboutP1: 'Sebagai Aparatur Sipil Negara (ASN) di Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP) Provinsi DKI Jakarta yang bertugas di UP PMPTSP Kelurahan Bintaro, saya berkomitmen menghadirkan layanan publik yang cepat, transparan, dan bebas hambatan bagi masyarakat dan pelaku usaha di wilayah Jakarta Selatan.',
-    aboutP2: 'Di luar tugas kedinasan di Pemprov DKI Jakarta, saya aktif berkompetisi sebagai atlet bola basket resmi terdaftar di FIBA 3x3 (Kapolri 3x3 Basketball Cup & Mandiri SSS 3x3 Indonesia Tournament) serta menginisiasi komunitas Basket Rabu Bahagia di The Forum Sports Hub Bintaro sebagai ruang silaturahmi dan sinergi wirausaha lokal.',
+    aboutP2: 'Di luar tugas kedinasan di Pemprov DKI Jakarta, saya aktif berkompetisi sebagai atlet bola basket resmi terdaftar di FIBA 3x3 (Kapolri 3x3 Basketball Cup & Mandiri SSS 3x3 Indonesia Tournament) serta menjabat sebagai Ketua komunitas Basket Rabu Bahagia di The Forum Sports Hub Bintaro sebagai ruang silaturahmi dan sinergi wirausaha lokal.',
     aboutArrowLabel: 'Dedikasi & rekam jejak nyata',
     aboutCta: 'Konsultasi Langsung Bersama Bimo',
     aboutSurveyBadge: 'Survei IKM 2024',
@@ -47,7 +47,7 @@ export const translations = {
     aboutPhotoRole: 'ASN DPMPTSP & Atlet FIBA 3x3',
     aboutExp1Title: 'Pengalaman 8+ Tahun Pelayanan Publik DPMPTSP DKI Jakarta',
     aboutExp1Desc: 'Spesialisasi dalam tata kelola perizinan terpadu, verifikasi izin usaha berbasis risiko (OSS-RBA), izin lingkungan, rekomendasi teknis, dan konsultasi investasi daerah Jakarta Selatan.',
-    aboutExp2Title: 'Atlet FIBA 3x3 & Founder Basket Rabu Bahagia (The Forum Bintaro)',
+    aboutExp2Title: 'Atlet FIBA 3x3 & Ketua Basket Rabu Bahagia (The Forum Bintaro)',
     aboutExp2Desc: 'Terdaftar di play.fiba3x3.com (berlaga di Kapolri 3x3 Cup 2023 & 2025 serta Mandiri SSS 3x3 Indonesia bersama tim Slamdank INA) sekaligus memimpin 150+ anggota komunitas basket setiap Rabu malam di The Forum Sports Hub.',
 
     // Achievements Showcase
@@ -86,8 +86,8 @@ export const translations = {
     journeyRow3Period: '2023 — Sekarang',
     journeyRow3Desc: 'Terdaftar resmi di sistem FIBA 3x3 (play.fiba3x3.com) dengan partisipasi di kompetisi resmi seperti Kapolri 3x3 Basketball Cup (2023 & 2025) dan Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa).',
     journeyRow4Title: 'The Forum Sports Hub Bintaro & Basket Rabu Bahagia',
-    journeyRow4Role: 'Founder & Community Sports Lead',
-    journeyRow4Desc: 'Menginisiasi dan mengkoordinasikan komunitas Basket Rabu Bahagia (150+ anggota aktif), latihan terstruktur, mini-tournament 3x3 & 5-on-5 di lapangan indoor The Forum Bintaro.',
+    journeyRow4Role: 'Ketua & Community Sports Lead',
+    journeyRow4Desc: 'Memimpin dan mengkoordinasikan komunitas Basket Rabu Bahagia (150+ anggota aktif), latihan terstruktur, mini-tournament 3x3 & 5-on-5 di lapangan indoor The Forum Bintaro.',
     journeyRow5Title: 'Klinik Konsultasi Legalitas & NIB UMKM Bintaro',
     journeyRow5Role: 'Fasilitator & Konsultan Legalitas Usaha Mikro',
     journeyRow5Period: 'Januari 2020 — Sekarang',
@@ -135,7 +135,7 @@ export const translations = {
     footerCtaBtn: 'Hubungi Sekarang',
     footerCopyToast: '✓ Email berhasil disalin ke clipboard!',
     footerCopyTitle: 'Salin alamat email',
-    footerCopyright: '© 2026 Fauzi Bimo Nugroho. ASN DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kel. Bintaro), Atlet Basket FIBA 3x3 & Founder Basket Rabu Bahagia.',
+    footerCopyright: '© 2026 Fauzi Bimo Nugroho. ASN DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kel. Bintaro), Atlet Basket FIBA 3x3 & Ketua Basket Rabu Bahagia.',
     footerInspiration: 'Desain terinspirasi dari estetika Dribbble wolfpixel.',
 
     // Modal
@@ -180,7 +180,7 @@ export const translations = {
     heroGreeting: 'Hello',
     heroBioPrefix: "— I'm ",
     heroBioName: 'Fauzi Bimo Nugroho',
-    heroBioRole: ', Civil Servant (ASN) at DPMPTSP DKI Jakarta (UP PMPTSP Bintaro), Registered FIBA 3x3 Athlete & Founder of ',
+    heroBioRole: ', Civil Servant (ASN) at DPMPTSP DKI Jakarta (UP PMPTSP Bintaro), Registered FIBA 3x3 Athlete & Chairman of ',
     heroBioCommunity: 'Basket Rabu Bahagia',
     heroCtaConsult: 'Online Licensing Consultation',
     heroCtaBasket: 'Join Basket Rabu Bahagia',
@@ -195,7 +195,7 @@ export const translations = {
     aboutBadge: '* About Me',
     aboutTitle: 'About Me',
     aboutP1: 'As a Civil Servant (ASN) at the Investment and One-Stop Integrated Services Agency (DPMPTSP) of DKI Jakarta Province assigned to UP PMPTSP Kelurahan Bintaro, I am dedicated to delivering fast, transparent, and frictionless public licensing services for citizens and entrepreneurs across South Jakarta.',
-    aboutP2: 'Beyond civil service duties in DKI Jakarta Provincial Government, I compete as an officially registered FIBA 3x3 basketball player (Kapolri 3x3 Basketball Cup & Mandiri SSS 3x3 Indonesia Tournament) and lead the Basket Rabu Bahagia sports community at The Forum Sports Hub Bintaro.',
+    aboutP2: 'Beyond civil service duties in DKI Jakarta Provincial Government, I compete as an officially registered FIBA 3x3 basketball player (Kapolri 3x3 Basketball Cup & Mandiri SSS 3x3 Indonesia Tournament) and serve as Chairman of the Basket Rabu Bahagia sports community at The Forum Sports Hub Bintaro.',
     aboutArrowLabel: 'Real dedication & proven track record',
     aboutCta: 'Direct Consultation with Bimo',
     aboutSurveyBadge: 'IKM Survey 2024',
@@ -204,7 +204,7 @@ export const translations = {
     aboutPhotoRole: 'DPMPTSP ASN & FIBA 3x3 Athlete',
     aboutExp1Title: '8+ Years Public Service Experience in DPMPTSP DKI Jakarta',
     aboutExp1Desc: 'Specialized in integrated public administration, risk-based business permits (OSS-RBA), environmental clearances, spatial permits, and regional investment advisory.',
-    aboutExp2Title: 'FIBA 3x3 Athlete & Founder of Basket Rabu Bahagia (The Forum Bintaro)',
+    aboutExp2Title: 'FIBA 3x3 Athlete & Chairman of Basket Rabu Bahagia (The Forum Bintaro)',
     aboutExp2Desc: 'Registered at play.fiba3x3.com (competing in Kapolri 3x3 Cup 2023 & 2025 and Mandiri SSS 3x3 Indonesia with Slamdank INA) while uniting 150+ community members every Wednesday at 20:00 WIB.',
 
     // Achievements Showcase
@@ -243,8 +243,8 @@ export const translations = {
     journeyRow3Period: '2023 — Present',
     journeyRow3Desc: 'Officially registered on FIBA 3x3 (play.fiba3x3.com), competing in sanctioned tournaments including Kapolri 3x3 Basketball Cup (2023 & 2025) and Mandiri SSS 3x3 Indonesia Tournament (Java Circuit).',
     journeyRow4Title: 'The Forum Sports Hub Bintaro & Basket Rabu Bahagia',
-    journeyRow4Role: 'Founder & Community Sports Lead',
-    journeyRow4Desc: 'Founding and coordinating weekly Basket Rabu Bahagia sessions (150+ active members), structured drills, and 3x3 & 5-on-5 mini-tournaments at The Forum Bintaro indoor arena.',
+    journeyRow4Role: 'Chairman & Community Sports Lead',
+    journeyRow4Desc: 'Leading and coordinating weekly Basket Rabu Bahagia sessions (150+ active members), structured drills, and 3x3 & 5-on-5 mini-tournaments at The Forum Bintaro indoor arena.',
     journeyRow5Title: 'Bintaro MSME Legal Compliance & NIB Clinic',
     journeyRow5Role: 'Micro-Business Legal Compliance Facilitator',
     journeyRow5Period: 'January 2020 — Present',
@@ -292,7 +292,7 @@ export const translations = {
     footerCtaBtn: "Let's Talk",
     footerCopyToast: '✓ Email copied to clipboard!',
     footerCopyTitle: 'Copy email address',
-    footerCopyright: '© 2026 Fauzi Bimo Nugroho. Civil Servant at DPMPTSP DKI Jakarta (UP PMPTSP Kel. Bintaro), FIBA 3x3 Athlete & Founder of Basket Rabu Bahagia.',
+    footerCopyright: '© 2026 Fauzi Bimo Nugroho. Civil Servant at DPMPTSP DKI Jakarta (UP PMPTSP Kel. Bintaro), FIBA 3x3 Athlete & Chairman of Basket Rabu Bahagia.',
     footerInspiration: 'Design inspired by wolfpixel Dribbble aesthetic.',
 
     // Modal
