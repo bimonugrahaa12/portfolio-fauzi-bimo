@@ -51,7 +51,7 @@ export const articlesData: ArticleData[] = [
     },
     date: '15 Mar 2024',
     readTime: '5 min read',
-    image: '/images/jakevo-portal.jpg',
+    image: '/images/article-jakevo-cover.jpg',
     externalUrl: 'https://jakevo.jakarta.go.id',
     externalLabel: {
       id: 'Kunjungi Portal JAKEVO',
@@ -202,7 +202,7 @@ export const articlesData: ArticleData[] = [
     },
     date: '10 Mar 2024',
     readTime: '6 min read',
-    image: '/images/oss-portal.jpg',
+    image: '/images/article-nib-cover.jpg',
     externalUrl: 'https://oss.go.id',
     externalLabel: {
       id: 'Kunjungi Portal OSS BKPM',
@@ -343,7 +343,7 @@ export const articlesData: ArticleData[] = [
     },
     date: '28 Feb 2024',
     readTime: '4 min read',
-    image: '/images/fiba-3x3-match.jpg',
+    image: '/images/article-basket-cover.jpg',
     externalUrl: 'https://play.fiba3x3.com',
     ctaAction: 'basketball',
     externalLabel: {
