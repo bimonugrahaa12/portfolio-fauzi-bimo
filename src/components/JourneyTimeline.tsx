@@ -42,7 +42,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
       isFeatured: true,
       images: [
         '/images/basket-court.jpg',
-        '/images/basket-action.jpg',
+        '/images/fiba-3x3-match.jpg',
         '/images/basket-hoop.jpg',
       ],
       details: t('journeyRow4Desc'),
