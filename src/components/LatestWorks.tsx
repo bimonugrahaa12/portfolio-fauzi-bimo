@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 
 interface LatestWorksProps {
-  onOpenBooking?: () => void;
+  onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
 }
 
 interface WorkItem {
@@ -56,11 +56,11 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
     {
       id: 'work-3',
       title: t('worksItem3Title'),
-      year: '2024',
+      year: '2025',
       category: 'Komunitas Olahraga',
       description: t('worksItem3Desc'),
       image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
-      tag: 'Community Platform',
+      tag: 'FIBA 3x3 & The Forum Bintaro',
       bgTone: 'bg-[#ECE8F0] dark:bg-[#221D28]',
     },
   ];
@@ -68,8 +68,10 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   const handleWorkClick = (work: WorkItem) => {
     if (work.url) {
       window.open(work.url, '_blank', 'noopener,noreferrer');
+    } else if (work.id === 'work-3') {
+      onOpenBooking?.('basketball');
     } else {
-      onOpenBooking?.();
+      onOpenBooking?.('consultation');
     }
   };
 

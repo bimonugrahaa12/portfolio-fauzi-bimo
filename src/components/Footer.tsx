@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
-import { InstagramIcon, GithubIcon } from './Icons';
+import { InstagramIcon, GithubIcon, BasketballIcon } from './Icons';
 
 interface FooterProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -110,6 +110,19 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
           {/* Social icons */}
           <div className="flex items-center gap-4">
+            <motion.a
+              href="https://play.fiba3x3.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="FIBA 3x3 Athlete Profile - Fauzi Bimo Nugroho"
+              title="FIBA 3x3 Official Athlete Profile"
+              whileHover={{ scale: 1.15, rotate: 6 }}
+              whileTap={{ scale: 0.9 }}
+              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-neutral-300 hover:text-white shadow-sm"
+            >
+              <BasketballIcon className="w-4 h-4" />
+            </motion.a>
+
             <motion.a
               href="https://instagram.com/bimonugrahaa"
               target="_blank"

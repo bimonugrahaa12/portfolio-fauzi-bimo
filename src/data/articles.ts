@@ -336,70 +336,71 @@ export const articlesData: ArticleData[] = [
   },
   {
     id: 'article-3',
-    tag: 'The Forum Bintaro',
+    tag: 'FIBA 3x3 & The Forum',
     category: {
-      id: 'Komunitas & Olahraga',
-      en: 'Community & Sports Culture',
+      id: 'Atlet 3x3 & Komunitas',
+      en: 'FIBA 3x3 & Community',
     },
     date: '28 Feb 2024',
     readTime: '4 min read',
     image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=900',
+    externalUrl: 'https://play.fiba3x3.com',
     ctaAction: 'basketball',
     externalLabel: {
-      id: 'Konfirmasi Hadir (RSVP)',
-      en: 'RSVP for Next Session',
+      id: 'Lihat Platform FIBA 3x3',
+      en: 'Open FIBA 3x3 Platform',
     },
     title: {
-      id: 'Membangun Sinergi Komunitas & Budaya Sehat Lewat Basket Rabu Bahagia',
-      en: 'Building Community Synergy & Healthy Living via Basket Rabu Bahagia',
+      id: 'Dari Arena FIBA 3x3 ke Basket Rabu Bahagia: Menjaga Budaya Olahraga Bintaro',
+      en: 'From FIBA 3x3 Courts to Basket Rabu Bahagia: Sustaining Bintaro Sports Culture',
     },
     excerpt: {
-      id: 'Kisah di balik komunitas basket mingguan yang menghubungkan 150+ aparatur, pelaku usaha, dan warga Bintaro di The Forum Sports Hub.',
-      en: 'The story behind the weekly basketball community bridging 150+ civil servants, entrepreneurs, and local residents at The Forum Sports Hub.',
+      id: 'Rekam jejak sebagai atlet FIBA 3x3 nasional (Kapolri Cup & Mandiri SSS 3x3) dan kisah membangun komunitas 150+ anggota di The Forum Bintaro.',
+      en: 'Competitive journey as a FIBA 3x3 registered athlete (Kapolri Cup & Mandiri SSS 3x3) and building a 150+ member basketball hub in Bintaro.',
     },
     author: {
       name: 'Fauzi Bimo Nugroho',
       role: {
-        id: 'Founder & Community Lead Basket Rabu Bahagia',
-        en: 'Founder & Community Lead, Basket Rabu Bahagia',
+        id: 'Atlet Terdaftar FIBA 3x3 & Founder Basket Rabu Bahagia',
+        en: 'FIBA 3x3 Registered Athlete & Founder of Basket Rabu Bahagia',
       },
       avatarText: 'FB',
     },
     content: {
       id: {
         intro: [
-          'Kesehatan jasmani dan silaturahmi yang hangat adalah pondasi kehidupan yang seimbang di tengah dinamika metropolitan Jakarta. Dari pemikiran sederhana inilah Basket Rabu Bahagia didirikan.',
-          'Setiap hari Rabu malam pukul 20:00 - 22:00 WIB, puluhan aparatur sipil negara, pemilik usaha rintisan, atlet amatir, dan pemuda warga Bintaro berkumpul di lapangan indoor The Forum Sports Hub untuk bermain basket dengan penuh sukacita.',
+          'Kecintaan saya pada olahraga basket berawal sejak aktif di organisasi sekolah sebagai pengurus OSIS Seksi Kesegaran Jasmani dan Daya Kreasi SMPN 10 Depok (2010/2011), lalu berkembang menjadi komitmen kompetitif di kancah bola basket 3x3 nasional.',
+          'Selain bertugas sebagai ASN DPMPTSP DKI Jakarta, saya tercatat sebagai atlet resmi di sistem FIBA 3x3 (play.fiba3x3.com) dan mendirikan komunitas Basket Rabu Bahagia yang rutin berlatih setiap Rabu malam di The Forum Sports Hub Bintaro.',
         ],
         sections: [
           {
-            heading: '1. Filosofi & Tiga Nilai Pokok Kami',
+            heading: '1. Rekam Jejak Kompetisi Resmi FIBA 3x3',
             paragraphs: [
-              'Basket Rabu Bahagia bukan semata tentang skor di papan pertandingan, melainkan tentang membangun ekosistem persaudaraan yang suportif dan inklusif:',
+              'Dalam format permainan cepat 3x3 (half-court 10 menit), ketahanan fisik, pengambilan keputusan cepat, dan kerja sama tim menjadi kunci utama. Beberapa ajang resmi berlisensi FIBA 3x3 yang saya ikuti antara lain:',
             ],
             bullets: [
-              'Bermain dengan Gembira: Lapangan adalah tempat melepas penat kerja, tanpa ego atau perselisihan.',
-              'Inklusivitas Tinggi: Terbuka untuk semua tingkatan keahlian, mulai dari yang baru belajar dribble hingga pemain veteran berpengalaman.',
-              'Jejaring & Kolaborasi Positif: Pertemuan mingguan menjadi ruang santai mendiskusikan peluang kolaborasi bisnis lokal dan silaturahmi antar warga.',
+              'Kapolri 3x3 Basketball Cup (Edisi 2023 & 2025): Berlaga pada kategori Open Men / Umum bersama skuad seperti Slamdank INA.',
+              'Mandiri SSS 3x3 Indonesia Tournament (Sirkuit Pulau Jawa 2025): Berkompetisi melawan tim-tim 3x3 terbaik lintas daerah.',
+              'Terdaftar Resmi di Direktori Pemain FIBA 3x3 (play.fiba3x3.com) dengan statistik turnamen terverifikasi.',
             ],
           },
           {
-            heading: '2. Format Sesi & Fasilitas Pertandingan',
+            heading: '2. Format Sesi & Filosofi Basket Rabu Bahagia',
             steps: [
               {
                 number: '01',
-                title: 'Pemanasan Terstruktur & Drill Dasar (20:00 - 20:20 WIB)',
-                desc: 'Pemanasan bersama, dynamic stretching, dan drill menembak ringan untuk mencegah cedera fisik.',
+                title: 'Pemanasan Terstruktur & Drill 3x3 (20:00 - 20:20 WIB)',
+                desc: 'Pemanasan dinamis, footwork, dan latihan tembakan cepat yang mengadaptasi intensitas latihan basket 3x3 agar pemain tetap bugar dan bebas cedera.',
               },
               {
                 number: '02',
-                title: 'Mini Game 5-on-5 Rotasi Terbuka (20:20 - 21:45 WIB)',
-                desc: 'Pertandingan 10 menitan dengan pembagian tim yang seimbang dan sistem rotasi merata agar semua anggota mendapatkan menit bermain.',
+                title: 'Game 5-on-5 & Mini-Tournament 3x3 (20:20 - 21:45 WIB)',
+                desc: 'Pertandingan dengan pembagian tim seimbang dan sistem rotasi merata agar semua anggota — baik pemula maupun pemain turnamen — mendapat menit bermain.',
               },
               {
                 number: '03',
-                title: 'Cooling Down & Silaturahmi (21:45 - 22:00 WIB)',
-                desc: 'Sesi pendinginan, evaluasi santai, dan ramah tamah menikmati hidangan minuman hangat di tepi lapangan.',
+                title: 'Cooling Down & Jejaring Silaturahmi (21:45 - 22:00 WIB)',
+                desc: 'Diskusi santai tepi lapangan yang mempertemukan aparatur, pengusaha lokal Bintaro, dan komunitas kreatif dalam suasana positif.',
               },
             ],
           },
@@ -408,67 +409,67 @@ export const articlesData: ArticleData[] = [
             callout: {
               type: 'info',
               title: 'Jadwal & Lokasi Rutin',
-              text: 'The Forum Sports Hub Bintaro, Jl. Bintaro Utama, Pesanggrahan, Jakarta Selatan. Sesi rutin diadakan setiap Rabu malam pukul 20:00 WIB. Pendaftaran dibuka untuk umum tanpa dipungut iuran tahunan member.',
+              text: 'The Forum Sports Hub Bintaro, Jakarta Selatan. Setiap Rabu malam pukul 20:00 - 22:00 WIB. Terbuka untuk semua kalangan tanpa iuran keanggotaan tahunan.',
             },
             paragraphs: [
-              'Untuk menjaga kenyamanan kapasitas lapangan (maksimal 25 pemain per sesi), setiap peserta dimohon melakukan konfirmasi kehadiran (RSVP) melalui formulir yang tersedia di situs ini.',
+              'Untuk menjaga kenyamanan kapasitas lapangan (maksimal 25 pemain per sesi), silakan lakukan konfirmasi kehadiran (RSVP) langsung melalui tombol di bawah ini.',
             ],
           },
         ],
         conclusion:
-          'Mari hidup sehat dan bangun jejaring persahabatan yang kuat. Sampai jumpa di lapangan The Forum Sports Hub hari Rabu malam nanti!',
+          'Semangat kompetitif di arena FIBA 3x3 dan kebersamaan di Basket Rabu Bahagia saling melengkapi: menjaga tubuh tetap prima untuk terus memberi pelayanan publik terbaik bagi warga Jakarta Selatan.',
       },
       en: {
         intro: [
-          'Physical wellness and warm fellowship are the cornerstones of balanced urban living in metropolitan Jakarta. From this simple conviction, Basket Rabu Bahagia was born.',
-          'Every Wednesday night from 20:00 to 22:00 WIB, civil servants, startup founders, amateur athletes, and neighborhood residents converge at the indoor arena of The Forum Sports Hub Bintaro for basketball and camaraderie.',
+          'My lifelong dedication to basketball and physical culture started early as a Student Council officer for Physical Fitness & Creativity at SMPN 10 Depok (2010/2011), eventually growing into national-level 3x3 competition.',
+          'Alongside my public service duties at DPMPTSP DKI Jakarta, I am an officially registered player on FIBA 3x3 (play.fiba3x3.com) and founder of Basket Rabu Bahagia at The Forum Sports Hub Bintaro.',
         ],
         sections: [
           {
-            heading: '1. Our Core Pillars & Philosophy',
+            heading: '1. Verified FIBA 3x3 Competitive Track Record',
             paragraphs: [
-              'Basket Rabu Bahagia transcends scoreboard competition to foster an uplifting, ego-free community environment:',
+              'In fast-paced 3x3 basketball, agility, split-second decision-making, and teamwork define every possession. Key FIBA-sanctioned tournaments on my record include:',
             ],
             bullets: [
-              'Joy-Driven Play: The court is a safe sanctuary to decompress from work stress with zero conflict.',
-              'Universal Inclusivity: Open to all skill tiers, from absolute beginners to seasoned court veterans.',
-              'Authentic Networking: Weekly court gatherings organically spark business partnerships, civic dialogues, and genuine friendships.',
+              'Kapolri 3x3 Basketball Cup (2023 & 2025 Editions): Competed in the Open Men division representing Indonesian 3x3 squads such as Slamdank INA.',
+              'Mandiri SSS 3x3 Indonesia Tournament (2025 Java Circuit): Tested against top regional 3x3 rosters across Java.',
+              'Verified Player Listing on FIBA 3x3 Play (play.fiba3x3.com) documenting sanctioned event appearances.',
             ],
           },
           {
-            heading: '2. Session Format & Court Amenities',
+            heading: '2. Session Format & Community Values',
             steps: [
               {
                 number: '01',
-                title: 'Dynamic Warm-Up & Shooting Drills (20:00 - 20:20 WIB)',
-                desc: 'Structured stretching routines and guided passing drills engineered to prevent muscle strain.',
+                title: 'Dynamic Warm-Up & 3x3 Drills (20:00 - 20:20 WIB)',
+                desc: 'Structured stretching, footwork, and rapid shooting drills inspired by 3x3 tournament standards to keep everyone injury-free.',
               },
               {
                 number: '02',
-                title: 'Rotating 5-on-5 Mini Games (20:20 - 21:45 WIB)',
-                desc: 'Balanced 10-minute game rotations ensuring every participant enjoys equal playing minutes.',
+                title: 'Rotating 5-on-5 & 3x3 Scrimmages (20:20 - 21:45 WIB)',
+                desc: 'Balanced game rotations ensuring every participant — from newcomers to competitive players — enjoys ample court time.',
               },
               {
                 number: '03',
                 title: 'Cool Down & Fellowship Hangout (21:45 - 22:00 WIB)',
-                desc: 'Post-game cool down and casual refreshments courtside connecting members in friendly conversation.',
+                desc: 'Post-game hangout uniting civil servants, Bintaro founders, and neighborhood residents in warm fellowship.',
               },
             ],
           },
           {
-            heading: '3. How to Participate & RSVP Protocol',
+            heading: '3. How to Join & RSVP Protocol',
             callout: {
               type: 'info',
-              title: 'Time & Venue Details',
-              text: 'The Forum Sports Hub Bintaro, South Jakarta. Every Wednesday night at 20:00 WIB. No annual membership dues required.',
+              title: 'Schedule & Venue',
+              text: 'The Forum Sports Hub Bintaro, South Jakarta. Every Wednesday night from 20:00 to 22:00 WIB. Open to all skill levels with zero annual membership dues.',
             },
             paragraphs: [
-              'To ensure an optimal court experience (capped at 25 active players per evening), participants are encouraged to RSVP in advance using the booking modal on this website.',
+              'To maintain ideal court rotation (capped at 25 players per evening), please confirm your attendance in advance via the RSVP button below.',
             ],
           },
         ],
         conclusion:
-          'Embrace a healthier, more active lifestyle and expand your circle of friends. See you on the court at The Forum Sports Hub this Wednesday!',
+          'Competitive grit on the FIBA 3x3 court and community fellowship at Basket Rabu Bahagia fuel each other — keeping energy high to serve South Jakarta citizens every day.',
       },
     },
   },

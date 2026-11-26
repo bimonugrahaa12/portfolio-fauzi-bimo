@@ -34,3 +34,22 @@ export const GithubIcon: React.FC<{ className?: string }> = ({ className = "w-4 
     <path d="M9 18c-4.51 2-5-2-7-2" />
   </svg>
 );
+
+export const BasketballIcon: React.FC<{ className?: string }> = ({ className = "w-4 h-4" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    stroke="currentColor"
+    strokeWidth="2"
+    fill="none"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <circle cx="12" cy="12" r="10" />
+    <path d="M4.2 14.2c2.8-5.2 8.4-8.2 14.5-7.4" />
+    <path d="M19.8 9.8c-2.8 5.2-8.4 8.2-14.5 7.4" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </svg>
+);

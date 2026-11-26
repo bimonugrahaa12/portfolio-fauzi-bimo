@@ -51,7 +51,7 @@ function AppContent() {
         <ConsultationBanner onOpenBooking={() => handleOpenBooking('consultation')} />
 
         {/* Latest Works */}
-        <LatestWorks onOpenBooking={() => handleOpenBooking('consultation')} />
+        <LatestWorks onOpenBooking={handleOpenBooking} />
 
         {/* Design Insights & Trends */}
         <InsightsBlog onOpenBooking={handleOpenBooking} />

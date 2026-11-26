@@ -48,11 +48,13 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = ({ onSelectProject })
     {
       id: 'showcase-3',
       title: t('showcaseTitle3'),
-      year: '2024',
+      year: '2025',
       category: t('showcaseCat3'),
       subtitle: t('showcaseSub3'),
       image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=700',
       bgColor: 'bg-[#ECE8E2] dark:bg-[#20222B]',
+      url: 'https://play.fiba3x3.com',
+      badge: 'play.fiba3x3.com',
     },
   ];
 

@@ -9,35 +9,36 @@ interface JourneyTimelineProps {
 
 export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking }) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(3);
-  const { t } = useApp();
+  const { language, t } = useApp();
 
   const experiences = [
     {
       company: 'UP PMPTSP Kelurahan Bintaro, Jakarta Selatan',
       period: t('journeyRow1Period'),
       role: t('journeyRow1Role'),
-      tags: ['DPMPTSP', 'Pelayanan Publik'],
-      details: 'Memimpin loket pelayanan terpadu, pemrosesan izin usaha berbasis risiko (OSS-RBA), perizinan tata ruang dan non-perizinan, serta pendampingan langsung warga masyarakat dan pelaku usaha Bintaro.',
+      tags: ['DPMPTSP', 'JAKEVO & OSS-RBA'],
+      details: t('journeyRow1Desc'),
     },
     {
       company: 'DPMPTSP Provinsi DKI Jakarta (Pusat & Wilayah)',
       period: t('journeyRow2Period'),
       role: t('journeyRow2Role'),
-      tags: ['Investasi Daerah', 'Regulasi OSS'],
-      details: 'Menyusun kajian potensi investasi sektoral, fasilitasi kendala penanaman modal (debottlenecking), serta penyusunan materi promosi investasi daerah berbasis platform web.',
+      tags: ['Investasi Daerah', 'Pemprov DKI Jakarta'],
+      details: t('journeyRow2Desc'),
     },
     {
-      company: 'Komunitas Basket Rabu Bahagia',
+      company: t('journeyRow3Title'),
       period: t('journeyRow3Period'),
       role: t('journeyRow3Role'),
-      tags: ['The Forum Bintaro', 'Komunitas'],
-      details: 'Menginisiasi wadah olahraga basket mingguan rutin setiap Rabu malam di The Forum Sports Hub Bintaro, menyatukan 150+ anggota, turnamen internal, dan sinergi wirausaha lokal.',
+      tags: ['FIBA 3x3', 'Kapolri Cup', 'Mandiri SSS 3x3'],
+      externalUrl: 'https://play.fiba3x3.com',
+      details: t('journeyRow3Desc'),
     },
     {
       company: t('journeyRow4Title'),
-      period: '2023 — Sekarang',
+      period: '2022 — Sekarang',
       role: t('journeyRow4Role'),
-      tags: ['Sports Arena', 'Event & Liga'],
+      tags: ['The Forum Bintaro', 'Event & Liga'],
       isFeatured: true,
       images: [
         'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=400',
@@ -51,7 +52,14 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
       period: t('journeyRow5Period'),
       role: t('journeyRow5Role'),
       tags: ['UMKM Bintaro', 'Legalitas NIB'],
-      details: 'Program proaktif jemput bola perizinan untuk membantu pedagang, pengusaha kuliner, dan wirausaha kreatif di Bintaro mendapatkan legalitas usaha lengkap secara cuma-cuma.',
+      details: t('journeyRow5Desc'),
+    },
+    {
+      company: t('journeyRow6Title'),
+      period: t('journeyRow6Period'),
+      role: t('journeyRow6Role'),
+      tags: ['OSIS SMPN 10 Depok', 'Kesegaran Jasmani'],
+      details: t('journeyRow6Desc'),
     },
   ];
 
@@ -211,9 +219,27 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed pt-3 mt-3 border-t border-black/[0.04] dark:border-white/[0.06]">
-                        {exp.details}
-                      </p>
+                      <div className="pt-3 mt-3 border-t border-black/[0.04] dark:border-white/[0.06] space-y-2.5">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+                          {exp.details}
+                        </p>
+                        {exp.externalUrl && (
+                          <a
+                            href={exp.externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-900 dark:text-white hover:underline"
+                          >
+                            <span>
+                              {language === 'en'
+                                ? 'View Official FIBA 3x3 Platform (play.fiba3x3.com)'
+                                : 'Lihat Profil Resmi di FIBA 3x3 (play.fiba3x3.com)'}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
