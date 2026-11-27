@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useApp } from '../context';
+import { AnimatedCounter } from './AnimatedCounter';
 
 interface HeroProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -9,6 +10,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const { t } = useApp();
+  const shouldReduceMotion = useReducedMotion();
 
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -37,15 +39,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         {/* Left Column: Counters & Huge "Hello" Headline */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-8 z-10">
           
-          {/* Top Metric Counters with stagger animation */}
+          {/* Top Metric Counters with stagger & count-up animation */}
           <div className="flex items-center gap-12 sm:gap-16 pt-2">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1] }}
             >
               <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
-                {t('heroMetricClients')}
+                <AnimatedCounter value={t('heroMetricClients')} duration={2.0} delay={0.12} />
               </div>
               <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium tracking-wide mt-1">
                 {t('heroLabelClients')}
@@ -53,12 +55,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, delay: 0.12, ease: [0.23, 1, 0.32, 1] }}
             >
               <div className="text-3xl sm:text-4xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
-                {t('heroMetricProjects')}
+                <AnimatedCounter value={t('heroMetricProjects')} duration={1.7} delay={0.22} />
               </div>
               <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium tracking-wide mt-1">
                 {t('heroLabelProjects')}

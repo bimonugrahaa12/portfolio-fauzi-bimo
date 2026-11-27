@@ -3,6 +3,7 @@ import { ArrowUpRight, TrendingUp, ShieldCheck, HeartHandshake } from 'lucide-re
 import { motion } from 'motion/react';
 import { useApp } from '../context';
 import { FormattedText } from './FormattedText';
+import { AnimatedCounter } from './AnimatedCounter';
 
 interface AboutMeProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -112,7 +113,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
 
             <div className="space-y-2">
               <div className="text-4xl sm:text-5xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
-                {t('aboutMetric120')}
+                <AnimatedCounter value={t('aboutMetric120')} duration={1.7} delay={0.15} />
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium leading-snug">
                 {t('aboutMetricDesc')}
