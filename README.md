@@ -7,14 +7,14 @@
 Website portofolio dwibahasa (**ID / EN**) dengan dukungan *Dark Mode* dan animasi pegas interaktif (*Motion*), menampilkan rekam jejak pelayanan publik terpadu di **UP PMPTSP Kelurahan Bintaro** serta kiprah kompetitif & komunitas di dunia bola basket Indonesia.
 
 <p>
-  <img src="https://img.shields.io/badge/React-19.3-111111?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-7.0-111111?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-8.3-111111?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-111111?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
-  <img src="https://img.shields.io/badge/Motion-v14-111111?style=flat-square&logo=framer&logoColor=white" alt="Motion" />
-  <img src="https://img.shields.io/badge/Supabase-Postgres-111111?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
-  <img src="https://img.shields.io/badge/Bahasa-ID_%7C_EN-059669?style=flat-square" alt="Bilingual ID EN" />
-  <img src="https://img.shields.io/badge/Theme-Light_%2F_Dark-334155?style=flat-square" alt="Light and Dark Mode" />
+  <img src=".github/badges/react.svg" alt="React 19" height="26" />
+  <img src=".github/badges/typescript.svg" alt="TypeScript 7.0" height="26" />
+  <img src=".github/badges/vite.svg" alt="Vite 8.3" height="26" />
+  <img src=".github/badges/tailwind.svg" alt="Tailwind CSS v4" height="26" />
+  <img src=".github/badges/motion.svg" alt="Motion v14" height="26" />
+  <img src=".github/badges/supabase.svg" alt="Supabase Postgres" height="26" />
+  <img src=".github/badges/bilingual.svg" alt="Bilingual ID EN" height="26" />
+  <img src=".github/badges/theme.svg" alt="Light and Dark Mode" height="26" />
 </p>
 
 <p>

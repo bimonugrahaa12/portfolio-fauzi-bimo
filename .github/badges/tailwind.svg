@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="149" height="26" viewBox="0 0 149 26" role="img" aria-label="Tailwind CSS: v4">
+  <title>Tailwind CSS: v4</title>
+  <clipPath id="clip">
+    <rect width="149" height="26" rx="6"/>
+  </clipPath>
+  <g clip-path="url(#clip)">
+    <rect width="116" height="26" fill="#18181B"/>
+    <rect x="116" width="33" height="26" fill="#0C4A6E"/>
+  </g>
+  <rect x="0.5" y="0.5" width="148" height="25" rx="5.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <g transform="translate(8, 6) scale(0.5833)">
+    <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C13.4 10.85 14.53 12 17 12c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.6 7.15 14.47 6 12 6zM7 12c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35C8.4 16.85 9.53 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.6 13.15 9.47 12 7 12z" fill="#38BDF8"/>
+  </g>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text x="72.0" y="17" text-anchor="middle" fill="#E4E4E7" font-weight="500">Tailwind CSS</text>
+    <text x="132.5" y="17" text-anchor="middle" fill="#FFFFFF" font-weight="700">v4</text>
+  </g>
+</svg>

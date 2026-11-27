@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="26" viewBox="0 0 118 26" role="img" aria-label="Motion: v14">
+  <title>Motion: v14</title>
+  <clipPath id="clip">
+    <rect width="118" height="26" rx="6"/>
+  </clipPath>
+  <g clip-path="url(#clip)">
+    <rect width="78" height="26" fill="#18181B"/>
+    <rect x="78" width="40" height="26" fill="#27272A"/>
+  </g>
+  <rect x="0.5" y="0.5" width="117" height="25" rx="5.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <g transform="translate(8, 6) scale(0.5833)">
+    <path d="M4 3h16v6.5h-8L4 3z M4 9.5h8l8 6.5H4V9.5z M4 16h8v5.5L4 16z" fill="#FFFFFF"/>
+  </g>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text x="53.0" y="17" text-anchor="middle" fill="#E4E4E7" font-weight="500">Motion</text>
+    <text x="98.0" y="17" text-anchor="middle" fill="#FFFFFF" font-weight="700">v14</text>
+  </g>
+</svg>

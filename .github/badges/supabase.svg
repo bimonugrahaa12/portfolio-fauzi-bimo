@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="26" viewBox="0 0 168 26" role="img" aria-label="Supabase: Postgres">
+  <title>Supabase: Postgres</title>
+  <clipPath id="clip">
+    <rect width="168" height="26" rx="6"/>
+  </clipPath>
+  <g clip-path="url(#clip)">
+    <rect width="93" height="26" fill="#18181B"/>
+    <rect x="93" width="75" height="26" fill="#064E3B"/>
+  </g>
+  <rect x="0.5" y="0.5" width="167" height="25" rx="5.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <g transform="translate(8, 6) scale(0.5833)">
+    <path d="M13.3 21.3c-.5.7-1.6.3-1.6-.5v-7.6h7.1c1.3 0 2 1.5 1.1 2.5l-6.6 5.6z" fill="#3ECF8E"/><path d="M10.7 2.7c.5-.7 1.6-.3 1.6.5v7.6H5.2c-1.3 0-2-1.5-1.1-2.5l6.6-5.6z" fill="#3ECF8E" opacity="0.8"/>
+  </g>
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text x="60.5" y="17" text-anchor="middle" fill="#E4E4E7" font-weight="500">Supabase</text>
+    <text x="130.5" y="17" text-anchor="middle" fill="#FFFFFF" font-weight="700">Postgres</text>
+  </g>
+</svg>
