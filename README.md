@@ -18,6 +18,7 @@ Website portofolio dwibahasa (**ID / EN**) dengan dukungan *Dark Mode* dan anima
 </p>
 
 <p>
+  <a href="https://portfolio-fauzi-bimo.vercel.app"><strong>🌐 Live Website</strong></a> ·
   <a href="#profil-singkat">Profil</a> ·
   <a href="#sorotan-visual">Sorotan Visual</a> ·
   <a href="#fitur-utama">Fitur Utama</a> ·
@@ -204,6 +205,7 @@ Untuk mengaktifkan sinkronisasi database cloud:
 
 ## Tautan Resmi
 
+- **Website Resmi**: [portfolio-fauzi-bimo.vercel.app](https://portfolio-fauzi-bimo.vercel.app)
 - **Email**: [`bimonugroho.12jan@gmail.com`](mailto:bimonugroho.12jan@gmail.com)
 - **Direktori Atlet FIBA 3x3**: [play.fiba3x3.com](https://play.fiba3x3.com)
 - **X (Twitter)**: [@bimonugrahaaaa](https://x.com/bimonugrahaaaa?s=11&t=LlUKo54CQzrPKC9j6VVSng)
