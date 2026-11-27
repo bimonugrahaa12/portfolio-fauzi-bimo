@@ -123,7 +123,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           </motion.div>
         </div>
 
-        {/* Right Column: Monochrome Portrait Cutout */}
+        {/* Right Column: Authentic Portrait */}
         <div className="lg:col-span-5 flex justify-center lg:justify-end z-10">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -138,19 +138,24 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-neutral-200/50 dark:from-white/10 via-neutral-100/40 dark:via-white/[0.04] to-transparent p-2 border border-black/[0.04] dark:border-white/[0.08] shadow-sm hover:shadow-2xl transition-all"
             >
               {/* Image Container */}
-              <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 dark:bg-neutral-800 aspect-[4/5] flex items-end justify-center shadow-inner group">
+              <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 dark:bg-neutral-800 aspect-[4/5] flex items-center justify-center shadow-inner group">
                 <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800"
-                  alt="Fauzi Bimo Nugroho"
-                  className="w-full h-full object-cover object-top grayscale contrast-110 brightness-95 group-hover:scale-105 transition-transform duration-700"
+                  src="/images/fauzi-bimo-portrait.jpg"
+                  alt="Fauzi Bimo Nugroho — ASN DPMPTSP DKI Jakarta"
+                  width={528}
+                  height={660}
+                  draggable={false}
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-700 select-none"
                   loading="eager"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
                 />
 
-                {/* Subtle soft gradient fade at bottom */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                {/* Inset image outline + soft bottom contrast scrim */}
+                <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-black/10 dark:ring-white/10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
 
                 {/* Floating micro-badge inside image */}
                 <motion.div

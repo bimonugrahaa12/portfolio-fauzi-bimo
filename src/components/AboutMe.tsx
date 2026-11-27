@@ -129,11 +129,15 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             whileHover={{ y: -5, scale: 1.01 }}
             className="bg-neutral-100 dark:bg-[#181A22] rounded-3xl p-5 border border-black/[0.05] dark:border-white/[0.08] flex flex-col items-center justify-center text-center overflow-hidden relative group cursor-default hover:shadow-xl transition-all"
           >
-            <div className="w-28 h-28 rounded-2xl overflow-hidden bg-neutral-300 dark:bg-neutral-700 mb-3 shadow-md">
+            <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-neutral-300 dark:bg-neutral-700 mb-3 shadow-md ring-1 ring-inset ring-black/10 dark:ring-white/10">
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=300"
-                alt="Fauzi Bimo in action"
-                className="w-full h-full object-cover grayscale contrast-110 group-hover:scale-108 transition-transform duration-700"
+                src="/images/fauzi-bimo-avatar.jpg"
+                alt="Fauzi Bimo Nugroho — UP PMPTSP Kelurahan Bintaro"
+                width={360}
+                height={360}
+                draggable={false}
+                loading="lazy"
+                className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-105 transition-transform duration-700 select-none"
               />
             </div>
             <div className="text-xs font-semibold text-neutral-900 dark:text-white">Fauzi Bimo Nugroho</div>
