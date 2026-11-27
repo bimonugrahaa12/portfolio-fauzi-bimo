@@ -1,5 +1,5 @@
-# Supabase Database Schema for Fauzi Bimo Nugroho Portfolio
-# Jalankan script SQL ini di Supabase Dashboard -> SQL Editor
+-- Supabase Database Schema for Fauzi Bimo Nugroho Portfolio
+-- Jalankan script SQL ini di Supabase Dashboard -> SQL Editor
 
 -- 1. Tabel Konsultasi Perizinan & Pelayanan Terpadu
 CREATE TABLE IF NOT EXISTS public.consultations (
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public.consultations (
     email TEXT,
     business_name TEXT,
     service_type TEXT NOT NULL,
-    preferred_date DATE NOT NULL,
+    preferred_date DATE DEFAULT CURRENT_DATE,
     notes TEXT,
     status TEXT DEFAULT 'pending',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL

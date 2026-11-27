@@ -23,31 +23,28 @@ const LOCAL_STORAGE_RSVPS = 'fbn_basketball_rsvps_v1';
 export async function submitConsultation(data: ConsultationFormState): Promise<{ success: boolean; message: string; id?: string }> {
   try {
     if (supabase && isSupabaseConfigured) {
-      const { data: inserted, error } = await supabase
+      const { error } = await supabase
         .from('consultations')
         .insert([
           {
             full_name: data.fullName,
             phone_number: data.phoneNumber,
-            email: data.email,
+            email: data.email || null,
             business_name: data.businessName || null,
             service_type: data.serviceType,
-            preferred_date: data.preferredDate,
-            notes: data.notes,
+            preferred_date: data.preferredDate || null,
+            notes: data.notes || null,
             created_at: new Date().toISOString(),
             status: 'pending'
           }
-        ])
-        .select()
-        .single();
+        ]);
 
       if (error) {
         console.warn('Supabase insert failed, fallback to local store:', error.message);
       } else {
         return {
           success: true,
-          message: 'Permohonan konsultasi berhasil tersimpan di database Supabase UP PMPTSP Kelurahan Bintaro!',
-          id: inserted?.id
+          message: 'Permohonan konsultasi berhasil tersimpan di database Supabase UP PMPTSP Kelurahan Bintaro!'
         };
       }
     }
