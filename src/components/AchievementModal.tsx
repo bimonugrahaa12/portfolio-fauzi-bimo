@@ -103,7 +103,7 @@ export const AchievementDetailModal: React.FC<AchievementDetailModalProps> = ({
                   <span>{issuer}</span>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-snug">
-                  {title}
+                  <FormattedText text={title} />
                 </h2>
                 <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                   <FormattedText text={subtitle} />

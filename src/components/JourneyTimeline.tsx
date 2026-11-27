@@ -121,10 +121,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
                     <div className="min-w-0 flex-1">
                       <h3 className="text-base font-semibold text-neutral-900 dark:text-white leading-snug">
-                        {exp.company}
+                        <FormattedText text={exp.company} />
                       </h3>
                       <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
-                        {exp.role} · {exp.period}
+                        <FormattedText text={exp.role} /> · {exp.period}
                       </div>
                     </div>
 
@@ -160,7 +160,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   {/* Description & Circular Action */}
                   <div className="flex items-center justify-between pt-2 gap-4">
                     <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-lg">
-                      {exp.details}
+                      <FormattedText text={exp.details} />
                     </p>
 
                     <motion.button
@@ -191,7 +191,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                 <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
                   <div className="min-w-0 flex-1">
                     <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white leading-snug">
-                      {exp.company}
+                      <FormattedText text={exp.company} />
                     </h3>
                     <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 leading-relaxed">
                       <span className="font-medium text-neutral-600 dark:text-neutral-300">{exp.period}</span>

@@ -361,8 +361,8 @@ export const articlesData: ArticleData[] = [
     author: {
       name: 'Fauzi Bimo Nugroho',
       role: {
-        id: 'Atlet Terdaftar FIBA 3x3 & Ketua Basket Rabu Bahagia',
-        en: 'FIBA 3x3 Registered Athlete & Chairman of Basket Rabu Bahagia',
+        id: 'Atlet Terdaftar FIBA 3x3 & Ketua Komunitas Basket Mi Familia & Basket Rabu Bahagia',
+        en: 'FIBA 3x3 Registered Athlete & Chairman of Mi Familia & Basket Rabu Bahagia',
       },
       avatarText: 'FB',
     },
@@ -370,7 +370,7 @@ export const articlesData: ArticleData[] = [
       id: {
         intro: [
           'Kecintaan saya pada olahraga basket berawal sejak aktif di organisasi sekolah sebagai pengurus OSIS Seksi Kesegaran Jasmani dan Daya Kreasi SMPN 10 Depok (2010/2011), lalu berkembang menjadi komitmen kompetitif di kancah bola basket 3x3 nasional.',
-          'Selain bertugas sebagai ASN DPMPTSP DKI Jakarta, saya tercatat sebagai atlet resmi di sistem FIBA 3x3 (play.fiba3x3.com) serta menjabat sebagai Ketua komunitas Basket Rabu Bahagia yang rutin berlatih setiap Rabu malam di The Forum Sports Hub Bintaro.',
+          'Selain bertugas sebagai ASN DPMPTSP DKI Jakarta, saya tercatat sebagai atlet resmi di sistem FIBA 3x3 (play.fiba3x3.com) serta menjabat sebagai Ketua Komunitas Basket Mi Familia dan Basket Rabu Bahagia yang rutin berlatih setiap Rabu malam di The Forum Sports Hub Bintaro.',
         ],
         sections: [
           {
@@ -422,7 +422,7 @@ export const articlesData: ArticleData[] = [
       en: {
         intro: [
           'My lifelong dedication to basketball and physical culture started early as a Student Council officer for Physical Fitness & Creativity at SMPN 10 Depok (2010/2011), eventually growing into national-level 3x3 competition.',
-          'Alongside my public service duties at DPMPTSP DKI Jakarta, I am an officially registered player on FIBA 3x3 (play.fiba3x3.com) and serve as Chairman of Basket Rabu Bahagia at The Forum Sports Hub Bintaro.',
+          'Alongside my public service duties at DPMPTSP DKI Jakarta, I am an officially registered player on FIBA 3x3 (play.fiba3x3.com) and serve as Chairman of the Mi Familia and Basket Rabu Bahagia basketball communities at The Forum Sports Hub Bintaro.',
         ],
         sections: [
           {

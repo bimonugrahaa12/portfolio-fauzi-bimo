@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { useApp } from '../context';
 import { articlesData, type ArticleData } from '../data/articles';
 import { ArticleModal } from './ArticleModal';
+import { FormattedText } from './FormattedText';
 
 interface InsightsBlogProps {
   onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
@@ -87,11 +88,11 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
 
                 {/* Title */}
                 <h3 className="text-base font-semibold text-neutral-900 dark:text-white leading-snug group-hover:text-black dark:group-hover:text-neutral-100 transition-colors line-clamp-2">
-                  {title}
+                  <FormattedText text={title} />
                 </h3>
 
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed line-clamp-3">
-                  {excerpt}
+                  <FormattedText text={excerpt} />
                 </p>
               </div>
 

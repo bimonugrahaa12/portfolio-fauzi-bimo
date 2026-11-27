@@ -3,6 +3,7 @@ import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import { InstagramIcon, GithubIcon, BasketballIcon, XIcon } from './Icons';
+import { FormattedText } from './FormattedText';
 
 interface FooterProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -40,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </h2>
 
           <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
-            {t('footerCtaDesc')}
+            <FormattedText text={t('footerCtaDesc')} />
           </p>
 
           <div className="pt-2">
@@ -166,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         {/* Bottom Copyright */}
         <div className="pt-4 text-center text-[11px] text-neutral-500">
           <p>
-            {t('footerCopyright')}
+            <FormattedText text={t('footerCopyright')} />
           </p>
           <p className="mt-1 text-neutral-600">
             {t('footerInspiration')}

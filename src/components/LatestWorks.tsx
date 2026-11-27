@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import { worksDetailData, type WorkDetailData } from '../data/works';
 import { WorkDetailModal } from './WorkDetailModal';
+import { FormattedText } from './FormattedText';
 
 interface LatestWorksProps {
   onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
@@ -132,10 +133,10 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                       <span>{work.year}</span>
                     </div>
                     <h3 className="text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors">
-                      {title}
+                      <FormattedText text={title} />
                     </h3>
                     <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                      {shortDesc}
+                      <FormattedText text={shortDesc} />
                     </p>
                   </div>
                 </div>

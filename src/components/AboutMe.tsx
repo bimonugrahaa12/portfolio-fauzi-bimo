@@ -39,7 +39,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
           </p>
 
           <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed transition-colors">
-            {t('aboutP2')}
+            <FormattedText text={t('aboutP2')} />
           </p>
 
           {/* Curved Hand-Drawn Arrow with animated SVG path */}
@@ -181,7 +181,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             </div>
             <div className="space-y-1">
               <div className="text-sm font-semibold text-neutral-900 dark:text-white">
-                {t('aboutExp2Title')}
+                <FormattedText text={t('aboutExp2Title')} />
               </div>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                 <FormattedText text={t('aboutExp2Desc')} />

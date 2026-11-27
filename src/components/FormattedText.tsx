@@ -5,19 +5,25 @@ interface FormattedTextProps {
   className?: string;
 }
 
-const TEAM_PATTERN = /(MI FAMILIA INA|KONCOKU INA)/g;
+const ITALIC_NAMES_PATTERN = /(MI FAMILIA INA|KONCOKU INA|Mi Familia|Basket Rabu Bahagia)/g;
+const ITALIC_NAMES = new Set([
+  'MI FAMILIA INA',
+  'KONCOKU INA',
+  'Mi Familia',
+  'Basket Rabu Bahagia',
+]);
 
 /**
- * Renders text while italicizing official 3x3 team names
- * (MI FAMILIA INA and KONCOKU INA) across cards, timelines, and modals.
+ * Renders text while italicizing official 3x3 team and basketball community
+ * names (MI FAMILIA INA, KONCOKU INA, Mi Familia, and Basket Rabu Bahagia).
  */
 export const FormattedText: React.FC<FormattedTextProps> = ({ text, className }) => {
-  const parts = text.split(TEAM_PATTERN);
+  const parts = text.split(ITALIC_NAMES_PATTERN);
 
   return (
     <span className={className}>
       {parts.map((part, idx) =>
-        part === 'MI FAMILIA INA' || part === 'KONCOKU INA' ? (
+        ITALIC_NAMES.has(part) ? (
           <em key={idx} className="italic font-medium">
             {part}
           </em>

@@ -2,7 +2,7 @@
 
 # Fauzi Bimo Nugroho — Personal Portfolio
 
-**Aparatur Sipil Negara (ASN) DPMPTSP Provinsi DKI Jakarta · Atlet Terdaftar FIBA 3x3 · Ketua Basket Rabu Bahagia**
+**Aparatur Sipil Negara (ASN) DPMPTSP Provinsi DKI Jakarta · Atlet Terdaftar FIBA 3x3 · Ketua Komunitas Basket *Mi Familia* & *Basket Rabu Bahagia***
 
 Website portofolio dwibahasa (**ID / EN**) dengan dukungan *Dark Mode* dan animasi pegas interaktif (*Motion*), menampilkan rekam jejak pelayanan publik terpadu di **UP PMPTSP Kelurahan Bintaro** serta kiprah kompetitif & komunitas di dunia bola basket Indonesia.
 
@@ -40,7 +40,7 @@ Website portofolio dwibahasa (**ID / EN**) dengan dukungan *Dark Mode* dan anima
 | **Instansi & Unit Tugas** | ASN DPMPTSP Provinsi DKI Jakarta · **UP PMPTSP Kelurahan Bintaro**, Jakarta Selatan *(Maret 2018 — Sekarang)* |
 | **Fokus Layanan Publik** | Perizinan & non-perizinan terpadu (**JAKEVO**), penerbitan NIB berbasis risiko (**OSS-RBA**), serta fasilitasi investasi daerah (*Zero Pungli*) |
 | **Kiprah Olahraga** | Atlet Basket Terdaftar **FIBA 3x3** — Kapolri 3x3 Cup (2023 & 2025) & Mandiri SSS 3x3 bersama tim *MI FAMILIA INA* dan *KONCOKU INA* |
-| **Kepemimpinan Komunitas** | **Ketua Basket Rabu Bahagia** (150+ anggota aktif) setiap Rabu 20:00–22:00 WIB di **The Forum Sports Hub Bintaro** |
+| **Kepemimpinan Komunitas** | **Ketua Komunitas Basket *Mi Familia* dan *Basket Rabu Bahagia*** (150+ anggota aktif) setiap Rabu 20:00–22:00 WIB di **The Forum Sports Hub Bintaro** |
 
 ---
 
@@ -216,5 +216,5 @@ Untuk mengaktifkan sinkronisasi database cloud:
 ---
 
 <div align="center">
-  <sub>© 2026 Fauzi Bimo Nugroho · UP PMPTSP Kelurahan Bintaro, DPMPTSP Provinsi DKI Jakarta & Ketua Basket Rabu Bahagia</sub>
+  <sub>© 2026 Fauzi Bimo Nugroho · UP PMPTSP Kelurahan Bintaro, DPMPTSP Provinsi DKI Jakarta & Ketua Komunitas Basket *Mi Familia* dan *Basket Rabu Bahagia*</sub>
 </div>

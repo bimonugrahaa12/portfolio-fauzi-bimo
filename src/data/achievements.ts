@@ -102,21 +102,21 @@ export const defaultAchievements: AchievementItem[] = [
       en: 'The Forum Sports Hub Bintaro, South Jakarta',
     },
     title: {
-      id: 'Ketua Komunitas & Liga Basket Rabu Bahagia',
-      en: 'Chairman of Basket Rabu Bahagia Sports Community & League',
+      id: 'Ketua Komunitas Basket Mi Familia & Basket Rabu Bahagia',
+      en: 'Chairman of Mi Familia & Basket Rabu Bahagia Communities',
     },
     subtitle: {
-      id: 'Memimpin komunitas olahraga inklusif 150+ anggota aktif serta penyelenggaraan mini-turnamen 3x3 & 5-on-5 rutin di Bintaro.',
-      en: 'Leading an inclusive 150+ member basketball community hosting regular 3x3 & 5-on-5 mini-tournaments in South Jakarta.',
+      id: 'Memimpin komunitas basket Mi Familia dan Basket Rabu Bahagia (150+ anggota aktif) serta penyelenggaraan mini-turnamen 3x3 & 5-on-5 di Bintaro.',
+      en: 'Leading the Mi Familia and Basket Rabu Bahagia communities (150+ active members) hosting regular 3x3 & 5-on-5 mini-tournaments in South Jakarta.',
     },
     details: {
       id: [
-        'Menjabat sebagai Ketua komunitas Basket Rabu Bahagia dengan menaungi 150+ pemain aktif di The Forum Sports Hub Bintaro.',
+        'Menjabat sebagai Ketua Komunitas Basket Mi Familia dan Basket Rabu Bahagia dengan menaungi 150+ pemain aktif di The Forum Sports Hub Bintaro.',
         'Menyelenggarakan pertandingan persahabatan dan mini-turnamen format 3x3 maupun 5-on-5 yang mempertemukan aparatur, pengusaha, dan warga.',
         'Melanjutkan rekam jejak penggerak kebugaran jasmani sejak menjabat di OSIS SMPN 10 Depok Seksi Kesegaran Jasmani & Daya Kreasi (2010–2011).',
       ],
       en: [
-        'Serving as Chairman of Basket Rabu Bahagia, leading an active 150+ player weekly basketball community at The Forum Sports Hub Bintaro.',
+        'Serving as Chairman of the Mi Familia and Basket Rabu Bahagia basketball communities, leading 150+ active players at The Forum Sports Hub Bintaro.',
         'Organizes recurring friendly scrimmages and 3x3 & 5-on-5 mini-tournaments bridging civil servants, entrepreneurs, and local residents.',
         'Carries forward early athletic leadership roots from serving on the Student Council Physical Fitness & Creativity division at SMPN 10 Depok (2010–2011).',
       ],

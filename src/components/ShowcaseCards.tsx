@@ -147,7 +147,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                       <span className="whitespace-nowrap shrink-0">{item.year}</span>
                     </div>
                     <h3 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-white group-hover:text-black dark:group-hover:text-white transition-colors leading-snug">
-                      {title}
+                      <FormattedText text={title} />
                     </h3>
                     <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                       <FormattedText text={subtitle} />

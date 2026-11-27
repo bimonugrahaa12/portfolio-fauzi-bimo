@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useApp } from '../context';
 import { AnimatedCounter } from './AnimatedCounter';
+import { FormattedText } from './FormattedText';
 
 interface HeroProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -88,7 +89,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               {t('heroBioPrefix')}
               <span className="font-semibold text-neutral-900 dark:text-white">{t('heroBioName')}</span>
               {t('heroBioRole')}
-              <span className="text-neutral-900 dark:text-white font-medium">{t('heroBioCommunity')}</span>.
+              <FormattedText
+                text={t('heroBioCommunity')}
+                className="text-neutral-900 dark:text-white font-medium"
+              />.
             </motion.p>
           </div>
 

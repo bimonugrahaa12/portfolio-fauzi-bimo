@@ -119,7 +119,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
 
               {/* Huge Article Title */}
               <h1 className="text-2xl sm:text-4xl font-normal tracking-tight text-neutral-900 dark:text-white font-display leading-tight">
-                {title}
+                <FormattedText text={title} />
               </h1>
 
               {/* Author Row */}
@@ -133,7 +133,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   </div>
                   <div className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                    {role}
+                    <FormattedText text={role} />
                   </div>
                 </div>
               </div>
@@ -156,7 +156,9 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               {/* Article Lead / Intro Paragraphs */}
               <div className="space-y-4 text-base sm:text-lg text-neutral-700 dark:text-neutral-200 leading-relaxed border-b border-black/[0.06] dark:border-white/[0.08] pb-8">
                 {content.intro.map((p, idx) => (
-                  <p key={idx}>{p}</p>
+                  <p key={idx}>
+                    <FormattedText text={p} />
+                  </p>
                 ))}
               </div>
 
@@ -165,12 +167,12 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                 {content.sections.map((section, sIdx) => (
                   <div key={sIdx} className="space-y-4">
                     <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-                      {section.heading}
+                      <FormattedText text={section.heading} />
                     </h2>
 
                     {section.paragraphs?.map((p, pIdx) => (
                       <p key={pIdx} className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                        {p}
+                        <FormattedText text={p} />
                       </p>
                     ))}
 
@@ -237,7 +239,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               {/* Conclusion Section */}
               <div className="p-6 rounded-2xl bg-neutral-100 dark:bg-[#181A22] border border-black/[0.05] dark:border-white/[0.06] text-center space-y-3">
                 <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 font-medium leading-relaxed">
-                  "{content.conclusion}"
+                  "<FormattedText text={content.conclusion} />"
                 </p>
                 <div className="text-xs text-neutral-500 dark:text-neutral-400">
                   — Fauzi Bimo Nugroho

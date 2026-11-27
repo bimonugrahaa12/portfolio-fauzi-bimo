@@ -111,7 +111,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
               {/* Title & Subtitle */}
               <div className="space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-neutral-900 dark:text-white font-display leading-snug">
-                  {title}
+                  <FormattedText text={title} />
                 </h2>
                 <p className="text-xs sm:text-sm font-medium text-neutral-500 dark:text-neutral-400">
                   {detail.subtitle}
@@ -134,7 +134,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                   <span>{detail.roleTitle}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                  {detail.roleDesc}
+                  <FormattedText text={detail.roleDesc} />
                 </p>
               </div>
 
@@ -147,7 +147,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                   {detail.highlights.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                      <span>{item}</span>
+                      <FormattedText text={item} />
                     </li>
                   ))}
                 </ul>
