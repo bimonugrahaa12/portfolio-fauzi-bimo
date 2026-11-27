@@ -124,10 +124,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </motion.a>
 
             <motion.a
-              href="https://instagram.com/bimonugrahaa"
+              href="https://www.instagram.com/bimonugrahaa?evlk=MWJ5ejNtY3FyenN6Mw=="
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram Fauzi Bimo Nugroho"
+              aria-label="Instagram @bimonugraha"
+              title="Instagram @bimonugraha"
               whileHover={{ scale: 1.15, rotate: 6 }}
               whileTap={{ scale: 0.9 }}
               className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-neutral-300 hover:text-white shadow-sm"

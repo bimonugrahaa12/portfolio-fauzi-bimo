@@ -204,7 +204,7 @@ Untuk mengaktifkan sinkronisasi database cloud:
 
 - **Email**: [`bimonugroho.12jan@gmail.com`](mailto:bimonugroho.12jan@gmail.com)
 - **Direktori Atlet FIBA 3x3**: [play.fiba3x3.com](https://play.fiba3x3.com)
-- **Instagram**: [@bimonugrahaa](https://instagram.com/bimonugrahaa)
+- **Instagram**: [@bimonugraha](https://www.instagram.com/bimonugrahaa?evlk=MWJ5ejNtY3FyenN6Mw==)
 - **GitHub**: [@bimonugrahaa12](https://github.com/bimonugrahaa12)
 - **Layanan Publik DKI Jakarta**: [jakevo.jakarta.go.id](https://jakevo.jakarta.go.id) · [oss.go.id](https://oss.go.id)
 

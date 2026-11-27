@@ -182,13 +182,13 @@ export const BasketballCommunity: React.FC = () => {
                   "Kebugaran di lapangan mendukung ketajaman melayani masyarakat."
                 </span>
                 <a
-                  href="https://instagram.com/bimonugrahaa"
+                  href="https://www.instagram.com/bimonugrahaa?evlk=MWJ5ejNtY3FyenN6Mw=="
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-xs font-bold text-orange-400 hover:text-orange-300"
                 >
                   <InstagramIcon className="w-4 h-4" />
-                  <span>Follow @bimonugrahaa</span>
+                  <span>Follow @bimonugraha</span>
                 </a>
               </div>
             </div>
