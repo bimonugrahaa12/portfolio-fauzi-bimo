@@ -12,8 +12,6 @@ export const translations = {
     navArticles: 'Panduan & Wawasan',
     navLetsChat: 'Hubungi Bimo',
     navRole: 'ASN DPMPTSP & Atlet FIBA 3x3',
-    navSupabaseOnline: 'Database Cloud Aktif',
-    navSupabaseLocal: 'Penyimpanan Lokal Aktif',
 
     // Hero
     heroMetricClients: '+200',
@@ -168,8 +166,6 @@ export const translations = {
     navArticles: 'Guides & Insights',
     navLetsChat: "Let's Chat",
     navRole: 'DPMPTSP Civil Servant & FIBA 3x3 Athlete',
-    navSupabaseOnline: 'Supabase Online',
-    navSupabaseLocal: 'Local Storage Mode',
 
     // Hero
     heroMetricClients: '+200',

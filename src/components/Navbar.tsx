@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ArrowUpRight, Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
-import { isSupabaseConfigured } from '../lib/supabase';
 
 interface NavbarProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -152,12 +151,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   <Moon className="w-4 h-4 text-neutral-700" />
                 )}
               </motion.button>
-
-              {/* Supabase status indicator */}
-              <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/[0.04] dark:bg-white/[0.05] text-[11px] text-neutral-600 dark:text-neutral-400">
-                <span className={`w-2 h-2 rounded-full ${isSupabaseConfigured ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
-                <span>{isSupabaseConfigured ? t('navSupabaseOnline') : t('navSupabaseLocal')}</span>
-              </div>
 
               {/* Primary CTA */}
               <motion.button

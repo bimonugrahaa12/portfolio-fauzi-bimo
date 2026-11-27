@@ -97,7 +97,7 @@ Aplikasi dirancang sebagai *single-page showcase* bertema editorial minimalis (*
 
 | Section | Komponen Utama | Fungsionalitas |
 | :--- | :--- | :--- |
-| **Navbar & Controls** | `Navbar.tsx`, `ScrollProgress.tsx` | Navigasi *smooth scroll* dengan pill animasi, pengalih bahasa **ID \| EN** (`AppContext`), pengalih tema **Light / Dark**, serta indikator status koneksi Supabase / Penyimpanan Lokal. |
+| **Navbar & Controls** | `Navbar.tsx`, `ScrollProgress.tsx` | Navigasi *smooth scroll* dengan pill animasi, pengalih bahasa **ID \| EN** (`AppContext`), dan pengalih tema **Light / Dark**. |
 | **Hero** | `Hero.tsx` | Counter capaian (`+200` Mitra & `+50` Inisiatif), tipografi display *Syne* + *Plus Jakarta Sans*, badge lokasi tugas Bintaro, dan tombol CTA ke **Konsultasi Perizinan** maupun **RSVP Basket**. |
 | **Tentang Saya** | `AboutMe.tsx`, `FormattedText.tsx` | Bento grid naratif mencakup metrik efisiensi **120%** (*Survei IKM 2024*), pengalaman **8+ tahun** di DPMPTSP, dan pencapaian FIBA 3x3 (*MI FAMILIA INA* & *KONCOKU INA*). |
 | **Prestasi ASN & Basket** | `ShowcaseCards.tsx`, `AchievementModal.tsx` | Etalase prestasi resmi ASN & Bola Basket dengan filter kategori (**Semua**, **Prestasi ASN**, **Prestasi Basket**) serta modal rincian capaian. |
