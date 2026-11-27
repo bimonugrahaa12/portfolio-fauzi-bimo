@@ -1,99 +1,215 @@
-# Portofolio Fauzi Bimo Nugroho — ASN DPMPTSP & Ketua Basket Rabu Bahagia
+<div align="center">
 
-Website portofolio profesional berstandar modern (*Dribbble Wolfpixel inspired UI/UX*) yang dirancang khusus untuk **Fauzi Bimo Nugroho**, seorang Aparatur Sipil Negara (ASN) di Dinas Penanaman Modal dan Pelayanan Terpadu Satu Pintu (DPMPTSP) Provinsi DKI Jakarta yang saat ini bertugas di **UP PMPTSP Kelurahan Bintaro**, Kota Administrasi Jakarta Selatan.
+# Fauzi Bimo Nugroho — Personal Portfolio
 
----
+**Aparatur Sipil Negara (ASN) DPMPTSP Provinsi DKI Jakarta · Atlet Terdaftar FIBA 3x3 · Ketua Basket Rabu Bahagia**
 
-## 🌟 Fitur Utama & Struktur Konten
+Website portofolio dwibahasa (**ID / EN**) dengan dukungan *Dark Mode* dan animasi pegas interaktif (*Motion*), menampilkan rekam jejak pelayanan publik terpadu di **UP PMPTSP Kelurahan Bintaro** serta kiprah kompetitif & komunitas di dunia bola basket Indonesia.
 
-1. **Header & Identitas Resmi**:
-   - Status aktif ASN di UP PMPTSP Kelurahan Bintaro, Jakarta Selatan.
-   - Status kepemimpinan komunitas basket **Basket Rabu Bahagia**.
-   - Tautan langsung ke Instagram resmi (**[@bimonugrahaa](https://instagram.com/bimonugrahaa)**) dan GitHub (**[bimonugrahaa12](https://github.com/bimonugrahaa12)**).
+<p>
+  <img src="https://img.shields.io/badge/React-19.3-111111?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7.0-111111?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-8.3-111111?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-111111?style=flat-square&logo=tailwindcss&logoColor=06B6D4" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Motion-v14-111111?style=flat-square&logo=framer&logoColor=white" alt="Motion" />
+  <img src="https://img.shields.io/badge/Supabase-Postgres-111111?style=flat-square&logo=supabase&logoColor=3ECF8E" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Bahasa-ID_%7C_EN-059669?style=flat-square" alt="Bilingual ID EN" />
+  <img src="https://img.shields.io/badge/Theme-Light_%2F_Dark-334155?style=flat-square" alt="Light and Dark Mode" />
+</p>
 
-2. **Pilar Kompetensi Pelayanan Terpadu**:
-   - **Pelayanan Perizinan & Nonperizinan**: Pengurusan izin berusaha (NIB via OSS-RBA) maupun non-berusaha (izin lingkungan, reklame, izin operasional terpadu daerah) dalam satu sistem terintegrasi.
-   - **Fasilitasi & Promosi Investasi**: Mendorong masuknya penanaman modal dan menyediakan data potensi investasi daerah kawasan Bintaro & Jakarta Selatan, yang terdokumentasi melalui portofolio web.
-   - **Konsultasi & Pendampingan**: Memberikan informasi persyaratan, prosedur, regulasi, serta pendampingan langsung bagi pelaku UMKM hingga korporasi.
+<p>
+  <a href="#profil-singkat">Profil</a> ·
+  <a href="#sorotan-visual">Sorotan Visual</a> ·
+  <a href="#fitur-utama">Fitur Utama</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#struktur-direktori">Struktur Direktori</a> ·
+  <a href="#instalasi-lokal">Instalasi Lokal</a> ·
+  <a href="#tautan-resmi">Kontak</a>
+</p>
 
-3. **Portofolio Pengembangan Web (Dokumentasi Investasi)**:
-   - **SIP-Bintaro (Sistem Informasi Potensi Investasi Bintaro)**: Platform pemetaan zonasi & peluang investasi.
-   - **Portal Asistensi NIB Digital Jakarta Selatan**: Asistensi mandiri KBLI & verifikasi OSS-RBA.
-   - **Katalog Promosi Produk UMKM Kelurahan Bintaro**: Etalase digital mitra usaha binaan.
-
-4. **Komunitas Basket: "Basket Rabu Bahagia" & Hobi Basket**:
-   - Jadwal Rutin: **Setiap Hari Rabu, Jam 20:00 WIB (Jam 8 Malam)**.
-   - Lokasi / Homecourt: **Lapangan The Forum Sports Hub Bintaro, Jakarta Selatan**.
-   - Frekuensi: **2 sampai 3 kali dalam seminggu** menjaga kebugaran & stamina kerja.
-   - Fitur Interaktif: **Formulir RSVP Main Bareng** yang langsung tersimpan ke database Supabase.
-
-5. **Konsultasi & Booking Janji Temu Terpadu**:
-   - Formulir pendaftaran konsultasi perizinan langsung di UP PMPTSP Kelurahan Bintaro.
-   - Terintegrasi dengan database **Supabase** (`consultations` table).
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+## Profil Singkat
 
-- **Framework**: React 19 + TypeScript + Vite
-- **Styling**: Tailwind CSS v4 + Custom Obsidian & Neon Accents (Wolfpixel Aesthetic)
-- **Database**: Supabase (`@supabase/supabase-js`)
-- **Icons**: Lucide React + Custom SVG Brand Icons
-- **Repository**: Akun GitHub **[bimonugrahaa12](https://github.com/bimonugrahaa12)**
+| Aspek | Keterangan |
+| :--- | :--- |
+| **Nama Lengkap** | **Fauzi Bimo Nugroho** |
+| **Instansi & Unit Tugas** | ASN DPMPTSP Provinsi DKI Jakarta · **UP PMPTSP Kelurahan Bintaro**, Jakarta Selatan *(Maret 2018 — Sekarang)* |
+| **Fokus Layanan Publik** | Perizinan & non-perizinan terpadu (**JAKEVO**), penerbitan NIB berbasis risiko (**OSS-RBA**), serta fasilitasi investasi daerah (*Zero Pungli*) |
+| **Kiprah Olahraga** | Atlet Basket Terdaftar **FIBA 3x3** — Kapolri 3x3 Cup (2023 & 2025) & Mandiri SSS 3x3 bersama tim *MI FAMILIA INA* dan *KONCOKU INA* |
+| **Kepemimpinan Komunitas** | **Ketua Basket Rabu Bahagia** (150+ anggota aktif) setiap Rabu 20:00–22:00 WIB di **The Forum Sports Hub Bintaro** |
 
 ---
 
-## 🗄️ Konfigurasi Supabase
+## Sorotan Visual
 
-1. Buka dashboard Supabase Anda (seperti pada tab browser `Organization x` di akun Anda).
-2. Buat project baru atau pilih project yang sudah ada.
-3. Masuk ke menu **SQL Editor**, buka file `supabase/schema.sql` pada repository ini, salin seluruh isinya dan jalankan (**Run**). Script ini akan membuat:
-   - Tabel `consultations` (untuk janji temu perizinan)
-   - Tabel `basketball_rsvps` (untuk RSVP main basket Rabu malam)
-   - Tabel `testimonials` (buku tamu & ulasan)
-   - Row Level Security (RLS) policies untuk keamanan akses.
-4. Buka **Project Settings** -> **API**, salin **Project URL** dan **anon public key**.
-5. Isi di file `.env`:
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="public/images/jakevo-portal.jpg" alt="Portal JAKEVO DPMPTSP DKI Jakarta" width="100%" />
+      <br />
+      <sub><strong>JAKEVO Portal</strong><br />Pelayanan perizinan & non-perizinan DKI Jakarta (<code>jakevo.jakarta.go.id</code>)</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="public/images/oss-portal.jpg" alt="Portal OSS-RBA BKPM" width="100%" />
+      <br />
+      <sub><strong>OSS-RBA Gateway</strong><br />Pendampingan NIB & KBLI bagi UMKM Jakarta Selatan (<code>oss.go.id</code>)</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="public/images/fiba-3x3-match.jpg" alt="Pertandingan FIBA 3x3" width="100%" />
+      <br />
+      <sub><strong>FIBA 3x3 & Komunitas</strong><br />Rekam jejak turnamen resmi 3x3 & Basket Rabu Bahagia Hub</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>Lihat dokumentasi aset foto lainnya di repository</summary>
+<br />
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="public/images/asn-balaikota.jpg" alt="ASN DPMPTSP Provinsi DKI Jakarta" width="100%" />
+      <br />
+      <sub><strong>Prestasi ASN</strong> — Layanan Prima & IKM UP PMPTSP</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="public/images/basket-court.jpg" alt="Lapangan Basket Indoor The Forum Bintaro" width="100%" />
+      <br />
+      <sub><strong>Homecourt</strong> — The Forum Sports Hub Bintaro</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="public/images/article-basket-cover.jpg" alt="Panduan Basket & Komunitas" width="100%" />
+      <br />
+      <sub><strong>Panduan & Wawasan</strong> — Artikel edukasi layanan & olahraga</sub>
+    </td>
+  </tr>
+</table>
+</details>
+
+---
+
+## Fitur Utama
+
+Aplikasi dirancang sebagai *single-page showcase* bertema editorial minimalis (*off-white* `#F7F7F8` & *obsidian dark mode* `#0A0B0E`) dengan pengalaman interaktif di setiap bagian:
+
+| Section | Komponen Utama | Fungsionalitas |
+| :--- | :--- | :--- |
+| **Navbar & Controls** | `Navbar.tsx`, `ScrollProgress.tsx` | Navigasi *smooth scroll* dengan pill animasi, pengalih bahasa **ID \| EN** (`AppContext`), pengalih tema **Light / Dark**, serta indikator status koneksi Supabase / Penyimpanan Lokal. |
+| **Hero** | `Hero.tsx` | Counter capaian (`+200` Mitra & `+50` Inisiatif), tipografi display *Syne* + *Plus Jakarta Sans*, badge lokasi tugas Bintaro, dan tombol CTA ke **Konsultasi Perizinan** maupun **RSVP Basket**. |
+| **Tentang Saya** | `AboutMe.tsx`, `FormattedText.tsx` | Bento grid naratif mencakup metrik efisiensi **120%** (*Survei IKM 2024*), pengalaman **8+ tahun** di DPMPTSP, dan pencapaian FIBA 3x3 (*MI FAMILIA INA* & *KONCOKU INA*). |
+| **Prestasi ASN & Basket** | `ShowcaseCards.tsx`, `AchievementModal.tsx` | Etalase prestasi dengan filter kategori (**Semua**, **Prestasi ASN**, **Prestasi Basket**), modal rincian capaian, serta form **Tambah Prestasi** persisten di `localStorage`. |
+| **Perjalanan Dedikasi** | `JourneyTimeline.tsx` | Linimasa model *accordion* dari pengabdian UP PMPTSP Kel. Bintaro & DPMPTSP DKI Jakarta (**Maret 2018 — Sekarang / Nov 2026**), atlet FIBA 3x3, The Forum Bintaro, hingga OSIS SMPN 10 Depok (2010–2011). |
+| **Banner Konsultasi** | `ConsultationBanner.tsx` | Sorotan komitmen pelayanan **Zero Pungli** (bebas pungutan liar) dengan akses cepat penjadwalan konsultasi gratis. |
+| **Portofolio & Inovasi** | `LatestWorks.tsx`, `WorkDetailModal.tsx` | Portofolio interaktif berfilter (**Perizinan & Digital**, **Investasi Daerah**, **Komunitas Olahraga**) lengkap dengan modal detail peran, highlight layanan, dan tautan portal resmi. |
+| **Panduan & Wawasan** | `InsightsBlog.tsx`, `ArticleModal.tsx` | 3 artikel edukasi dwibahasa lengkap (*JAKEVO*, *NIB OSS-RBA*, serta *FIBA 3x3 & Basket Rabu Bahagia*) dengan tata letak baca dan langkah terstruktur. |
+| **Booking & RSVP Modal** | `BookingModal.tsx`, `supabase.ts` | Formulir dua tab (**Konsultasi ASN DPMPTSP** & **RSVP Basket Rabu Bahagia**) yang terhubung ke tabel Supabase dan otomatis fallback ke `localStorage` saat mode offline. |
+| **Footer** | `Footer.tsx`, `Icons.tsx` | Salin alamat email sekali klik dengan toast konfirmasi (`bimonugroho.12jan@gmail.com`) serta tautan ke FIBA 3x3, Instagram, dan GitHub. |
+
+---
+
+## Tech Stack
+
+| Kategori | Teknologi | Versi / Catatan |
+| :--- | :--- | :--- |
+| **UI Framework** | React + TypeScript | `react` `^19.3.1`, `typescript` `~7.0.2` |
+| **Build Tool** | Vite | `vite` `^8.3.6`, `@vitejs/plugin-react` `^6.1.2` |
+| **Styling & Typography** | Tailwind CSS v4 | `@tailwindcss/vite` `^4.3.5` + *Plus Jakarta Sans* & *Syne* |
+| **Motion & Interactions** | Motion | `motion` `^14.14.0` (*scroll animations, layoutId pills, ripple click*) |
+| **Backend & Database** | Supabase | `@supabase/supabase-js` `^2.119.2` + `localStorage` fallback |
+| **Icons & Linting** | Lucide React & Oxlint | `lucide-react` `^1.78.0`, `oxlint` `^1.90.0` |
+
+---
+
+## Struktur Direktori
+
+```text
+portfolio-fauzi-bimo/
+├── public/
+│   ├── images/                  # Foto asli aset portofolio, prestasi & sampul artikel
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── components/              # Komponen UI (Navbar, Hero, AboutMe, ShowcaseCards, Modals, dll.)
+│   ├── context/                 # State global dwibahasa ID/EN & Light/Dark theme
+│   │   ├── AppContext.tsx
+│   │   ├── contextDefinition.ts
+│   │   ├── translations.ts
+│   │   ├── useApp.ts
+│   │   └── index.ts
+│   ├── data/                    # Konten terstruktur dwibahasa
+│   │   ├── achievements.ts      # Data prestasi default ASN & Bola Basket
+│   │   ├── articles.ts          # Konten lengkap 3 artikel panduan layanan & basket
+│   │   └── works.ts             # Detail proyek JAKEVO, OSS-RBA, & FIBA 3x3 Hub
+│   ├── lib/
+│   │   └── supabase.ts          # Client Supabase + penyimpanan lokal fallback
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── supabase/
+│   └── schema.sql               # Skema tabel consultations, basketball_rsvps, & testimonials + RLS
+├── .env.example                 # Template variabel environment Supabase
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+---
+
+## Instalasi Lokal
+
+### 1. Prasyarat
+- **Node.js** (disarankan v20+) dan **npm**
+
+### 2. Clone & Install
+```bash
+git clone https://github.com/bimonugrahaa12/portfolio-fauzi-bimo.git
+cd portfolio-fauzi-bimo
+npm install
+```
+
+### 3. Konfigurasi Database Supabase (Opsional)
+
+> [!NOTE]
+> Website tetap berjalan **100% normal tanpa konfigurasi Supabase** karena formulir konsultasi dan RSVP otomatis menggunakan mode penyimpanan lokal (`localStorage`) sebagai fallback.
+
+Untuk mengaktifkan sinkronisasi database cloud:
+1. Salin file `.env.example` menjadi `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Buka dashboard proyek Anda di [Supabase](https://supabase.com), masuk ke **SQL Editor**, lalu jalankan seluruh isi skrip [`supabase/schema.sql`](supabase/schema.sql) untuk membuat tabel `consultations`, `basketball_rsvps`, dan `testimonials` beserta kebijakan *Row Level Security (RLS)*.
+3. Ambil **Project URL** dan **anon public key** dari menu **Project Settings -> API**, lalu isi ke `.env`:
    ```env
    VITE_SUPABASE_URL=https://your-project-id.supabase.co
    VITE_SUPABASE_ANON_KEY=your-anon-key-here
    ```
-*(Catatan: Jika Supabase belum dikonfigurasi, sistem secara otomatis berjalan dalam mode fallback lokal yang tetap berfungsi 100% tanpa error)*
+
+### 4. Perintah Pengembangan & Build
+
+| Perintah | Fungsi |
+| :--- | :--- |
+| `npm run dev` | Menjalankan server pengembangan Vite (`http://localhost:5173`) |
+| `npm run lint` | Menjalankan pemeriksaan kode menggunakan `oxlint` |
+| `npm run build` | Type-check TypeScript (`tsc -b`) sekaligus bundle produksi Vite ke `dist/` |
+| `npm run preview` | Menjalankan pratinjau hasil build produksi secara lokal |
 
 ---
 
-## 🚀 Menjalankan Proyek Lokal
+## Tautan Resmi
 
-```bash
-# Masuk ke direktori proyek
-cd portfolio-fauzi-bimo
-
-# Install dependencies (jika baru pertama kali)
-npm install
-
-# Jalankan server development
-npm run dev
-
-# Build untuk produksi (bebas error / bug)
-npm run build
-```
+- **Email**: [`bimonugroho.12jan@gmail.com`](mailto:bimonugroho.12jan@gmail.com)
+- **Direktori Atlet FIBA 3x3**: [play.fiba3x3.com](https://play.fiba3x3.com)
+- **Instagram**: [@bimonugrahaa](https://instagram.com/bimonugrahaa)
+- **GitHub**: [@bimonugrahaa12](https://github.com/bimonugrahaa12)
+- **Layanan Publik DKI Jakarta**: [jakevo.jakarta.go.id](https://jakevo.jakarta.go.id) · [oss.go.id](https://oss.go.id)
 
 ---
 
-## 📤 Cara Upload ke GitHub Akun `bimonugrahaa12`
-
-Repository lokal ini sudah dikonfigurasi secara khusus dengan identitas `bimonugrahaa12` (bukan akun lama).
-
-Untuk mengunggah:
-1. Buka [GitHub](https://github.com) dengan akun **bimonugrahaa12** (seperti yang terlihat pada screenshot dashboard).
-2. Buat repository baru bernama: `portfolio-fauzi-bimo` (set sebagai Public).
-3. Jalankan perintah berikut di terminal:
-   ```bash
-   git branch -M main
-   git remote add origin https://github.com/bimonugrahaa12/portfolio-fauzi-bimo.git
-   git push -u origin main
-   ```
-Atau jalankan file skrip otomatis:
-```bash
-./push-to-github.bat
-```
+<div align="center">
+  <sub>© 2026 Fauzi Bimo Nugroho · UP PMPTSP Kelurahan Bintaro, DPMPTSP Provinsi DKI Jakarta & Ketua Basket Rabu Bahagia</sub>
+</div>
