@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Plus, Trophy, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Trophy, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import {
@@ -7,10 +7,8 @@ import {
   type AchievementCategory,
   type AchievementItem,
 } from '../data/achievements';
-import { AchievementDetailModal, AddAchievementModal } from './AchievementModal';
+import { AchievementDetailModal } from './AchievementModal';
 import { FormattedText } from './FormattedText';
-
-const STORAGE_KEY = 'bimo_achievements_v1';
 
 interface ShowcaseCardsProps {
   onSelectProject?: (title: string) => void;
@@ -19,44 +17,13 @@ interface ShowcaseCardsProps {
 export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
   const { language, t } = useApp();
   const [activeFilter, setActiveFilter] = useState<'all' | AchievementCategory>('all');
-  const [customAchievements, setCustomAchievements] = useState<AchievementItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? (JSON.parse(saved) as AchievementItem[]) : [];
-    } catch {
-      return [];
-    }
-  });
   const [selectedItem, setSelectedItem] = useState<AchievementItem | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
-  const [addOpen, setAddOpen] = useState(false);
-
-  const allAchievements = [...defaultAchievements, ...customAchievements];
 
   const filteredAchievements =
     activeFilter === 'all'
-      ? allAchievements
-      : allAchievements.filter((item) => item.category === activeFilter);
-
-  const handleAddAchievement = (newItem: AchievementItem) => {
-    const updated = [...customAchievements, newItem];
-    setCustomAchievements(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  };
-
-  const handleDeleteCustom = (id: string) => {
-    const updated = customAchievements.filter((item) => item.id !== id);
-    setCustomAchievements(updated);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  };
+      ? defaultAchievements
+      : defaultAchievements.filter((item) => item.category === activeFilter);
 
   const filterTabs: { key: 'all' | AchievementCategory; label: string }[] = [
     { key: 'all', label: t('achFilterAll') },
@@ -86,45 +53,31 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-neutral-100/70 dark:bg-[#181A22] rounded-full border border-black/[0.04] dark:border-white/[0.06]">
-            {filterTabs.map((tab) => (
-              <motion.button
-                key={tab.key}
-                type="button"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setActiveFilter(tab.key)}
-                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
-                  activeFilter === tab.key
-                    ? 'text-white dark:text-neutral-900'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
-                }`}
-              >
-                {activeFilter === tab.key && (
-                  <motion.div
-                    layoutId="active-ach-filter"
-                    className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-full shadow-sm"
-                    transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                  />
-                )}
-                <span className="relative z-10">{tab.label}</span>
-              </motion.button>
-            ))}
-          </div>
-
-          {/* Add Achievement Button */}
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.04, y: -1 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => setAddOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/15 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold shadow-xs whitespace-nowrap transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{t('achAddBtn')}</span>
-          </motion.button>
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-neutral-100/70 dark:bg-[#181A22] rounded-full border border-black/[0.04] dark:border-white/[0.06]">
+          {filterTabs.map((tab) => (
+            <motion.button
+              key={tab.key}
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => setActiveFilter(tab.key)}
+              className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
+                activeFilter === tab.key
+                  ? 'text-white dark:text-neutral-900'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+              }`}
+            >
+              {activeFilter === tab.key && (
+                <motion.div
+                  layoutId="active-ach-filter"
+                  className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-full shadow-sm"
+                  transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
+            </motion.button>
+          ))}
         </div>
       </motion.div>
 
@@ -207,18 +160,11 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
         </AnimatePresence>
       </motion.div>
 
-      {/* Modals for viewing details and adding new ASN/Basketball achievements */}
+      {/* Modal for viewing ASN/Basketball achievement details */}
       <AchievementDetailModal
         achievement={selectedItem}
         isOpen={detailOpen}
         onClose={() => setDetailOpen(false)}
-        onDeleteCustom={handleDeleteCustom}
-      />
-
-      <AddAchievementModal
-        isOpen={addOpen}
-        onClose={() => setAddOpen(false)}
-        onAdd={handleAddAchievement}
       />
     </section>
   );

@@ -57,7 +57,6 @@ export const translations = {
     achFilterAll: 'Semua',
     achFilterAsn: 'Prestasi ASN',
     achFilterBasket: 'Prestasi Basket',
-    achAddBtn: 'Tambah Prestasi',
 
     // Showcase (Legacy / Fallback)
     showcaseTitle1: 'JAKEVO — Pelayanan Perizinan & Non-Perizinan',
@@ -214,7 +213,6 @@ export const translations = {
     achFilterAll: 'All',
     achFilterAsn: 'Civil Service (ASN)',
     achFilterBasket: 'Basketball',
-    achAddBtn: 'Add Achievement',
 
     // Showcase (Legacy / Fallback)
     showcaseTitle1: 'JAKEVO — Licensing & Non-Licensing Portal',

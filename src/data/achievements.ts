@@ -12,7 +12,6 @@ export interface AchievementItem {
   title: { id: string; en: string };
   subtitle: { id: string; en: string };
   details: { id: string[]; en: string[] };
-  isCustom?: boolean;
 }
 
 export const defaultAchievements: AchievementItem[] = [
