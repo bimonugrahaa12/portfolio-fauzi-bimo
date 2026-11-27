@@ -144,6 +144,7 @@ portfolio-fauzi-bimo/
 │   │   ├── articles.ts          # Konten lengkap 3 artikel panduan layanan & basket
 │   │   └── works.ts             # Detail proyek JAKEVO, OSS-RBA, & FIBA 3x3 Hub
 │   ├── lib/
+│   │   ├── notifications.ts     # Notifikasi email otomatis ke Gmail via Web3Forms
 │   │   └── supabase.ts          # Client Supabase + penyimpanan lokal fallback
 │   ├── types/
 │   │   └── index.ts
@@ -183,10 +184,11 @@ Untuk mengaktifkan sinkronisasi database cloud:
    cp .env.example .env
    ```
 2. Buka dashboard proyek Anda di [Supabase](https://supabase.com), masuk ke **SQL Editor**, lalu jalankan seluruh isi skrip [`supabase/schema.sql`](supabase/schema.sql) untuk membuat tabel `consultations`, `basketball_rsvps`, dan `testimonials` beserta kebijakan *Row Level Security (RLS)*.
-3. Ambil **Project URL** dan **anon public key** dari menu **Project Settings -> API**, lalu isi ke `.env`:
+3. Ambil **Project URL** dan **anon public / publishable key** dari menu **Project Settings -> API**, lalu isi ke `.env` *(opsional tambahkan `VITE_WEB3FORMS_ACCESS_KEY` dari [Web3Forms](https://web3forms.com) untuk notifikasi email langsung ke Gmail)*:
    ```env
    VITE_SUPABASE_URL=https://your-project-id.supabase.co
    VITE_SUPABASE_ANON_KEY=your-anon-key-here
+   VITE_WEB3FORMS_ACCESS_KEY=your-web3forms-access-key-here
    ```
 
 ### 4. Perintah Pengembangan & Build

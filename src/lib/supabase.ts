@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { ConsultationFormState, BasketballRsvpState, TestimonialMessage } from '../types';
+import { notifyBasketballRsvpEmail, notifyConsultationEmail } from './notifications';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey =
@@ -24,9 +25,18 @@ export const supabase = isSupabaseConfigured
 const LOCAL_STORAGE_CONSULTATIONS = 'fbn_consultations_v1';
 const LOCAL_STORAGE_RSVPS = 'fbn_basketball_rsvps_v1';
 
+function saveLocalRecord<T>(storageKey: string, item: T): void {
+  const existing = JSON.parse(localStorage.getItem(storageKey) || '[]') as T[];
+  existing.unshift(item);
+  localStorage.setItem(storageKey, JSON.stringify(existing));
+}
+
 export async function submitConsultation(data: ConsultationFormState): Promise<{ success: boolean; message: string; id?: string }> {
   try {
-    if (supabase && isSupabaseConfigured) {
+    const insertToSupabase = async (): Promise<boolean> => {
+      if (!supabase || !isSupabaseConfigured) {
+        return false;
+      }
       const { error } = await supabase
         .from('consultations')
         .insert([
@@ -45,29 +55,39 @@ export async function submitConsultation(data: ConsultationFormState): Promise<{
 
       if (error) {
         console.warn('Supabase insert failed, fallback to local store:', error.message);
-      } else {
-        return {
-          success: true,
-          message: 'Permohonan konsultasi berhasil tersimpan di database Supabase UP PMPTSP Kelurahan Bintaro!'
-        };
+        return false;
       }
+      return true;
+    };
+
+    const [savedToSupabase, emailSent] = await Promise.all([
+      insertToSupabase(),
+      notifyConsultationEmail(data),
+    ]);
+
+    if (savedToSupabase) {
+      return {
+        success: true,
+        message: emailSent
+          ? 'Permohonan konsultasi tersimpan di Supabase & notifikasi email langsung terkirim ke Pak Bimo!'
+          : 'Permohonan konsultasi berhasil tersimpan di database Supabase UP PMPTSP Kelurahan Bintaro!'
+      };
     }
 
-    // Graceful offline / demo storage fallback
-    const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_CONSULTATIONS) || '[]');
-    const newEntry = {
+    const localId = 'local-' + Date.now();
+    saveLocalRecord(LOCAL_STORAGE_CONSULTATIONS, {
       ...data,
-      id: 'local-' + Date.now(),
+      id: localId,
       created_at: new Date().toISOString(),
       status: 'pending (demo mode)'
-    };
-    existing.unshift(newEntry);
-    localStorage.setItem(LOCAL_STORAGE_CONSULTATIONS, JSON.stringify(existing));
+    });
 
     return {
       success: true,
-      message: 'Permohonan konsultasi berhasil dicatat secara lokal (hubungkan Supabase untuk integrasi cloud langsung)!',
-      id: newEntry.id
+      message: emailSent
+        ? 'Permohonan konsultasi berhasil dicatat & notifikasi email terkirim ke Pak Bimo!'
+        : 'Permohonan konsultasi berhasil dicatat secara lokal (hubungkan Supabase untuk integrasi cloud langsung)!',
+      id: localId
     };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : 'Terjadi kendala jaringan';
@@ -77,7 +97,10 @@ export async function submitConsultation(data: ConsultationFormState): Promise<{
 
 export async function submitBasketballRsvp(data: BasketballRsvpState): Promise<{ success: boolean; message: string; id?: string }> {
   try {
-    if (supabase && isSupabaseConfigured) {
+    const insertToSupabase = async (): Promise<{ ok: boolean; id?: string }> => {
+      if (!supabase || !isSupabaseConfigured) {
+        return { ok: false };
+      }
       const { data: inserted, error } = await supabase
         .from('basketball_rsvps')
         .insert([
@@ -97,29 +120,39 @@ export async function submitBasketballRsvp(data: BasketballRsvpState): Promise<{
 
       if (error) {
         console.warn('Supabase RSVP insert error, fallback to local store:', error.message);
-      } else {
-        return {
-          success: true,
-          message: 'RSVP berhasil tersimpan! Sampai jumpa di The Forum Sports Hub Bintaro Rabu jam 20:00 WIB!',
-          id: inserted?.id
-        };
+        return { ok: false };
       }
+      return { ok: true, id: inserted?.id };
+    };
+
+    const [supaRes, emailSent] = await Promise.all([
+      insertToSupabase(),
+      notifyBasketballRsvpEmail(data),
+    ]);
+
+    if (supaRes.ok) {
+      return {
+        success: true,
+        message: emailSent
+          ? 'RSVP tersimpan di Supabase & notifikasi email langsung terkirim! Sampai jumpa di The Forum Bintaro Rabu jam 20:00 WIB!'
+          : 'RSVP berhasil tersimpan! Sampai jumpa di The Forum Sports Hub Bintaro Rabu jam 20:00 WIB!',
+        id: supaRes.id
+      };
     }
 
-    // Local fallback
-    const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_RSVPS) || '[]');
-    const newRsvp = {
+    const rsvpId = 'rsvp-' + Date.now();
+    saveLocalRecord(LOCAL_STORAGE_RSVPS, {
       ...data,
-      id: 'rsvp-' + Date.now(),
+      id: rsvpId,
       created_at: new Date().toISOString()
-    };
-    existing.unshift(newRsvp);
-    localStorage.setItem(LOCAL_STORAGE_RSVPS, JSON.stringify(existing));
+    });
 
     return {
       success: true,
-      message: 'RSVP tercatat! Jangan lupa bawa jersey & sepatu basket Rabu jam 20:00 WIB di The Forum Sports Hub Bintaro.',
-      id: newRsvp.id
+      message: emailSent
+        ? 'RSVP tercatat & notifikasi email terkirim! Jangan lupa bawa jersey & sepatu basket Rabu jam 20:00 WIB di The Forum Bintaro.'
+        : 'RSVP tercatat! Jangan lupa bawa jersey & sepatu basket Rabu jam 20:00 WIB di The Forum Sports Hub Bintaro.',
+      id: rsvpId
     };
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : 'Terjadi kendala saat RSVP';
