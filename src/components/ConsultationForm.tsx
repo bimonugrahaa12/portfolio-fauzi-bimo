@@ -120,14 +120,6 @@ export const ConsultationForm: React.FC = () => {
                     <div className="text-xs text-slate-400 mt-0.5">
                       Pelayanan terpadu ramah, transparan, dan tanpa pungutan liar (Zero Pungli).
                     </div>
-                    <a
-                      href="https://wa.me/6285797486934"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block text-xs font-semibold text-emerald-400 hover:text-emerald-300 mt-1.5 tabular-nums"
-                    >
-                      WhatsApp: +62 857-9748-6934
-                    </a>
                   </div>
                 </div>
               </div>

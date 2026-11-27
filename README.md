@@ -106,7 +106,7 @@ Aplikasi dirancang sebagai *single-page showcase* bertema editorial minimalis (*
 | **Portofolio & Inovasi** | `LatestWorks.tsx`, `WorkDetailModal.tsx` | Portofolio interaktif berfilter (**Perizinan & Digital**, **Investasi Daerah**, **Komunitas Olahraga**) lengkap dengan modal detail peran, highlight layanan, dan tautan portal resmi. |
 | **Panduan & Wawasan** | `InsightsBlog.tsx`, `ArticleModal.tsx` | 3 artikel edukasi dwibahasa lengkap (*JAKEVO*, *NIB OSS-RBA*, serta *FIBA 3x3 & Basket Rabu Bahagia*) dengan tata letak baca dan langkah terstruktur. |
 | **Booking & RSVP Modal** | `BookingModal.tsx`, `supabase.ts` | Formulir dua tab (**Konsultasi ASN DPMPTSP** & **RSVP Basket Rabu Bahagia**) yang terhubung ke tabel Supabase dan otomatis fallback ke `localStorage` saat mode offline. |
-| **Footer** | `Footer.tsx`, `Icons.tsx` | Salin email (`bimonugroho.12jan@gmail.com`) & WhatsApp (`+62 857-9748-6934`) sekali klik serta tautan ke FIBA 3x3, WhatsApp, Instagram, dan GitHub. |
+| **Footer** | `Footer.tsx`, `Icons.tsx` | Salin alamat email sekali klik dengan toast konfirmasi (`bimonugroho.12jan@gmail.com`) serta tautan ke FIBA 3x3, X, Instagram, dan GitHub. |
 
 ---
 
@@ -203,8 +203,8 @@ Untuk mengaktifkan sinkronisasi database cloud:
 ## Tautan Resmi
 
 - **Email**: [`bimonugroho.12jan@gmail.com`](mailto:bimonugroho.12jan@gmail.com)
-- **WhatsApp**: [`+62 857-9748-6934`](https://wa.me/6285797486934)
 - **Direktori Atlet FIBA 3x3**: [play.fiba3x3.com](https://play.fiba3x3.com)
+- **X (Twitter)**: [@bimonugrahaaaa](https://x.com/bimonugrahaaaa?s=11&t=LlUKo54CQzrPKC9j6VVSng)
 - **Instagram**: [@bimonugraha](https://www.instagram.com/bimonugrahaa?evlk=MWJ5ejNtY3FyenN6Mw==)
 - **GitHub**: [@bimonugrahaa12](https://github.com/bimonugrahaa12)
 - **Layanan Publik DKI Jakarta**: [jakevo.jakarta.go.id](https://jakevo.jakarta.go.id) · [oss.go.id](https://oss.go.id)

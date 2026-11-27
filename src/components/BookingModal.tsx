@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle2, ShieldCheck, Flame, ArrowUpRight } from 'lucide-react';
+import { X, Send, CheckCircle2, ShieldCheck, Flame } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import { submitConsultation, submitBasketballRsvp } from '../lib/supabase';
-import { WhatsAppIcon } from './Icons';
 import type { ConsultationFormState, BasketballRsvpState } from '../types';
 
 interface BookingModalProps {
@@ -433,27 +432,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </div>
                 </form>
               )}
-
-              {/* Direct WhatsApp Quick Contact Strip */}
-              <div className="mt-5 pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-                <span className="text-neutral-500 dark:text-neutral-400">
-                  {t('modalWaQuickLabel')}
-                </span>
-                <a
-                  href={`https://wa.me/6285797486934?text=${encodeURIComponent(
-                    activeTab === 'basketball'
-                      ? 'Halo Mas Bimo, saya ingin konfirmasi / tanya jadwal Basket Rabu Bahagia di The Forum Bintaro.'
-                      : 'Halo Pak Bimo, saya ingin berkonsultasi mengenai perizinan / layanan UP PMPTSP Kelurahan Bintaro.'
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-400 hover:text-emerald-600 dark:hover:text-emerald-300 tabular-nums transition-colors"
-                >
-                  <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>+62 857-9748-6934</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
-                </a>
-              </div>
             </div>
           </motion.div>
         </motion.div>

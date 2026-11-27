@@ -135,8 +135,6 @@ export const translations = {
     footerCtaBtn: 'Hubungi Sekarang',
     footerCopyToast: '✓ Email berhasil disalin ke clipboard!',
     footerCopyTitle: 'Salin alamat email',
-    footerCopyWaToast: '✓ Nomor WhatsApp berhasil disalin ke clipboard!',
-    footerCopyWaTitle: 'Salin nomor WhatsApp',
     footerCopyright: '© 2026 Fauzi Bimo Nugroho. ASN DPMPTSP Provinsi DKI Jakarta (UP PMPTSP Kel. Bintaro), Atlet Basket FIBA 3x3 & Ketua Basket Rabu Bahagia.',
     footerInspiration: 'Desain terinspirasi dari estetika Dribbble wolfpixel.',
 
@@ -160,7 +158,6 @@ export const translations = {
     modalLabelIg: 'Username Instagram (Opsional)',
     modalLabelPosition: 'Posisi Favorit di Lapangan',
     modalLabelNotesBasket: 'Catatan untuk Fauzi Bimo (Opsional)',
-    modalWaQuickLabel: 'Atau chat langsung via WhatsApp',
   },
   en: {
     // Navbar
@@ -295,8 +292,6 @@ export const translations = {
     footerCtaBtn: "Let's Talk",
     footerCopyToast: '✓ Email copied to clipboard!',
     footerCopyTitle: 'Copy email address',
-    footerCopyWaToast: '✓ WhatsApp number copied to clipboard!',
-    footerCopyWaTitle: 'Copy WhatsApp number',
     footerCopyright: '© 2026 Fauzi Bimo Nugroho. Civil Servant at DPMPTSP DKI Jakarta (UP PMPTSP Kel. Bintaro), FIBA 3x3 Athlete & Chairman of Basket Rabu Bahagia.',
     footerInspiration: 'Design inspired by wolfpixel Dribbble aesthetic.',
 
@@ -320,6 +315,5 @@ export const translations = {
     modalLabelIg: 'Instagram Handle (Optional)',
     modalLabelPosition: 'Preferred Court Position',
     modalLabelNotesBasket: 'Notes for Fauzi Bimo (Optional)',
-    modalWaQuickLabel: 'Or chat directly via WhatsApp',
   },
 };

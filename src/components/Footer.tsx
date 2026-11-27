@@ -1,28 +1,23 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
-import { InstagramIcon, GithubIcon, BasketballIcon, WhatsAppIcon } from './Icons';
+import { InstagramIcon, GithubIcon, BasketballIcon, XIcon } from './Icons';
 
 interface FooterProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
-  const [copiedField, setCopiedField] = useState<'email' | 'whatsapp' | null>(null);
-  const timerRef = useRef<number | null>(null);
+  const [copied, setCopied] = useState(false);
   const { t } = useApp();
   const email = 'bimonugroho.12jan@gmail.com';
-  const whatsappDisplay = '+62 857-9748-6934';
-  const whatsappUrl = 'https://wa.me/6285797486934';
 
-  const handleCopy = (value: string, field: 'email' | 'whatsapp') => {
-    navigator.clipboard.writeText(value);
-    setCopiedField(field);
-    if (timerRef.current) {
-      window.clearTimeout(timerRef.current);
-    }
-    timerRef.current = window.setTimeout(() => setCopiedField(null), 2500);
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   return (
@@ -64,8 +59,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </div>
         </motion.div>
 
-        {/* Clean Luxury Email & WhatsApp Capsules with Click-to-Copy */}
-        <div className="text-center pt-8 border-t border-white/10 flex flex-col items-center gap-4">
+        {/* Clean Luxury Email Capsule with Click-to-Copy */}
+        <div className="text-center pt-8 border-t border-white/10 flex flex-col items-center">
           <div className="relative inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-6 sm:px-8 py-3.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:border-white/20 transition-all group">
             <motion.a
               href={`mailto:${email}`}
@@ -79,53 +74,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               type="button"
               whileHover={{ scale: 1.15 }}
               whileTap={{ scale: 0.9 }}
-              onClick={(e) => {
-                e.preventDefault();
-                handleCopy(email, 'email');
-              }}
+              onClick={handleCopyEmail}
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-neutral-300 hover:text-white flex items-center justify-center transition-all shrink-0 shadow-sm"
               title={t('footerCopyTitle')}
             >
-              {copiedField === 'email' ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             </motion.button>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-400/50 transition-all">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-emerald-300 hover:text-emerald-200 transition-colors tabular-nums"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{whatsappDisplay}</span>
-            </a>
-
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.15 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={(e) => {
-                e.preventDefault();
-                handleCopy(whatsappDisplay, 'whatsapp');
-              }}
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-neutral-300 hover:text-white flex items-center justify-center transition-all shrink-0"
-              title={t('footerCopyWaTitle')}
-            >
-              {copiedField === 'whatsapp' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            </motion.button>
-          </div>
-
-          <AnimatePresence mode="wait">
-            {copiedField && (
+          <AnimatePresence>
+            {copied && (
               <motion.span
-                key={copiedField}
                 initial={{ opacity: 0, y: -5 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -5 }}
-                className="text-xs text-emerald-400 font-medium"
+                className="text-xs text-emerald-400 font-medium mt-3"
               >
-                {copiedField === 'email' ? t('footerCopyToast') : t('footerCopyWaToast')}
+                {t('footerCopyToast')}
               </motion.span>
             )}
           </AnimatePresence>
@@ -159,16 +124,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </motion.a>
 
             <motion.a
-              href={whatsappUrl}
+              href="https://x.com/bimonugrahaaaa?s=11&t=LlUKo54CQzrPKC9j6VVSng"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`WhatsApp ${whatsappDisplay}`}
-              title={`WhatsApp ${whatsappDisplay}`}
+              aria-label="X @bimonugrahaaaa"
+              title="X @bimonugrahaaaa"
               whileHover={{ scale: 1.15, rotate: 6 }}
               whileTap={{ scale: 0.9 }}
-              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-500/25 transition-all text-neutral-300 hover:text-emerald-300 shadow-sm"
+              className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all text-neutral-300 hover:text-white shadow-sm"
             >
-              <WhatsAppIcon className="w-4 h-4" />
+              <XIcon className="w-4 h-4" />
             </motion.a>
 
             <motion.a
