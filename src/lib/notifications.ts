@@ -63,13 +63,15 @@ async function sendWeb3FormsEmail(payload: Record<string, string>): Promise<bool
 
 /** Sends a licensing consultation email notification to Fauzi Bimo's inbox. */
 export async function notifyConsultationEmail(data: ConsultationFormState): Promise<boolean> {
+  const trimmedEmail = data.email?.trim();
   return sendWeb3FormsEmail({
     subject: `[Konsultasi UP PMPTSP] ${data.fullName} — ${data.serviceType}`,
-    replyto: data.email || '',
+    name: data.fullName,
+    ...(trimmedEmail ? { replyto: trimmedEmail } : {}),
     Kategori_Form: 'Konsultasi Perizinan & Investasi UP PMPTSP Kelurahan Bintaro',
     Nama_Pemohon: data.fullName,
     No_WhatsApp: data.phoneNumber,
-    Email_Pemohon: data.email || '-',
+    Email_Pemohon: trimmedEmail || '-',
     Nama_Usaha: data.businessName || '-',
     Kategori_Layanan: data.serviceType,
     Rencana_Tanggal: data.preferredDate || 'Fleksibel / Terdekat',
@@ -81,6 +83,7 @@ export async function notifyConsultationEmail(data: ConsultationFormState): Prom
 export async function notifyBasketballRsvpEmail(data: BasketballRsvpState): Promise<boolean> {
   return sendWeb3FormsEmail({
     subject: `[RSVP Basket Rabu Bahagia] ${data.fullName} (${data.position})`,
+    name: data.fullName,
     Kategori_Form: 'RSVP Basket Rabu Bahagia — The Forum Sports Hub Bintaro',
     Nama_Peserta: data.fullName,
     No_WhatsApp: data.whatsappNumber,
