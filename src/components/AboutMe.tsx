@@ -13,28 +13,28 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
   const { t } = useApp();
 
   return (
-    <section id="about" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
+    <section id="about" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       {/* Section Grid: Left Narrative + Arrow | Right Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         
         {/* Left Column: Heading & Narrative with scroll entry */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 space-y-6"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 space-y-5 sm:space-y-6"
         >
-          <div className="space-y-3">
+          <div className="space-y-2.5 sm:space-y-3">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
               {t('aboutBadge')}
             </span>
-            <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
               {t('aboutTitle')}
             </h2>
           </div>
 
-          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors">
+          <p className="text-[15px] sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors">
             {t('aboutP1')}
           </p>
 
@@ -76,35 +76,35 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
           <div className="pt-2">
             <motion.button
               type="button"
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => onOpenBooking('consultation')}
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs font-medium shadow-md shadow-black/10 dark:shadow-none"
+              className="group w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors text-xs sm:text-sm font-medium shadow-md shadow-black/10 dark:shadow-none cursor-pointer"
             >
               <span>{t('aboutCta')}</span>
-              <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </motion.button>
           </div>
         </motion.div>
 
         {/* Right Column: Bento Cards with staggered entrance */}
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           
           {/* Card 1: 120% Client Satisfaction & Efficiency Metric */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -5, scale: 1.01 }}
-            className="bg-white dark:bg-[#14151B] rounded-3xl p-6 sm:p-7 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col justify-between hover:shadow-xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.4)] transition-all group cursor-default"
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -4, scale: 1.01 }}
+            className="bg-white dark:bg-[#14151B] rounded-3xl p-5 sm:p-7 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col justify-between hover:shadow-xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.4)] transition-shadow duration-300 group cursor-default"
           >
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
               <motion.div
                 whileHover={{ rotate: 15 }}
-                className="w-12 h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-800 dark:text-neutral-200 shrink-0"
               >
-                <TrendingUp className="w-6 h-6" />
+                <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6" />
               </motion.div>
               <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
                 {t('aboutSurveyBadge')}
@@ -112,8 +112,8 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             </div>
 
             <div className="space-y-2">
-              <div className="text-4xl sm:text-5xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
-                <AnimatedCounter value={t('aboutMetric120')} duration={1.7} delay={0.15} />
+              <div className="text-4xl sm:text-5xl font-light tracking-tight text-neutral-900 dark:text-white font-display transition-colors tabular-nums">
+                <AnimatedCounter value={t('aboutMetric120')} duration={1.15} delay={0.1} />
               </div>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium leading-snug">
                 {t('aboutMetricDesc')}

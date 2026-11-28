@@ -49,7 +49,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto">
           {/* Backdrop Blur */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -62,29 +62,32 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
 
           {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 25 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            initial={{ opacity: 0, scale: 0.96, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 25 }}
+            exit={{ opacity: 0, scale: 0.96, y: 24 }}
             transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-            className="relative w-full max-w-3xl max-h-[90vh] flex flex-col bg-white dark:bg-[#121318] text-neutral-900 dark:text-neutral-100 rounded-3xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] overflow-hidden z-10 my-auto"
+            className="relative w-full max-w-3xl max-h-[92dvh] flex flex-col bg-white dark:bg-[#121318] text-neutral-900 dark:text-neutral-100 rounded-t-3xl sm:rounded-3xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] overflow-hidden z-10 sm:my-auto"
           >
             {/* Top Bar */}
-            <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-white/90 dark:bg-[#121318]/90 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.08]">
-              <div className="flex items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200">
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 bg-white/90 dark:bg-[#121318]/90 backdrop-blur-md border-b border-black/[0.06] dark:border-white/[0.08]">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 truncate">
                   {work.tag}
                 </span>
-                <span className="text-xs text-neutral-400 dark:text-neutral-500">
+                <span className="text-xs text-neutral-400 dark:text-neutral-500 shrink-0">
                   • {work.year}
                 </span>
               </div>
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.1, rotate: 90 }}
-                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.08, rotate: 90 }}
+                whileTap={{ scale: 0.92 }}
                 onClick={onClose}
-                className="w-9 h-9 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition-colors"
+                className="w-11 h-11 sm:w-10 sm:h-10 shrink-0 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Tutup Detail"
               >
                 <X className="w-5 h-5" />
@@ -92,7 +95,7 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
             </div>
 
             {/* Scrollable Body */}
-            <div className="overflow-y-auto px-6 sm:px-8 py-7 space-y-6">
+            <div className="overflow-y-auto overscroll-contain px-4 sm:px-8 py-5 sm:py-7 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-5 sm:space-y-6">
               {/* Visual Banner */}
               <div className={`relative rounded-2xl overflow-hidden aspect-[16/9] max-h-[320px] ${work.bgTone} p-3 flex items-center justify-center`}>
                 <img
@@ -160,11 +163,11 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                     href={work.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white text-xs font-semibold transition-colors"
+                    className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-900 dark:text-white text-xs font-semibold transition-colors"
                   >
-                    <Globe className="w-4 h-4" />
+                    <Globe className="w-4 h-4 shrink-0" />
                     <span>{detail.externalBtnLabel}</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </a>
                 )}
 
@@ -173,10 +176,10 @@ export const WorkDetailModal: React.FC<WorkDetailModalProps> = ({
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={handleCtaClick}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-xs font-semibold shadow-md transition-colors"
+                  className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 text-xs font-semibold shadow-md transition-colors cursor-pointer"
                 >
                   <span>{detail.ctaBtnLabel}</span>
-                  <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900" />
+                  <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900 shrink-0" />
                 </motion.button>
               </div>
             </div>

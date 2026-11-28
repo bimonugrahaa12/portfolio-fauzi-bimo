@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AppProvider } from './context/AppContext';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ClickEffect } from './components/ClickEffect';
@@ -16,14 +17,16 @@ import { BookingModal } from './components/BookingModal';
 function AppContent() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [bookingTab, setBookingTab] = useState<'consultation' | 'basketball'>('consultation');
+  const [bookingSession, setBookingSession] = useState(0);
 
   const handleOpenBooking = (type: 'consultation' | 'basketball' = 'consultation') => {
     setBookingTab(type);
+    setBookingSession((prev) => prev + 1);
     setBookingModalOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F7F8] dark:bg-[#0A0B0E] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative transition-colors duration-300">
+    <div className="min-h-dvh bg-[#F7F7F8] dark:bg-[#0A0B0E] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative overflow-x-clip transition-colors duration-300">
       {/* Scroll Progress Bar with dark mode support */}
       <ScrollProgress />
 
@@ -62,6 +65,7 @@ function AppContent() {
 
       {/* Interactive Supabase Consultation & Basketball RSVP Modal */}
       <BookingModal
+        key={bookingSession}
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         initialTab={bookingTab}
@@ -72,9 +76,11 @@ function AppContent() {
 
 export function App() {
   return (
-    <AppProvider>
-      <AppContent />
-    </AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <AppContent />
+      </AppProvider>
+    </MotionConfig>
   );
 }
 

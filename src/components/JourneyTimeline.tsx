@@ -65,46 +65,46 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
   ];
 
   return (
-    <section id="journey" className="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+    <section id="journey" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         
         {/* Left Column: Heading & Description with scroll entry */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 space-y-6"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 space-y-5 sm:space-y-6"
         >
-          <div className="space-y-3">
+          <div className="space-y-2.5 sm:space-y-3">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
               {t('journeyBadge')}
             </span>
-            <h2 className="text-4xl sm:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
               {t('journeyTitle')}
             </h2>
           </div>
 
-          <p className="text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors">
+          <p className="text-[15px] sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed transition-colors">
             {t('journeyDesc')}
           </p>
 
           <div className="pt-2">
             <motion.button
               type="button"
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => onOpenBooking('consultation')}
-              className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs font-medium shadow-xs cursor-pointer"
+              className="group w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white dark:bg-[#14151B] border border-neutral-300 dark:border-white/10 text-neutral-900 dark:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors text-xs sm:text-sm font-medium shadow-xs cursor-pointer"
             >
               <span>{t('journeyDownload')}</span>
-              <ArrowUpRight className="w-4 h-4 text-neutral-700 dark:text-neutral-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <ArrowUpRight className="w-4 h-4 text-neutral-700 dark:text-neutral-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </motion.button>
           </div>
         </motion.div>
 
         {/* Right Column: Timeline Rows with accordion physics */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-3.5 sm:space-y-4">
           {experiences.map((exp, idx) => {
             const isExpanded = expandedIndex === idx;
 
@@ -112,11 +112,11 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
               return (
                 <motion.div
                   key={exp.company}
-                  initial={{ opacity: 0, y: 25 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: idx * 0.08 }}
-                  className="rounded-3xl bg-neutral-100/90 dark:bg-[#181A22] border border-black/[0.06] dark:border-white/[0.08] p-5 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
+                  transition={{ duration: 0.55, delay: idx * 0.06 }}
+                  className="rounded-3xl bg-neutral-100/90 dark:bg-[#181A22] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
                     <div className="min-w-0 flex-1">
@@ -141,37 +141,42 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                   </div>
 
                   {/* 3 Photos Grid with hover interactions */}
-                  <div className="grid grid-cols-3 gap-2.5 pt-1">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
                     {exp.images?.map((imgUrl, i) => (
                       <motion.div
                         key={i}
-                        whileHover={{ scale: 1.05 }}
-                        className="aspect-[4/3] rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 cursor-pointer shadow-inner"
+                        whileHover={{ scale: 1.04 }}
+                        className="aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-inner"
                       >
                         <img
                           src={imgUrl}
                           alt="Basket Rabu Bahagia - The Forum Sports Hub Bintaro"
+                          loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </motion.div>
                     ))}
                   </div>
 
-                  {/* Description & Circular Action */}
-                  <div className="flex items-center justify-between pt-2 gap-4">
+                  {/* Description & Responsive Action */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-2 gap-3.5 sm:gap-4">
                     <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-lg">
                       <FormattedText text={exp.details} />
                     </p>
 
                     <motion.button
                       type="button"
-                      whileHover={{ scale: 1.15, rotate: 45 }}
-                      whileTap={{ scale: 0.9 }}
+                      whileHover={{ scale: 1.06 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => onOpenBooking('basketball')}
-                      className="w-10 h-10 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center shrink-0 shadow-md hover:bg-black dark:hover:bg-neutral-100 transition-colors"
+                      className="w-full sm:w-11 min-h-11 sm:h-11 px-4 sm:px-0 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center gap-2 shrink-0 shadow-md hover:bg-black dark:hover:bg-neutral-100 transition-colors text-xs font-semibold cursor-pointer"
+                      aria-label={language === 'en' ? 'Open basketball schedule and RSVP' : 'Buka jadwal dan RSVP basket'}
                       title="Lihat detail komunitas"
                     >
-                      <ArrowUpRight className="w-4 h-4 text-white dark:text-black" />
+                      <span className="sm:hidden">
+                        {language === 'en' ? 'Open Schedule & RSVP' : 'Buka Jadwal & RSVP'}
+                      </span>
+                      <ArrowUpRight className="w-4 h-4 text-white dark:text-black shrink-0" />
                     </motion.button>
                   </div>
                 </motion.div>
@@ -184,9 +189,18 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isExpanded}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setExpandedIndex(isExpanded ? null : idx);
+                  }
+                }}
                 onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] dark:border-white/[0.08] bg-white dark:bg-[#14151B] hover:bg-neutral-50/80 dark:hover:bg-neutral-800/50 transition-all shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
+                className="cursor-pointer rounded-2xl p-4 sm:p-5 border border-black/[0.05] dark:border-white/[0.08] bg-white dark:bg-[#14151B] hover:bg-neutral-50/80 dark:hover:bg-neutral-800/50 transition-colors shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-md"
               >
                 <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
                   <div className="min-w-0 flex-1">
