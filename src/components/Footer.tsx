@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context';
 import { InstagramIcon, GithubIcon, BasketballIcon, XIcon } from './Icons';
 import { FormattedText } from './FormattedText';
+import { useSectionParallax } from '../lib/useParallax';
 
 interface FooterProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -12,6 +13,9 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   const [copied, setCopied] = useState(false);
   const { t } = useApp();
+  const footerRef = useRef<HTMLElement>(null);
+  const { y: glowY } = useSectionParallax(footerRef, [-45, 0], { offset: ['start end', 'end end'] });
+  const { y: ctaY } = useSectionParallax(footerRef, [-20, 0], { offset: ['start end', 'end end'] });
   const email = 'bimonugroho.12jan@gmail.com';
 
   const handleCopyEmail = (e: React.MouseEvent) => {
@@ -22,14 +26,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <footer className="bg-[#0E0F12] dark:bg-[#07080A] text-white pt-16 sm:pt-24 pb-[calc(2.5rem+env(safe-area-inset-bottom))] border-t border-white/5 relative overflow-hidden transition-colors">
-      {/* Background soft glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[600px] h-[240px] sm:h-[300px] bg-white/[0.02] blur-[100px] pointer-events-none rounded-full" />
+    <footer
+      ref={footerRef}
+      className="bg-[#0E0F12] dark:bg-[#07080A] text-white pt-16 sm:pt-24 pb-[calc(2.5rem+env(safe-area-inset-bottom))] border-t border-white/5 relative overflow-hidden transition-colors"
+    >
+      {/* Background soft glow with scroll parallax depth */}
+      <motion.div
+        style={{ y: glowY }}
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[600px] h-[240px] sm:h-[300px] bg-white/[0.03] blur-[100px] pointer-events-none rounded-full"
+      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 relative z-10">
         
         {/* Call-to-action Section inside Footer */}
         <motion.div
+          style={{ y: ctaY }}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}

@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useApp } from '../context';
+import { useSectionParallax } from '../lib/useParallax';
 
 interface ConsultationBannerProps {
   onOpenBooking: () => void;
@@ -10,18 +11,24 @@ interface ConsultationBannerProps {
 export const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ onOpenBooking }) => {
   const { t } = useApp();
   const shouldReduceMotion = useReducedMotion();
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  const { y: skylineY } = useSectionParallax(bannerRef, [-36, 36]);
+  const { y: glowY } = useSectionParallax(bannerRef, [28, -28]);
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <motion.div
+        ref={bannerRef}
         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         className="relative rounded-3xl sm:rounded-[32px] overflow-hidden bg-[#111215] dark:bg-[#121318] text-white p-6 sm:p-10 lg:p-14 border border-white/10 dark:border-white/[0.08] shadow-2xl group transition-colors"
       >
-        {/* Subtle breathing ambient light graphic */}
+        {/* Subtle breathing ambient light graphic with counter-parallax */}
         <motion.div
+          style={{ y: glowY }}
           animate={
             shouldReduceMotion
               ? undefined
@@ -34,14 +41,20 @@ export const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ onOpenBo
           className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[250px] sm:h-[350px] bg-gradient-to-bl from-white/15 via-neutral-700/20 to-transparent blur-3xl pointer-events-none z-[1]"
         />
         
-        {/* Local South Jakarta financial & civic district skyline photography */}
-        <img
-          src="/images/consultation-jakarta-bg.jpg"
-          alt=""
+        {/* Local South Jakarta financial & civic district skyline with smooth scroll parallax */}
+        <motion.div
           aria-hidden="true"
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-right opacity-45 dark:opacity-40 pointer-events-none select-none group-hover:scale-105 transition-transform duration-1000"
-        />
+          style={{ y: skylineY }}
+          className="absolute -inset-y-10 inset-x-0 pointer-events-none select-none"
+        >
+          <img
+            src="/images/consultation-jakarta-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="w-full h-full object-cover object-right opacity-45 dark:opacity-40 scale-105 group-hover:scale-110 transition-transform duration-1000"
+          />
+        </motion.div>
 
         {/* Directional dark scrim ensuring legible white typography on the left */}
         <div

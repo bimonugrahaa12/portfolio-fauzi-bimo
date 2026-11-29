@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { useApp } from '../context';
 import { FormattedText } from './FormattedText';
 import { AnimatedCounter } from './AnimatedCounter';
+import { ParallaxLayer, ParallaxMedia } from './Parallax';
 
 interface AboutMeProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -17,14 +18,15 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
       {/* Section Grid: Left Narrative + Arrow | Right Bento Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         
-        {/* Left Column: Heading & Narrative with scroll entry */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 space-y-5 sm:space-y-6"
-        >
+        {/* Left Column: Heading & Narrative with scroll depth on desktop */}
+        <ParallaxLayer offset={-18} desktopOnly className="lg:col-span-5">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-5 sm:space-y-6"
+          >
           <div className="space-y-2.5 sm:space-y-3">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
               {t('aboutBadge')}
@@ -85,10 +87,12 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
               <ArrowUpRight className="w-4 h-4 text-white dark:text-neutral-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </motion.button>
           </div>
-        </motion.div>
+          </motion.div>
+        </ParallaxLayer>
 
-        {/* Right Column: Bento Cards with staggered entrance */}
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        {/* Right Column: Bento Cards with opposing desktop parallax */}
+        <ParallaxLayer offset={16} desktopOnly className="lg:col-span-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           
           {/* Card 1: 120% Client Satisfaction & Efficiency Metric */}
           <motion.div
@@ -131,15 +135,17 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             className="bg-neutral-100 dark:bg-[#181A22] rounded-3xl p-5 border border-black/[0.05] dark:border-white/[0.08] flex flex-col items-center justify-center text-center overflow-hidden relative group cursor-default hover:shadow-xl transition-all"
           >
             <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-neutral-300 dark:bg-neutral-700 mb-3 shadow-md ring-1 ring-inset ring-black/10 dark:ring-white/10">
-              <img
-                src="/images/fauzi-bimo-avatar.jpg"
-                alt="Fauzi Bimo Nugroho — UP PMPTSP Kelurahan Bintaro"
-                width={360}
-                height={360}
-                draggable={false}
-                loading="lazy"
-                className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-105 transition-transform duration-700 select-none"
-              />
+              <ParallaxMedia distance={8} scale={1.1}>
+                <img
+                  src="/images/fauzi-bimo-avatar.jpg"
+                  alt="Fauzi Bimo Nugroho — UP PMPTSP Kelurahan Bintaro"
+                  width={360}
+                  height={360}
+                  draggable={false}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-105 transition-transform duration-700 select-none"
+                />
+              </ParallaxMedia>
             </div>
             <div className="text-xs font-semibold text-neutral-900 dark:text-white">Fauzi Bimo Nugroho</div>
             <div className="text-[11px] text-neutral-500 dark:text-neutral-400">{t('aboutPhotoRole')}</div>
@@ -189,7 +195,8 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             </div>
           </motion.div>
 
-        </div>
+          </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

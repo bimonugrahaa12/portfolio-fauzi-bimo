@@ -5,6 +5,7 @@ import { useApp } from '../context';
 import { articlesData, type ArticleData } from '../data/articles';
 import { ArticleModal } from './ArticleModal';
 import { FormattedText } from './FormattedText';
+import { ParallaxLayer, ParallaxMedia } from './Parallax';
 
 interface InsightsBlogProps {
   onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
@@ -44,34 +45,41 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
           const category = language === 'en' ? item.category.en : item.category.id;
 
           return (
-            <motion.article
+            <ParallaxLayer
               key={item.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -5, scale: 1.01 }}
-              whileTap={{ scale: 0.98 }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  handleOpenArticle(item);
-                }
-              }}
-              onClick={() => handleOpenArticle(item)}
-              className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
+              offset={idx === 1 ? -14 : 12}
+              desktopOnly
+              className="h-full"
             >
-              <div>
-                {/* Image Thumbnail with zoom */}
-                <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-100 dark:bg-neutral-800 mb-4 relative">
-                  <img
-                    src={item.image}
-                    alt={title}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                  />
+              <motion.article
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -5, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleOpenArticle(item);
+                  }
+                }}
+                onClick={() => handleOpenArticle(item)}
+                className="h-full group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
+              >
+                <div>
+                  {/* Image Thumbnail with scroll parallax & zoom */}
+                  <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-100 dark:bg-neutral-800 mb-4 relative">
+                    <ParallaxMedia distance={14} scale={1.12}>
+                      <img
+                        src={item.image}
+                        alt={title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </ParallaxMedia>
                   <span className="absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#14151B]/95 backdrop-blur-sm text-neutral-800 dark:text-neutral-200 shadow-sm border border-black/5 dark:border-white/10">
                     {category}
                   </span>
@@ -118,7 +126,8 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </motion.span>
               </div>
-            </motion.article>
+              </motion.article>
+            </ParallaxLayer>
           );
         })}
       </div>

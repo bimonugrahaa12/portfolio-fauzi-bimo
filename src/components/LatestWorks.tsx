@@ -5,6 +5,7 @@ import { useApp } from '../context';
 import { worksDetailData, type WorkDetailData } from '../data/works';
 import { WorkDetailModal } from './WorkDetailModal';
 import { FormattedText } from './FormattedText';
+import { ParallaxLayer, ParallaxMedia } from './Parallax';
 
 interface LatestWorksProps {
   onOpenBooking?: (type?: 'consultation' | 'basketball') => void;
@@ -35,13 +36,14 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   return (
     <section id="works" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       {/* Header with Title and Category Filters */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-5 sm:gap-6"
-      >
+      <ParallaxLayer offset={-12} desktopOnly>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-5 sm:gap-6"
+        >
         <div className="space-y-2.5 sm:space-y-3">
           <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
             {t('worksBadge')}
@@ -77,7 +79,8 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
             </motion.button>
           ))}
         </div>
-      </motion.div>
+        </motion.div>
+      </ParallaxLayer>
 
       {/* Responsive Grid: 1 col mobile, 2 col tablet, 3 col desktop */}
       <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
@@ -110,12 +113,16 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                 <div>
                   {/* Visual Header */}
                   <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-4 sm:mb-5 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
-                    <img
-                      src={work.image}
-                      alt={title}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top rounded-xl transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <div className="w-full h-full rounded-xl overflow-hidden">
+                      <ParallaxMedia distance={14} scale={1.12}>
+                        <img
+                          src={work.image}
+                          alt={title}
+                          loading="lazy"
+                          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </ParallaxMedia>
+                    </div>
 
                     {/* Verified Domain Badge if present */}
                     {work.externalUrl && (

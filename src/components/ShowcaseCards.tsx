@@ -9,6 +9,7 @@ import {
 } from '../data/achievements';
 import { AchievementDetailModal } from './AchievementModal';
 import { FormattedText } from './FormattedText';
+import { ParallaxLayer, ParallaxMedia } from './Parallax';
 
 interface ShowcaseCardsProps {
   onSelectProject?: (title: string) => void;
@@ -34,13 +35,14 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
   return (
     <section id="showcase" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       {/* Header Row with Title and Filters */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-        className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6"
-      >
+      <ParallaxLayer offset={-12} desktopOnly>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6"
+        >
         <div className="space-y-2.5">
           <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
             {t('achBadge')}
@@ -79,7 +81,8 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
             </motion.button>
           ))}
         </div>
-      </motion.div>
+        </motion.div>
+      </ParallaxLayer>
 
       {/* Achievements Grid */}
       <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
@@ -119,12 +122,16 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                 <div>
                   {/* Visual Container */}
                   <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
-                    <img
-                      src={item.image}
-                      alt={title}
-                      loading="lazy"
-                      className="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <div className="w-full h-full rounded-xl overflow-hidden">
+                      <ParallaxMedia distance={14} scale={1.12}>
+                        <img
+                          src={item.image}
+                          alt={title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </ParallaxMedia>
+                    </div>
 
                     {/* Category Badge */}
                     <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 max-w-[calc(100%-2rem)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-lg border border-white/10 z-10">

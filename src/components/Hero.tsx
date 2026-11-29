@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useApp } from '../context';
 import { AnimatedCounter } from './AnimatedCounter';
 import { FormattedText } from './FormattedText';
+import { ParallaxMedia } from './Parallax';
+import { useSectionParallax } from '../lib/useParallax';
 
 interface HeroProps {
   onOpenBooking: (type?: 'consultation' | 'basketball') => void;
@@ -12,6 +14,12 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const { t } = useApp();
   const shouldReduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { y: blobTopY } = useSectionParallax(heroRef, [0, 110], { offset: ['start start', 'end start'] });
+  const { y: blobBottomY } = useSectionParallax(heroRef, [0, -75], { offset: ['start start', 'end start'] });
+  const { y: textParallaxY } = useSectionParallax(heroRef, [0, 28], { desktopOnly: true, offset: ['start start', 'end start'] });
+  const { y: cardParallaxY } = useSectionParallax(heroRef, [0, -24], { desktopOnly: true, offset: ['start start', 'end start'] });
 
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -23,11 +31,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative min-h-[calc(100dvh-0.5rem)] lg:min-h-[90dvh] flex flex-col justify-between pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-[calc(6.5rem+env(safe-area-inset-top))] lg:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden"
     >
-      {/* Ambient light gradient with subtle breathing motion */}
+      {/* Ambient light gradients with parallax scroll depth */}
       <motion.div
+        style={{ y: blobTopY }}
         animate={
           shouldReduceMotion
             ? undefined
@@ -39,13 +49,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         className="absolute top-20 right-10 w-[340px] sm:w-[500px] h-[340px] sm:h-[500px] bg-gradient-to-b from-neutral-200/50 dark:from-white/[0.05] via-neutral-100/30 dark:via-neutral-900/10 to-transparent blur-[120px] pointer-events-none rounded-full"
       />
-      <div className="absolute top-1/2 left-0 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-gradient-to-tr from-stone-200/40 dark:from-neutral-800/20 to-transparent blur-[100px] pointer-events-none rounded-full" />
+      <motion.div
+        style={{ y: blobBottomY }}
+        className="absolute top-1/2 left-0 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-gradient-to-tr from-stone-200/40 dark:from-neutral-800/20 to-transparent blur-[100px] pointer-events-none rounded-full"
+      />
 
       {/* Main Grid: Left Typography & Counters | Right Portrait Cutout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center flex-grow">
         
         {/* Left Column: Counters & Huge "Hello" Headline */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 z-10">
+        <motion.div style={{ y: textParallaxY }} className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 z-10">
           
           {/* Top Metric Counters with stagger & count-up animation */}
           <div className="flex flex-wrap items-center gap-8 sm:gap-14 pt-1">
@@ -139,10 +152,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </span>
             </motion.button>
           </motion.div>
-        </div>
+        </motion.div>
 
-        {/* Right Column: Authentic Portrait */}
-        <div className="lg:col-span-5 flex justify-center lg:justify-end z-10">
+        {/* Right Column: Authentic Portrait with multi-plane depth */}
+        <motion.div style={{ y: cardParallaxY }} className="lg:col-span-5 flex justify-center lg:justify-end z-10">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -157,19 +170,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             >
               {/* Image Container */}
               <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 dark:bg-neutral-800 aspect-[4/5] flex items-center justify-center shadow-inner group">
-                <img
-                  src="/images/fauzi-bimo-portrait.jpg"
-                  alt="Fauzi Bimo Nugroho — ASN DPMPTSP DKI Jakarta"
-                  width={528}
-                  height={660}
-                  draggable={false}
-                  fetchPriority="high"
-                  className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-700 select-none"
-                  loading="eager"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
+                <ParallaxMedia distance={10} scale={1.06}>
+                  <img
+                    src="/images/fauzi-bimo-portrait.jpg"
+                    alt="Fauzi Bimo Nugroho — ASN DPMPTSP DKI Jakarta"
+                    width={528}
+                    height={660}
+                    draggable={false}
+                    fetchPriority="high"
+                    className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-700 select-none"
+                    loading="eager"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                </ParallaxMedia>
 
                 {/* Inset image outline + soft bottom contrast scrim */}
                 <div className="absolute inset-0 rounded-[22px] ring-1 ring-inset ring-black/10 dark:ring-white/10 pointer-events-none" />
@@ -191,7 +206,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               </div>
             </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Scroll Indicator with Animated Bouncing Arrow */}
