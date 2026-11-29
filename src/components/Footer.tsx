@@ -14,8 +14,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   const [copied, setCopied] = useState(false);
   const { t } = useApp();
   const footerRef = useRef<HTMLElement>(null);
-  const { y: glowY } = useSectionParallax(footerRef, [-45, 0], { offset: ['start end', 'end end'] });
-  const { y: ctaY } = useSectionParallax(footerRef, [-20, 0], { offset: ['start end', 'end end'] });
+  const { y: glowY } = useSectionParallax(footerRef, [-80, 0], { offset: ['start end', 'end end'] });
+  const { y: ctaY } = useSectionParallax(footerRef, [-44, 0], { offset: ['start end', 'end end'] });
   const email = 'bimonugroho.12jan@gmail.com';
 
   const handleCopyEmail = (e: React.MouseEvent) => {

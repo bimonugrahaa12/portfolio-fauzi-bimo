@@ -10,9 +10,9 @@ import {
 } from 'motion/react';
 
 const PARALLAX_SPRING = {
-  stiffness: 110,
-  damping: 26,
-  mass: 0.25,
+  stiffness: 150,
+  damping: 24,
+  mass: 0.18,
 };
 
 function useIsDesktopViewport(): boolean {
@@ -33,7 +33,7 @@ function useIsDesktopViewport(): boolean {
 }
 
 /**
- * Shared scroll-linked vertical offset hook driven cleanly on the GPU compositor.
+ * Shared scroll-linked offset hook driven cleanly on the GPU compositor.
  * Returns static 0 when prefers-reduced-motion is enabled or when restricted to desktop below 1024px.
  */
 export function useSectionParallax(

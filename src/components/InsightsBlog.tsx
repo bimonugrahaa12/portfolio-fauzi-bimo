@@ -47,7 +47,7 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
           return (
             <ParallaxLayer
               key={item.id}
-              offset={idx === 1 ? -14 : 12}
+              offset={idx === 1 ? -26 : 22}
               desktopOnly
               className="h-full"
             >
@@ -72,7 +72,7 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
                 <div>
                   {/* Image Thumbnail with scroll parallax & zoom */}
                   <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-100 dark:bg-neutral-800 mb-4 relative">
-                    <ParallaxMedia distance={14} scale={1.12}>
+                    <ParallaxMedia distance={30} scale={1.22}>
                       <img
                         src={item.image}
                         alt={title}

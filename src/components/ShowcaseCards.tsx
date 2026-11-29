@@ -1,6 +1,13 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Trophy, ShieldCheck } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ShieldCheck, Trophy } from 'lucide-react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import { useApp } from '../context';
 import {
   defaultAchievements,
@@ -20,6 +27,19 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
   const [activeFilter, setActiveFilter] = useState<'all' | AchievementCategory>('all');
   const [selectedItem, setSelectedItem] = useState<AchievementItem | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragStartRef = useRef<{ x: number; scrollLeft: number } | null>(null);
+  const didDragRef = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollXProgress } = useScroll({ container: trackRef });
+  const smoothX = useSpring(scrollXProgress, { stiffness: 160, damping: 26, mass: 0.18 });
+  const imageSlideX = useTransform(smoothX, [0, 1], ['22px', '-22px']);
+  const progressBarScaleX = useTransform(smoothX, [0, 1], [0.35, 1]);
 
   const filteredAchievements =
     activeFilter === 'all'
@@ -32,10 +52,83 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
     { key: 'basketball', label: t('achFilterBasket') },
   ];
 
+  const syncScrollControls = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 8);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    syncScrollControls();
+    const onResize = () => syncScrollControls();
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [syncScrollControls, filteredAchievements.length]);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (el) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+      const timer = window.setTimeout(syncScrollControls, 200);
+      return () => window.clearTimeout(timer);
+    }
+  }, [activeFilter, syncScrollControls]);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(300, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: direction * step, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const handleMousePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = trackRef.current;
+    if (!el) return;
+    didDragRef.current = false;
+    dragStartRef.current = { x: e.clientX, scrollLeft: el.scrollLeft };
+    setIsDragging(true);
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMove = (e: PointerEvent) => {
+      const el = trackRef.current;
+      const start = dragStartRef.current;
+      if (!el || !start) return;
+      const dx = e.clientX - start.x;
+      if (Math.abs(dx) > 6) {
+        didDragRef.current = true;
+      }
+      el.scrollLeft = start.scrollLeft - dx;
+    };
+
+    const handleUp = () => {
+      dragStartRef.current = null;
+      setIsDragging(false);
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
+    };
+  }, [isDragging]);
+
   return (
-    <section id="showcase" className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
+    <section
+      id="showcase"
+      className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors"
+    >
       {/* Header Row with Title and Filters */}
-      <ParallaxLayer offset={-12} desktopOnly>
+      <ParallaxLayer offset={-20} desktopOnly>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -43,49 +136,84 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
           transition={{ duration: 0.6 }}
           className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6"
         >
-        <div className="space-y-2.5">
-          <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
-            {t('achBadge')}
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
-            {t('achTitle')}
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
-            {t('achSubtitle')}
-          </p>
-        </div>
+          <div className="space-y-2.5">
+            <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
+              {t('achBadge')}
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-neutral-900 dark:text-white font-display transition-colors">
+              {t('achTitle')}
+            </h2>
+            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
+              {t('achSubtitle')}
+            </p>
+          </div>
 
-        {/* Filter Pills (rounded-2xl tray on mobile, rounded-full on sm+) */}
-        <div className="w-full lg:w-auto flex flex-wrap items-center gap-1.5 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl sm:rounded-full border border-black/[0.04] dark:border-white/[0.06]">
-          {filterTabs.map((tab) => (
-            <motion.button
-              key={tab.key}
-              type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => setActiveFilter(tab.key)}
-              className={`relative flex-1 sm:flex-initial min-h-11 sm:min-h-9 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors cursor-pointer ${
-                activeFilter === tab.key
-                  ? 'text-white dark:text-neutral-900'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
-              }`}
-            >
-              {activeFilter === tab.key && (
-                <motion.div
-                  layoutId="active-ach-filter"
-                  className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-xl sm:rounded-full shadow-sm"
-                  transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">{tab.label}</span>
-            </motion.button>
-          ))}
-        </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {/* Filter Pills (rounded-2xl tray on mobile, rounded-full on sm+) */}
+            <div className="w-full sm:w-auto flex flex-wrap items-center gap-1.5 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl sm:rounded-full border border-black/[0.04] dark:border-white/[0.06]">
+              {filterTabs.map((tab) => (
+                <motion.button
+                  key={tab.key}
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() => setActiveFilter(tab.key)}
+                  className={`relative flex-1 sm:flex-initial min-h-11 sm:min-h-9 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors cursor-pointer ${
+                    activeFilter === tab.key
+                      ? 'text-white dark:text-neutral-900'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  {activeFilter === tab.key && (
+                    <motion.div
+                      layoutId="active-ach-filter"
+                      className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-xl sm:rounded-full shadow-sm"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </motion.button>
+              ))}
+            </div>
+
+            {/* Slider Prev / Next Controls (44x44px touch targets) */}
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => scrollByCard(-1)}
+                disabled={!canScrollLeft}
+                aria-label={language === 'en' ? 'Slide left' : 'Geser ke kiri'}
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shadow-xs hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </motion.button>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.92 }}
+                onClick={() => scrollByCard(1)}
+                disabled={!canScrollRight}
+                aria-label={language === 'en' ? 'Slide right' : 'Geser ke kanan'}
+                className="w-11 h-11 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shadow-xs hover:bg-neutral-100 dark:hover:bg-neutral-800 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </div>
+          </div>
         </motion.div>
       </ParallaxLayer>
 
-      {/* Achievements Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+      {/* Horizontally Swipeable / Draggable Showcase Rail with Horizontal + Vertical Parallax */}
+      <div
+        ref={trackRef}
+        onScroll={syncScrollControls}
+        onPointerDown={handleMousePointerDown}
+        className={`flex gap-5 sm:gap-6 lg:gap-7 overflow-x-auto pb-4 no-scrollbar select-none ${
+          isDragging
+            ? 'cursor-grabbing'
+            : 'snap-x snap-mandatory scroll-smooth cursor-grab'
+        }`}
+      >
         <AnimatePresence mode="popLayout">
           {filteredAchievements.map((item, idx) => {
             const title = language === 'en' ? item.title.en : item.title.id;
@@ -100,10 +228,9 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -5, scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={{ y: -5 }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -114,22 +241,32 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                   }
                 }}
                 onClick={() => {
+                  if (didDragRef.current) {
+                    didDragRef.current = false;
+                    return;
+                  }
                   setSelectedItem(item);
                   setDetailOpen(true);
                 }}
-                className="group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-shadow duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] bg-white dark:bg-[#14151B] border border-black/[0.05] dark:border-white/[0.08]"
+                className="w-[84vw] sm:w-[400px] lg:w-[465px] shrink-0 snap-start group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-shadow duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] bg-white dark:bg-[#14151B] border border-black/[0.05] dark:border-white/[0.08]"
               >
                 <div>
-                  {/* Visual Container */}
+                  {/* Visual Container with Horizontal + Vertical Dual Parallax */}
                   <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
                     <div className="w-full h-full rounded-xl overflow-hidden">
-                      <ParallaxMedia distance={14} scale={1.12}>
-                        <img
-                          src={item.image}
-                          alt={title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
+                      <ParallaxMedia distance={30} scale={1.24}>
+                        <motion.div
+                          style={shouldReduceMotion ? undefined : { x: imageSlideX }}
+                          className="w-full h-full"
+                        >
+                          <img
+                            src={item.image}
+                            alt={title}
+                            loading="lazy"
+                            draggable={false}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none"
+                          />
+                        </motion.div>
                       </ParallaxMedia>
                     </div>
 
@@ -143,7 +280,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                       <span className="truncate">{badge}</span>
                     </div>
 
-                    {/* Floating circular action button (↗) cleanly placed bottom-right */}
+                    {/* Floating circular action button (↗) */}
                     <motion.div
                       whileHover={{ scale: 1.12, rotate: 45 }}
                       whileTap={{ scale: 0.9 }}
@@ -171,7 +308,43 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
             );
           })}
         </AnimatePresence>
-      </motion.div>
+      </div>
+
+      {/* Bottom Swipe Affordance Bar + Mobile Arrows */}
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 flex-1 min-w-0">
+          <div className="h-1 flex-1 max-w-xs rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+            <motion.div
+              style={shouldReduceMotion ? { scaleX: 1, transformOrigin: '0%' } : { scaleX: progressBarScaleX, transformOrigin: '0%' }}
+              className="h-full w-full bg-neutral-900 dark:bg-white rounded-full"
+            />
+          </div>
+          <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap">
+            {language === 'en' ? 'Drag or swipe cards' : 'Geser kartu kanan-kiri'}
+          </span>
+        </div>
+
+        <div className="flex sm:hidden items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            disabled={!canScrollLeft}
+            aria-label={language === 'en' ? 'Slide left' : 'Geser ke kiri'}
+            className="w-11 h-11 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shadow-xs disabled:opacity-35 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            disabled={!canScrollRight}
+            aria-label={language === 'en' ? 'Slide right' : 'Geser ke kanan'}
+            className="w-11 h-11 rounded-full bg-white dark:bg-[#14151B] border border-black/[0.08] dark:border-white/[0.1] text-neutral-800 dark:text-neutral-200 flex items-center justify-center shadow-xs disabled:opacity-35 transition-colors cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
 
       {/* Modal for viewing ASN/Basketball achievement details */}
       <AchievementDetailModal

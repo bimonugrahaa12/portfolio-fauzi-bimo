@@ -16,10 +16,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
   const shouldReduceMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
 
-  const { y: blobTopY } = useSectionParallax(heroRef, [0, 110], { offset: ['start start', 'end start'] });
-  const { y: blobBottomY } = useSectionParallax(heroRef, [0, -75], { offset: ['start start', 'end start'] });
-  const { y: textParallaxY } = useSectionParallax(heroRef, [0, 28], { desktopOnly: true, offset: ['start start', 'end start'] });
-  const { y: cardParallaxY } = useSectionParallax(heroRef, [0, -24], { desktopOnly: true, offset: ['start start', 'end start'] });
+  const { y: blobTopY } = useSectionParallax(heroRef, [0, 180], { offset: ['start start', 'end start'] });
+  const { y: blobBottomY } = useSectionParallax(heroRef, [0, -120], { offset: ['start start', 'end start'] });
+  const { y: textParallaxY } = useSectionParallax(heroRef, [0, 56], { desktopOnly: true, offset: ['start start', 'end start'] });
+  const { y: cardParallaxY } = useSectionParallax(heroRef, [0, -56], { desktopOnly: true, offset: ['start start', 'end start'] });
 
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -170,7 +170,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             >
               {/* Image Container */}
               <div className="relative rounded-[22px] overflow-hidden bg-neutral-200 dark:bg-neutral-800 aspect-[4/5] flex items-center justify-center shadow-inner group">
-                <ParallaxMedia distance={10} scale={1.06}>
+                <ParallaxMedia distance={28} scale={1.18}>
                   <img
                     src="/images/fauzi-bimo-portrait.jpg"
                     alt="Fauzi Bimo Nugroho — ASN DPMPTSP DKI Jakarta"
@@ -178,7 +178,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                     height={660}
                     draggable={false}
                     fetchPriority="high"
-                    className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-700 select-none"
+                    className="w-full h-full object-cover object-[50%_20%] contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-700 select-none"
                     loading="eager"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';

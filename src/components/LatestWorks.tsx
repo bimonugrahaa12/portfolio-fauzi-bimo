@@ -36,7 +36,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   return (
     <section id="works" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       {/* Header with Title and Category Filters */}
-      <ParallaxLayer offset={-12} desktopOnly>
+      <ParallaxLayer offset={-22} desktopOnly>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -114,7 +114,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                   {/* Visual Header */}
                   <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-4 sm:mb-5 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
                     <div className="w-full h-full rounded-xl overflow-hidden">
-                      <ParallaxMedia distance={14} scale={1.12}>
+                      <ParallaxMedia distance={30} scale={1.22}>
                         <img
                           src={work.image}
                           alt={title}

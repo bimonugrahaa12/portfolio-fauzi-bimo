@@ -13,8 +13,8 @@ export const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ onOpenBo
   const shouldReduceMotion = useReducedMotion();
   const bannerRef = useRef<HTMLDivElement>(null);
 
-  const { y: skylineY } = useSectionParallax(bannerRef, [-36, 36]);
-  const { y: glowY } = useSectionParallax(bannerRef, [28, -28]);
+  const { y: skylineY } = useSectionParallax(bannerRef, [-64, 64]);
+  const { y: glowY } = useSectionParallax(bannerRef, [48, -48]);
 
   return (
     <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -41,18 +41,18 @@ export const ConsultationBanner: React.FC<ConsultationBannerProps> = ({ onOpenBo
           className="absolute top-0 right-0 w-[300px] sm:w-[500px] h-[250px] sm:h-[350px] bg-gradient-to-bl from-white/15 via-neutral-700/20 to-transparent blur-3xl pointer-events-none z-[1]"
         />
         
-        {/* Local South Jakarta financial & civic district skyline with smooth scroll parallax */}
+        {/* Local South Jakarta financial & civic district skyline with strong scroll parallax */}
         <motion.div
           aria-hidden="true"
           style={{ y: skylineY }}
-          className="absolute -inset-y-10 inset-x-0 pointer-events-none select-none"
+          className="absolute -inset-y-16 inset-x-0 pointer-events-none select-none"
         >
           <img
             src="/images/consultation-jakarta-bg.jpg"
             alt=""
             aria-hidden="true"
             loading="lazy"
-            className="w-full h-full object-cover object-right opacity-45 dark:opacity-40 scale-105 group-hover:scale-110 transition-transform duration-1000"
+            className="w-full h-full object-cover object-right opacity-50 dark:opacity-45 scale-115 group-hover:scale-120 transition-transform duration-1000"
           />
         </motion.div>
 

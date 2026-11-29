@@ -69,15 +69,14 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
     <section id="journey" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         
-        {/* Left Column: Heading & Description with desktop scroll depth */}
-        <ParallaxLayer offset={-20} desktopOnly className="lg:col-span-5">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-5 sm:space-y-6"
-          >
+        {/* Left Column: Pinned on desktop while timeline cards glide past */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 lg:sticky lg:top-28 space-y-5 sm:space-y-6"
+        >
           <div className="space-y-2.5 sm:space-y-3">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
               {t('journeyBadge')}
@@ -103,11 +102,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
               <ArrowUpRight className="w-4 h-4 text-neutral-700 dark:text-neutral-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </motion.button>
           </div>
-          </motion.div>
-        </ParallaxLayer>
+        </motion.div>
 
-        {/* Right Column: Timeline Rows with opposing desktop depth */}
-        <ParallaxLayer offset={14} desktopOnly className="lg:col-span-7">
+        {/* Right Column: Timeline Rows with smooth desktop depth */}
+        <ParallaxLayer offset={-20} desktopOnly className="lg:col-span-7">
           <div className="space-y-3.5 sm:space-y-4">
           {experiences.map((exp, idx) => {
             const isExpanded = expandedIndex === idx;
@@ -144,15 +142,15 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     </div>
                   </div>
 
-                  {/* 3 Photos Grid with opposing scroll parallax per frame */}
-                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+                  {/* 3 Photos Strip: swipeable on mobile, 3-col grid on sm+, opposing scroll parallax */}
+                  <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 sm:grid sm:grid-cols-3 sm:gap-2.5 pt-1">
                     {exp.images?.map((imgUrl, i) => (
                       <motion.div
                         key={i}
                         whileHover={{ scale: 1.04 }}
-                        className="aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-inner"
+                        className="w-[68vw] sm:w-auto shrink-0 snap-center aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-inner"
                       >
-                        <ParallaxMedia distance={i === 1 ? -12 : 12} scale={1.14}>
+                        <ParallaxMedia distance={i === 1 ? -24 : 24} scale={1.22}>
                           <img
                             src={imgUrl}
                             alt="Basket Rabu Bahagia - The Forum Sports Hub Bintaro"

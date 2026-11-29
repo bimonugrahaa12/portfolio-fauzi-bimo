@@ -10,11 +10,11 @@ interface ParallaxLayerProps {
 }
 
 /**
- * Wraps a visual column or card cluster to glide gently on scroll without altering layout geometry.
+ * Wraps a visual column or card cluster to glide visibly on scroll without altering layout geometry.
  */
 export const ParallaxLayer: React.FC<ParallaxLayerProps> = ({
   children,
-  offset = 24,
+  offset = 36,
   desktopOnly = false,
   className = '',
 }) => {
@@ -38,19 +38,19 @@ interface ParallaxMediaProps {
 }
 
 /**
- * Moves photography/backdrops smoothly inside an overflow-hidden frame during scroll.
- * Default overscale covers the full vertical travel distance so frame edges never expose gaps.
+ * Moves photography/backdrops noticeably inside an overflow-hidden frame during scroll.
+ * Default overscale (1.22x) covers the full vertical travel distance so frame edges stay full.
  */
 export const ParallaxMedia: React.FC<ParallaxMediaProps> = ({
   children,
-  distance = 16,
-  scale = 1.1,
+  distance = 32,
+  scale = 1.22,
   className = '',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const { y, scrollYProgress } = useSectionParallax(ref, [-distance, distance]);
-  const dynamicScale = useTransform(scrollYProgress, [0, 0.5, 1], [scale, scale + 0.02, scale]);
+  const dynamicScale = useTransform(scrollYProgress, [0, 0.5, 1], [scale, scale + 0.04, scale]);
 
   return (
     <div ref={ref} className={`w-full h-full ${className}`}>
