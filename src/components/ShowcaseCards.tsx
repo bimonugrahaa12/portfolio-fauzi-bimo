@@ -134,7 +134,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6"
         >
-          <div className="space-y-2.5">
+          <div className="min-w-0 lg:flex-1 space-y-2.5">
             <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
               {t('achBadge')}
             </span>
@@ -146,9 +146,9 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            {/* Filter Pills (rounded-2xl tray on mobile, rounded-full on sm+) */}
-            <div className="w-full sm:w-auto flex flex-wrap items-center gap-1.5 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl sm:rounded-full border border-black/[0.04] dark:border-white/[0.06]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 shrink-0">
+            {/* Filter Pills: wrap-safe rounded tray on mobile, single-row capsule on sm+ */}
+            <div className="w-full sm:w-auto flex flex-wrap sm:flex-nowrap items-center gap-1 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl sm:rounded-full border border-black/[0.04] dark:border-white/[0.06] shrink-0">
               {filterTabs.map((tab) => (
                 <motion.button
                   key={tab.key}
@@ -156,7 +156,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`relative flex-1 sm:flex-initial min-h-11 sm:min-h-9 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors cursor-pointer ${
+                  className={`relative flex-1 sm:flex-initial min-h-10 sm:min-h-9 px-3 sm:px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors select-none cursor-pointer ${
                     activeFilter === tab.key
                       ? 'text-white dark:text-neutral-900'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'

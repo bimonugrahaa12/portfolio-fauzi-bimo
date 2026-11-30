@@ -44,7 +44,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
           transition={{ duration: 0.35 }}
           className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-5 sm:gap-6"
         >
-        <div className="space-y-2.5 sm:space-y-3">
+        <div className="min-w-0 lg:flex-1 space-y-2.5 sm:space-y-3">
           <span className="text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-neutral-500">
             {t('worksBadge')}
           </span>
@@ -53,8 +53,8 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
           </h2>
         </div>
 
-        {/* Filter Tabs with rounded-2xl tray on mobile, rounded-full on sm+ */}
-        <div className="w-full lg:w-auto flex flex-wrap items-center gap-1.5 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl sm:rounded-full border border-black/[0.04] dark:border-white/[0.06]">
+        {/* Filter Tabs: 2x2 wrap on compact mobile, single-row capsule on md+ */}
+        <div className="w-full lg:w-auto flex flex-wrap md:flex-nowrap items-center gap-1.5 p-1.5 bg-neutral-100/80 dark:bg-[#181A22] rounded-2xl md:rounded-full border border-black/[0.04] dark:border-white/[0.06] shrink-0">
           {filterTabs.map((tab) => (
             <motion.button
               key={tab.key}
@@ -62,7 +62,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setActiveFilter(tab.key)}
-              className={`relative flex-1 sm:flex-initial min-h-11 sm:min-h-9 px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors cursor-pointer ${
+              className={`relative flex-1 md:flex-initial min-h-11 md:min-h-9 px-3.5 md:px-4 py-2 rounded-xl md:rounded-full text-xs font-medium whitespace-nowrap flex items-center justify-center transition-colors select-none cursor-pointer ${
                 activeFilter === tab.key 
                   ? 'text-white dark:text-neutral-900' 
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
@@ -71,7 +71,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
               {activeFilter === tab.key && (
                 <motion.div
                   layoutId="active-work-filter"
-                  className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-xl sm:rounded-full shadow-sm"
+                  className="absolute inset-0 bg-neutral-900 dark:bg-white rounded-xl md:rounded-full shadow-sm"
                   transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                 />
               )}
