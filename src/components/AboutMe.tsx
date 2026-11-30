@@ -20,10 +20,10 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
         
         {/* Left Column: Pinned on desktop while Bento cards glide past */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5 lg:sticky lg:top-28 space-y-5 sm:space-y-6"
         >
           <div className="space-y-2.5 sm:space-y-3">
@@ -88,17 +88,17 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
           </div>
         </motion.div>
 
-        {/* Right Column: Bento Cards with opposing desktop parallax */}
-        <ParallaxLayer offset={-24} desktopOnly className="lg:col-span-7">
+        {/* Right Column: Bento Cards with compositor desktop parallax */}
+        <ParallaxLayer direction="up" desktopOnly className="lg:col-span-7">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           
           {/* Card 1: 120% Client Satisfaction & Efficiency Metric */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -4, scale: 1.01 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
             className="bg-white dark:bg-[#14151B] rounded-3xl p-5 sm:p-7 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none flex flex-col justify-between hover:shadow-xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.4)] transition-shadow duration-300 group cursor-default"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-5 sm:mb-6">
@@ -130,10 +130,10 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -5, scale: 1.01 }}
-            className="bg-neutral-100 dark:bg-[#181A22] rounded-3xl p-5 border border-black/[0.05] dark:border-white/[0.08] flex flex-col items-center justify-center text-center overflow-hidden relative group cursor-default hover:shadow-xl transition-all"
+            className="bg-neutral-100 dark:bg-[#181A22] rounded-3xl p-5 border border-black/[0.05] dark:border-white/[0.08] flex flex-col items-center justify-center text-center overflow-clip relative group cursor-default hover:shadow-xl transition-all"
           >
-            <div className="relative w-28 h-28 rounded-2xl overflow-hidden bg-neutral-300 dark:bg-neutral-700 mb-3 shadow-md ring-1 ring-inset ring-black/10 dark:ring-white/10">
-              <ParallaxMedia distance={22} scale={1.2}>
+            <div className="relative w-28 h-28 rounded-2xl overflow-clip bg-neutral-300 dark:bg-neutral-700 mb-3 shadow-md ring-1 ring-inset ring-black/10 dark:ring-white/10">
+              <ParallaxMedia>
                 <img
                   src="/images/fauzi-bimo-avatar.jpg"
                   alt="Fauzi Bimo Nugroho — UP PMPTSP Kelurahan Bintaro"
@@ -141,7 +141,7 @@ export const AboutMe: React.FC<AboutMeProps> = ({ onOpenBooking }) => {
                   height={360}
                   draggable={false}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] group-hover:scale-105 transition-transform duration-700 select-none"
+                  className="w-full h-full object-cover object-center contrast-[1.03] saturate-[1.04] sm:group-hover:scale-105 transition-transform duration-500 select-none"
                 />
               </ParallaxMedia>
             </div>

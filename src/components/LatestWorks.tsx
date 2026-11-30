@@ -36,12 +36,12 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
   return (
     <section id="works" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors">
       {/* Header with Title and Category Filters */}
-      <ParallaxLayer offset={-22} desktopOnly>
+      <ParallaxLayer direction="up" desktopOnly>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35 }}
           className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 gap-5 sm:gap-6"
         >
         <div className="space-y-2.5 sm:space-y-3">
@@ -83,20 +83,19 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
       </ParallaxLayer>
 
       {/* Responsive Grid: 1 col mobile, 2 col tablet, 3 col desktop */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-        <AnimatePresence mode="popLayout">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
+        <AnimatePresence mode="wait">
           {filteredProjects.map((work) => {
             const title = language === 'en' ? work.title.en : work.title.id;
             const shortDesc = language === 'en' ? work.shortDesc.en : work.shortDesc.id;
 
             return (
               <motion.div
-                layout
                 key={work.id}
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.28 }}
                 whileHover={{ y: -5, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 role="button"
@@ -108,17 +107,18 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                   }
                 }}
                 onClick={() => handleWorkClick(work)}
-                className="group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
+                className="group cursor-pointer rounded-3xl overflow-clip bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
               >
                 <div>
                   {/* Visual Header */}
-                  <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${work.bgTone} mb-4 sm:mb-5 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
-                    <div className="w-full h-full rounded-xl overflow-hidden">
-                      <ParallaxMedia distance={30} scale={1.22}>
+                  <div className={`relative rounded-2xl overflow-clip aspect-[4/3] ${work.bgTone} mb-4 sm:mb-5 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
+                    <div className="w-full h-full rounded-xl overflow-clip">
+                      <ParallaxMedia>
                         <img
                           src={work.image}
                           alt={title}
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
                       </ParallaxMedia>
@@ -126,8 +126,8 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
 
                     {/* Verified Domain Badge if present */}
                     {work.externalUrl && (
-                      <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 max-w-[calc(100%-2rem)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-lg border border-white/10 z-10">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                      <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 max-w-[calc(100%-2rem)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/80 text-white text-[10px] sm:text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-lg border border-white/10 z-10">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
                         <span className="truncate">{work.tag}</span>
                       </div>
                     )}
@@ -136,7 +136,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
                     <motion.div
                       whileHover={{ scale: 1.12, rotate: 45 }}
                       whileTap={{ scale: 0.9 }}
-                      className="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white z-10"
+                      className="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-neutral-100 z-10"
                     >
                       <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
                     </motion.div>
@@ -171,7 +171,7 @@ export const LatestWorks: React.FC<LatestWorksProps> = ({ onOpenBooking }) => {
             );
           })}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       {/* Interactive Work Description & Links Modal */}
       <WorkDetailModal

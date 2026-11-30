@@ -5,7 +5,6 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from 'motion/react';
 import { useApp } from '../context';
@@ -37,9 +36,8 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
   const shouldReduceMotion = useReducedMotion();
 
   const { scrollXProgress } = useScroll({ container: trackRef });
-  const smoothX = useSpring(scrollXProgress, { stiffness: 160, damping: 26, mass: 0.18 });
-  const imageSlideX = useTransform(smoothX, [0, 1], ['22px', '-22px']);
-  const progressBarScaleX = useTransform(smoothX, [0, 1], [0.35, 1]);
+  const imageSlideX = useTransform(scrollXProgress, [0, 1], ['14px', '-14px']);
+  const progressBarScaleX = useTransform(scrollXProgress, [0, 1], [0.35, 1]);
 
   const filteredAchievements =
     activeFilter === 'all'
@@ -128,12 +126,12 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
       className="py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-black/[0.06] dark:border-white/[0.08] overflow-x-clip transition-colors"
     >
       {/* Header Row with Title and Filters */}
-      <ParallaxLayer offset={-20} desktopOnly>
+      <ParallaxLayer direction="up" desktopOnly>
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-10 gap-5 sm:gap-6"
         >
           <div className="space-y-2.5">
@@ -203,7 +201,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
         </motion.div>
       </ParallaxLayer>
 
-      {/* Horizontally Swipeable / Draggable Showcase Rail with Horizontal + Vertical Parallax */}
+      {/* Horizontally Swipeable / Draggable Showcase Rail with Compositor Parallax */}
       <div
         ref={trackRef}
         onScroll={syncScrollControls}
@@ -215,7 +213,7 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
         }`}
       >
         <AnimatePresence mode="popLayout">
-          {filteredAchievements.map((item, idx) => {
+          {filteredAchievements.map((item) => {
             const title = language === 'en' ? item.title.en : item.title.id;
             const subtitle = language === 'en' ? item.subtitle.en : item.subtitle.id;
             const badge = language === 'en' ? item.badge.en : item.badge.id;
@@ -223,14 +221,12 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
 
             return (
               <motion.div
-                layout
                 key={item.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -5 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -248,13 +244,13 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                   setSelectedItem(item);
                   setDetailOpen(true);
                 }}
-                className="w-[84vw] sm:w-[400px] lg:w-[465px] shrink-0 snap-start group cursor-pointer rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 transition-shadow duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] bg-white dark:bg-[#14151B] border border-black/[0.05] dark:border-white/[0.08]"
+                className="w-[84vw] sm:w-[400px] lg:w-[465px] shrink-0 snap-start group cursor-pointer rounded-3xl overflow-clip flex flex-col justify-between p-4 sm:p-5 transition-shadow duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] bg-white dark:bg-[#14151B] border border-black/[0.05] dark:border-white/[0.08]"
               >
                 <div>
-                  {/* Visual Container with Horizontal + Vertical Dual Parallax */}
-                  <div className={`relative rounded-2xl overflow-hidden aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
-                    <div className="w-full h-full rounded-xl overflow-hidden">
-                      <ParallaxMedia distance={30} scale={1.24}>
+                  {/* Visual Container with Dual CSS Vertical + Drag Horizontal Parallax */}
+                  <div className={`relative rounded-2xl overflow-clip aspect-[4/3] ${item.bgColor} mb-4 flex items-center justify-center p-2.5 sm:p-3 transition-colors`}>
+                    <div className="w-full h-full rounded-xl overflow-clip">
+                      <ParallaxMedia>
                         <motion.div
                           style={shouldReduceMotion ? undefined : { x: imageSlideX }}
                           className="w-full h-full"
@@ -263,15 +259,16 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                             src={item.image}
                             alt={title}
                             loading="lazy"
+                            decoding="async"
                             draggable={false}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none"
+                            className="w-full h-full object-cover transition-transform duration-500 sm:group-hover:scale-105 select-none"
                           />
                         </motion.div>
                       </ParallaxMedia>
                     </div>
 
-                    {/* Category Badge */}
-                    <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 max-w-[calc(100%-2rem)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[10px] sm:text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-lg border border-white/10 z-10">
+                    {/* Category Badge (solid dark surface avoids expensive mobile backdrop-blur per scroll frame) */}
+                    <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 max-w-[calc(100%-2rem)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-black/80 text-white text-[10px] sm:text-[11px] font-medium tracking-wide flex items-center gap-1.5 shadow-lg border border-white/10 z-10">
                       {item.category === 'asn' ? (
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       ) : (
@@ -281,13 +278,9 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
                     </div>
 
                     {/* Floating circular action button (↗) */}
-                    <motion.div
-                      whileHover={{ scale: 1.12, rotate: 45 }}
-                      whileTap={{ scale: 0.9 }}
-                      className="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center backdrop-blur-sm shadow-md transition-colors group-hover:bg-[#000000] dark:group-hover:bg-white z-10"
-                    >
+                    <div className="absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-4 w-11 h-11 rounded-full bg-[#111111]/90 dark:bg-white/90 text-white dark:text-black flex items-center justify-center shadow-md transition-transform duration-200 group-hover:scale-105 z-10">
                       <ArrowUpRight className="w-5 h-5 text-white dark:text-black" />
-                    </motion.div>
+                    </div>
                   </div>
 
                   {/* Card Meta & Description */}

@@ -47,15 +47,15 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
           return (
             <ParallaxLayer
               key={item.id}
-              offset={idx === 1 ? -26 : 22}
+              direction={idx === 1 ? 'up' : 'down'}
               desktopOnly
               className="h-full"
             >
               <motion.article
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -5, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 role="button"
@@ -67,24 +67,25 @@ export const InsightsBlog: React.FC<InsightsBlogProps> = ({ onOpenBooking }) => 
                   }
                 }}
                 onClick={() => handleOpenArticle(item)}
-                className="h-full group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
+                className="h-full group cursor-pointer rounded-3xl overflow-clip bg-white dark:bg-[#14151B] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-5 flex flex-col justify-between shadow-[0_4px_24px_-4px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-2xl dark:hover:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-shadow duration-300"
               >
                 <div>
-                  {/* Image Thumbnail with scroll parallax & zoom */}
-                  <div className="rounded-2xl overflow-hidden aspect-[16/10] bg-neutral-100 dark:bg-neutral-800 mb-4 relative">
-                    <ParallaxMedia distance={30} scale={1.22}>
+                  {/* Image Thumbnail with pure-CSS scroll parallax */}
+                  <div className="rounded-2xl overflow-clip aspect-[16/10] bg-neutral-100 dark:bg-neutral-800 mb-4 relative">
+                    <ParallaxMedia>
                       <img
                         src={item.image}
                         alt={title}
                         loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     </ParallaxMedia>
-                  <span className="absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#14151B]/95 backdrop-blur-sm text-neutral-800 dark:text-neutral-200 shadow-sm border border-black/5 dark:border-white/10">
+                  <span className="absolute top-3 left-3 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#14151B]/95 text-neutral-800 dark:text-neutral-200 shadow-sm border border-black/5 dark:border-white/10">
                     {category}
                   </span>
                   {item.tag && (
-                    <span className="absolute bottom-3 right-3 text-[10px] font-medium px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-white shadow-sm">
+                    <span className="absolute bottom-3 right-3 text-[10px] font-medium px-2 py-0.5 rounded-md bg-black/80 text-white shadow-sm">
                       {item.tag}
                     </span>
                   )}

@@ -11,6 +11,9 @@ export const ClickEffect: React.FC = () => {
   const [ripples, setRipples] = useState<ClickRipple[]>([]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return;
@@ -21,7 +24,7 @@ export const ClickEffect: React.FC = () => {
         y: e.clientY,
       };
 
-      setRipples((prev) => [...prev.slice(-6), newRipple]);
+      setRipples((prev) => [...prev.slice(-4), newRipple]);
     };
 
     window.addEventListener('click', handleClick);
@@ -37,7 +40,7 @@ export const ClickEffect: React.FC = () => {
             initial={{ scale: 0.2, opacity: 0.7 }}
             animate={{ scale: 2.5, opacity: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
             onAnimationComplete={() => {
               setRipples((prev) => prev.filter((r) => r.id !== ripple.id));
             }}

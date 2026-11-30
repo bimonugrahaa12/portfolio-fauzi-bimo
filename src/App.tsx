@@ -5,7 +5,6 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { ClickEffect } from './components/ClickEffect';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ParallaxRibbon } from './components/ParallaxRibbon';
 import { AboutMe } from './components/AboutMe';
 import { ShowcaseCards } from './components/ShowcaseCards';
 import { JourneyTimeline } from './components/JourneyTimeline';
@@ -41,9 +40,6 @@ function AppContent() {
       <main className="flex-grow">
         {/* Hero Section */}
         <Hero onOpenBooking={handleOpenBooking} />
-
-        {/* Dual Scroll-Scrubbed Horizontal Parallax Ticker */}
-        <ParallaxRibbon />
 
         {/* About Me Section */}
         <AboutMe onOpenBooking={handleOpenBooking} />

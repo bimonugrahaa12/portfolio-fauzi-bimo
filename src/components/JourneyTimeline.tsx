@@ -105,7 +105,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
         </motion.div>
 
         {/* Right Column: Timeline Rows with smooth desktop depth */}
-        <ParallaxLayer offset={-20} desktopOnly className="lg:col-span-7">
+        <ParallaxLayer direction="up" desktopOnly className="lg:col-span-7">
           <div className="space-y-3.5 sm:space-y-4">
           {experiences.map((exp, idx) => {
             const isExpanded = expandedIndex === idx;
@@ -114,10 +114,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
               return (
                 <motion.div
                   key={exp.company}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.55, delay: idx * 0.06 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.35 }}
                   className="rounded-3xl bg-neutral-100/90 dark:bg-[#181A22] border border-black/[0.06] dark:border-white/[0.08] p-4 sm:p-6 space-y-4 shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-2.5">
@@ -142,19 +142,20 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
                     </div>
                   </div>
 
-                  {/* 3 Photos Strip: swipeable on mobile, 3-col grid on sm+, opposing scroll parallax */}
+                  {/* 3 Photos Strip: swipeable on mobile, 3-col grid on sm+, opposing CSS scroll parallax */}
                   <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 sm:grid sm:grid-cols-3 sm:gap-2.5 pt-1">
                     {exp.images?.map((imgUrl, i) => (
                       <motion.div
                         key={i}
-                        whileHover={{ scale: 1.04 }}
-                        className="w-[68vw] sm:w-auto shrink-0 snap-center aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shadow-inner"
+                        whileHover={{ scale: 1.03 }}
+                        className="w-[68vw] sm:w-auto shrink-0 snap-center aspect-[4/3] rounded-xl sm:rounded-2xl overflow-clip bg-neutral-200 dark:bg-neutral-800 shadow-inner"
                       >
-                        <ParallaxMedia distance={i === 1 ? -24 : 24} scale={1.22}>
+                        <ParallaxMedia reverse={i === 1}>
                           <img
                             src={imgUrl}
                             alt="Basket Rabu Bahagia - The Forum Sports Hub Bintaro"
                             loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                           />
                         </ParallaxMedia>
@@ -190,10 +191,10 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ onOpenBooking 
             return (
               <motion.div
                 key={exp.company}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.32 }}
                 role="button"
                 tabIndex={0}
                 aria-expanded={isExpanded}

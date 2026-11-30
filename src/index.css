@@ -159,3 +159,87 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Native GPU compositor scroll-driven parallax (zero JS frame overhead on mobile/desktop) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes parallax-media-y {
+      from { transform: translate3d(0, -24px, 0) scale(1.16); }
+      to { transform: translate3d(0, 24px, 0) scale(1.16); }
+    }
+
+    @keyframes parallax-media-y-reverse {
+      from { transform: translate3d(0, 22px, 0) scale(1.16); }
+      to { transform: translate3d(0, -22px, 0) scale(1.16); }
+    }
+
+    @keyframes parallax-banner-bg {
+      from { transform: translate3d(0, -44px, 0) scale(1.18); }
+      to { transform: translate3d(0, 44px, 0) scale(1.18); }
+    }
+
+    .parallax-media-track {
+      animation: parallax-media-y linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .parallax-media-track-reverse {
+      animation: parallax-media-y-reverse linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .parallax-banner-track {
+      animation: parallax-banner-bg linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @media (min-width: 1024px) {
+      @keyframes parallax-hero-left {
+        from { transform: translate3d(0, 0px, 0); }
+        to { transform: translate3d(0, 48px, 0); }
+      }
+
+      @keyframes parallax-hero-right {
+        from { transform: translate3d(0, 0px, 0); }
+        to { transform: translate3d(0, -48px, 0); }
+      }
+
+      @keyframes parallax-col-up {
+        from { transform: translate3d(0, 28px, 0); }
+        to { transform: translate3d(0, -28px, 0); }
+      }
+
+      @keyframes parallax-col-down {
+        from { transform: translate3d(0, -22px, 0); }
+        to { transform: translate3d(0, 22px, 0); }
+      }
+
+      .parallax-hero-left {
+        animation: parallax-hero-left linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 640px;
+      }
+
+      .parallax-hero-right {
+        animation: parallax-hero-right linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0px 640px;
+      }
+
+      .parallax-col-up {
+        animation: parallax-col-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+
+      .parallax-col-down {
+        animation: parallax-col-down linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
