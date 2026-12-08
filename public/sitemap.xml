@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://portfolio-fauzi-bimo.vercel.app/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <image:image>
       <image:loc>https://portfolio-fauzi-bimo.vercel.app/images/fauzi-bimo-portrait.jpg</image:loc>
     </image:image>
@@ -12,6 +12,15 @@
     </image:image>
     <image:image>
       <image:loc>https://portfolio-fauzi-bimo.vercel.app/images/fiba-3x3-match.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://portfolio-fauzi-bimo.vercel.app/images/jakevo-portal.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://portfolio-fauzi-bimo.vercel.app/images/oss-portal.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://portfolio-fauzi-bimo.vercel.app/images/basket-court.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
