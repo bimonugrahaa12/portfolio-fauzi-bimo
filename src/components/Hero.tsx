@@ -72,25 +72,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             </motion.div>
           </div>
 
-          {/* Huge Editorial Headline: "Hello" with fluid scale */}
-          <div className="space-y-3 sm:space-y-4 overflow-hidden">
-            <motion.h1
-              initial={shouldReduceMotion ? false : { y: 50, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(3.75rem,14vw,7.75rem)] font-normal tracking-tight text-neutral-900 dark:text-white leading-[0.95] select-none font-display cursor-default hover:tracking-normal transition-all duration-500"
+          {/* Editorial Entity-First Headline: "Fauzi Bimo Nugroho" as primary H1 */}
+          <div className="space-y-3 sm:space-y-4">
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-neutral-500 dark:text-neutral-400"
             >
               {t('heroGreeting')}
+            </motion.p>
+
+            <motion.h1
+              initial={shouldReduceMotion ? false : { y: 32, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[clamp(2.5rem,7.8vw,4.75rem)] font-medium tracking-tight text-neutral-900 dark:text-white leading-[1.03] font-display transition-colors"
+            >
+              {t('heroBioName')}
             </motion.h1>
-            
+
             <motion.p
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="text-[15px] sm:text-lg md:text-xl text-neutral-600 dark:text-neutral-300 font-normal leading-relaxed max-w-xl transition-colors"
             >
-              {t('heroBioPrefix')}
-              <span className="font-semibold text-neutral-900 dark:text-white">{t('heroBioName')}</span>
               {t('heroBioRole')}
               <FormattedText
                 text={t('heroBioCommunity')}
