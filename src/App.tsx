@@ -4,6 +4,7 @@ import { AppProvider } from './context/AppContext';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ClickEffect } from './components/ClickEffect';
 import { GlobalBackground } from './components/GlobalBackground';
+import { BasketballCourtGame } from './components/BasketballCourtGame';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutMe } from './components/AboutMe';
@@ -28,8 +29,11 @@ function AppContent() {
 
   return (
     <div className="min-h-dvh bg-[#F5F6F8] dark:bg-[#090B10] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative overflow-x-clip transition-colors duration-300">
-      {/* Global Civic Architectural Grid + Soft Ambient Glow + Fine Paper Grain */}
+      {/* Global Civic Architectural Grid + FIBA 3x3 Half-Court + Interactive Canvas */}
       <GlobalBackground />
+
+      {/* Desktop/PC Interactive Basketball Cursor + Hoop Scoring Mini-Game */}
+      <BasketballCourtGame />
 
       {/* Scroll Progress Bar with dark mode support */}
       <ScrollProgress />

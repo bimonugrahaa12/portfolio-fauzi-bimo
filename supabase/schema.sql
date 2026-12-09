@@ -84,3 +84,37 @@ ON public.testimonials
 FOR INSERT 
 TO anon, authenticated 
 WITH CHECK (true);
+
+
+-- 4. Tabel Leaderboard Mini-Game Ring Basket FIBA 3x3
+CREATE TABLE IF NOT EXISTS public.hoop_leaderboard (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    player_name TEXT NOT NULL CHECK (char_length(trim(player_name)) BETWEEN 2 AND 24),
+    score INTEGER NOT NULL CHECK (score >= 2 AND score <= 9999),
+    goals_made INTEGER NOT NULL DEFAULT 1 CHECK (goals_made >= 1 AND goals_made <= 5000),
+    best_streak INTEGER NOT NULL DEFAULT 1 CHECK (best_streak >= 1 AND best_streak <= 5000),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_hoop_leaderboard_rank
+ON public.hoop_leaderboard (score DESC, goals_made DESC, created_at ASC);
+
+ALTER TABLE public.hoop_leaderboard ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Allow public read hoop_leaderboard"
+ON public.hoop_leaderboard
+FOR SELECT
+TO anon, authenticated
+USING (true);
+
+CREATE POLICY "Allow public insert hoop_leaderboard"
+ON public.hoop_leaderboard
+FOR INSERT
+TO anon, authenticated
+WITH CHECK (
+    char_length(trim(player_name)) BETWEEN 2 AND 24
+    AND score >= 2
+    AND score <= 9999
+    AND goals_made >= 1
+    AND best_streak >= 1
+);

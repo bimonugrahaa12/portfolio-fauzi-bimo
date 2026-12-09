@@ -144,6 +144,24 @@ export const ShowcaseCards: React.FC<ShowcaseCardsProps> = () => {
             <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
               {t('achSubtitle')}
             </p>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <div className="hidden lg:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 dark:bg-orange-400/10 border border-orange-500/20 text-[11px] font-medium text-orange-700 dark:text-orange-300">
+                <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" aria-hidden="true" />
+                <span>
+                  {language === 'en'
+                    ? 'Interactive 3×3 Hoop active here — hold click & release to shoot!'
+                    : 'Mini-game FIBA 3×3 aktif di sini — tahan klik & lepas untuk tembak ke ring!'}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('open-hoop-leaderboard'))}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-[11px] font-semibold hover:opacity-90 active:scale-[0.97] transition-all cursor-pointer shadow-xs"
+              >
+                <Trophy className="w-3 h-3 text-amber-400 dark:text-orange-500" />
+                <span>{language === 'en' ? 'Top Shooters Leaderboard' : 'Lihat Papan Peringkat'}</span>
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-3 shrink-0">

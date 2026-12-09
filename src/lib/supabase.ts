@@ -24,6 +24,150 @@ export const supabase = isSupabaseConfigured
 // Local fallback storage keys for zero-error resiliency
 const LOCAL_STORAGE_CONSULTATIONS = 'fbn_consultations_v1';
 const LOCAL_STORAGE_RSVPS = 'fbn_basketball_rsvps_v1';
+const LOCAL_STORAGE_LEADERBOARD = 'fbn_hoop_leaderboard_v1';
+
+export interface HoopLeaderboardEntry {
+  id: string;
+  playerName: string;
+  score: number;
+  goalsMade: number;
+  bestStreak: number;
+  createdAt: string;
+}
+
+function readLocalLeaderboard(): HoopLeaderboardEntry[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_LEADERBOARD);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as HoopLeaderboardEntry[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function sortLeaderboard(list: HoopLeaderboardEntry[]): HoopLeaderboardEntry[] {
+  return [...list]
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.goalsMade !== a.goalsMade) return b.goalsMade - a.goalsMade;
+      return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    })
+    .slice(0, 12);
+}
+
+export async function fetchHoopLeaderboard(): Promise<{
+  entries: HoopLeaderboardEntry[];
+  source: 'supabase' | 'local';
+}> {
+  if (supabase && isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('hoop_leaderboard')
+        .select('id, player_name, score, goals_made, best_streak, created_at')
+        .order('score', { ascending: false })
+        .order('goals_made', { ascending: false })
+        .order('created_at', { ascending: true })
+        .limit(12);
+
+      if (!error && data) {
+        return {
+          source: 'supabase',
+          entries: data.map((row) => ({
+            id: String(row.id),
+            playerName: String(row.player_name),
+            score: Number(row.score),
+            goalsMade: Number(row.goals_made),
+            bestStreak: Number(row.best_streak),
+            createdAt: String(row.created_at),
+          })),
+        };
+      }
+    } catch {
+      // Fall through cleanly to local leaderboard
+    }
+  }
+
+  return {
+    source: 'local',
+    entries: sortLeaderboard(readLocalLeaderboard()),
+  };
+}
+
+export async function submitHoopScore(payload: {
+  playerName: string;
+  score: number;
+  goalsMade: number;
+  bestStreak: number;
+}): Promise<{
+  success: boolean;
+  entry?: HoopLeaderboardEntry;
+  source: 'supabase' | 'local';
+  message?: string;
+}> {
+  const cleanName = payload.playerName.trim().replace(/\s+/g, ' ').slice(0, 24);
+  if (cleanName.length < 2) {
+    return { success: false, source: 'local', message: 'Nama minimal 2 huruf.' };
+  }
+  if (payload.score < 2) {
+    return { success: false, source: 'local', message: 'Cetak minimal 1 gol terlebih dahulu.' };
+  }
+
+  if (supabase && isSupabaseConfigured) {
+    try {
+      const { data, error } = await supabase
+        .from('hoop_leaderboard')
+        .insert([
+          {
+            player_name: cleanName,
+            score: Math.min(9999, Math.round(payload.score)),
+            goals_made: Math.max(1, Math.round(payload.goalsMade)),
+            best_streak: Math.max(1, Math.round(payload.bestStreak)),
+          },
+        ])
+        .select('id, player_name, score, goals_made, best_streak, created_at')
+        .single();
+
+      if (!error && data) {
+        return {
+          success: true,
+          source: 'supabase',
+          entry: {
+            id: String(data.id),
+            playerName: String(data.player_name),
+            score: Number(data.score),
+            goalsMade: Number(data.goals_made),
+            bestStreak: Number(data.best_streak),
+            createdAt: String(data.created_at),
+          },
+        };
+      }
+    } catch {
+      // Fallback gracefully to local storage
+    }
+  }
+
+  const localEntry: HoopLeaderboardEntry = {
+    id: `local-${Date.now()}`,
+    playerName: cleanName,
+    score: Math.round(payload.score),
+    goalsMade: Math.max(1, Math.round(payload.goalsMade)),
+    bestStreak: Math.max(1, Math.round(payload.bestStreak)),
+    createdAt: new Date().toISOString(),
+  };
+  const updated = sortLeaderboard([localEntry, ...readLocalLeaderboard()]);
+  try {
+    localStorage.setItem(LOCAL_STORAGE_LEADERBOARD, JSON.stringify(updated));
+  } catch {
+    // Ignore storage quota errors
+  }
+
+  return {
+    success: true,
+    source: 'local',
+    entry: localEntry,
+  };
+}
 
 function saveLocalRecord<T>(storageKey: string, item: T): void {
   const existing = JSON.parse(localStorage.getItem(storageKey) || '[]') as T[];
