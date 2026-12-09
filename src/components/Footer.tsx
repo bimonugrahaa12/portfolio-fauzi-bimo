@@ -25,13 +25,26 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
     <footer
       className="bg-[#0E0F12] dark:bg-[#07080A] text-white pt-16 sm:pt-24 pb-[calc(2.5rem+env(safe-area-inset-bottom))] border-t border-white/5 relative overflow-clip transition-colors"
     >
+      {/* Matching subtle architectural grid fading down inside footer */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 0%, #000 35%, transparent 100%)',
+          maskImage: 'radial-gradient(ellipse 85% 75% at 50% 0%, #000 35%, transparent 100%)',
+        }}
+      />
+
       {/* Static GPU-free soft top radial glow */}
       <div
         aria-hidden="true"
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[380px] sm:w-[640px] h-[220px] sm:h-[280px] pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.06), transparent 70%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.12), rgba(255,255,255,0.04) 45%, transparent 72%)',
         }}
       />
 

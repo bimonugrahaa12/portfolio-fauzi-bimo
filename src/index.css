@@ -18,7 +18,7 @@
   }
 
   body {
-    background-color: #F7F7F8;
+    background-color: #F5F6F8;
     color: #111111;
     font-family: var(--font-sans);
     overflow-x: clip;
@@ -57,7 +57,7 @@
   }
 
   .dark body, html.dark body {
-    background-color: #0A0B0E;
+    background-color: #090B10;
     color: #EDEDF0;
   }
 
@@ -240,6 +240,45 @@ html.dark ::-webkit-scrollbar-thumb:hover {
         animation-timeline: view();
         animation-range: entry 0% exit 100%;
       }
+    }
+  }
+}
+
+/* Global Civic Architectural Grid + Fine Editorial Paper Grain */
+.bg-civic-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    radial-gradient(circle, rgba(30, 58, 138, 0.14) 1.25px, transparent 1.25px);
+  background-size: 56px 56px, 56px 56px, 224px 224px;
+  background-position: -1px -1px, -1px -1px, -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 38%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 38%, #000 58%, transparent 100%);
+}
+
+.dark .bg-civic-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(circle, rgba(147, 197, 253, 0.18) 1.25px, transparent 1.25px);
+}
+
+.bg-editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes bg-grid-drift {
+      from { transform: translate3d(0, 0px, 0); }
+      to { transform: translate3d(0, -56px, 0); }
+    }
+
+    .bg-civic-drift {
+      animation: bg-grid-drift linear both;
+      animation-timeline: scroll(root);
     }
   }
 }

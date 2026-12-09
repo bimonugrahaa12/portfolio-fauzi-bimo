@@ -27,14 +27,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
       id="home"
       className="relative min-h-[calc(100dvh-0.5rem)] lg:min-h-[90dvh] flex flex-col justify-between pt-[calc(5.25rem+env(safe-area-inset-top))] sm:pt-[calc(6.5rem+env(safe-area-inset-top))] lg:pt-24 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-clip"
     >
-      {/* Zero-cost CSS radial ambient tints (replaces heavy animated blur filters) */}
+      {/* Subtle focal spotlight harmonizing with GlobalBackground architectural grid */}
       <div
         aria-hidden="true"
-        className="absolute -top-10 -right-10 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] bg-[radial-gradient(circle,rgba(212,212,216,0.38)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.06)_0%,transparent_70%)] pointer-events-none rounded-full"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 -left-12 w-[280px] sm:w-[440px] h-[280px] sm:h-[440px] bg-[radial-gradient(circle,rgba(214,211,209,0.35)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(255,255,255,0.03)_0%,transparent_70%)] pointer-events-none rounded-full"
+        className="absolute -top-8 right-0 w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] bg-[radial-gradient(circle,rgba(30,64,175,0.06)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(59,130,246,0.09)_0%,transparent_70%)] pointer-events-none rounded-full"
       />
 
       {/* Main Grid: Left Typography & Counters | Right Portrait Cutout */}

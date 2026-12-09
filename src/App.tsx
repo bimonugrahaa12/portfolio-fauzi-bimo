@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { AppProvider } from './context/AppContext';
 import { ScrollProgress } from './components/ScrollProgress';
 import { ClickEffect } from './components/ClickEffect';
+import { GlobalBackground } from './components/GlobalBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutMe } from './components/AboutMe';
@@ -26,7 +27,10 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F7F7F8] dark:bg-[#0A0B0E] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative overflow-x-clip transition-colors duration-300">
+    <div className="min-h-dvh bg-[#F5F6F8] dark:bg-[#090B10] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative overflow-x-clip transition-colors duration-300">
+      {/* Global Civic Architectural Grid + Soft Ambient Glow + Fine Paper Grain */}
+      <GlobalBackground />
+
       {/* Scroll Progress Bar with dark mode support */}
       <ScrollProgress />
 
@@ -37,7 +41,7 @@ function AppContent() {
       <Navbar onOpenBooking={handleOpenBooking} />
 
       {/* Main Content Sections with bilingual and dark mode support */}
-      <main className="flex-grow">
+      <main className="relative z-10 flex-grow">
         {/* Hero Section */}
         <Hero onOpenBooking={handleOpenBooking} />
 
@@ -61,7 +65,9 @@ function AppContent() {
       </main>
 
       {/* Dark Footer with copyable email & social links */}
-      <Footer onOpenBooking={handleOpenBooking} />
+      <div className="relative z-10">
+        <Footer onOpenBooking={handleOpenBooking} />
+      </div>
 
       {/* Interactive Supabase Consultation & Basketball RSVP Modal */}
       <BookingModal
