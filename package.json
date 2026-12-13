@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:normal": "vite --mode normal",
+    "dev:500": "vite --mode server500",
     "build": "tsc -b && vite build",
+    "build:normal": "tsc -b && vite build --mode normal",
+    "build:500": "tsc -b && vite build --mode server500",
     "lint": "oxlint",
     "preview": "vite preview"
   },

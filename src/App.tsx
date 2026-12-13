@@ -17,16 +17,10 @@ import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ServerError500 } from './components/ServerError500';
-
-/**
- * Active Server 500 Maintenance / Offline Switch:
- * Set VITE_SERVER_DOWN=false in Vercel Environment Variables (or change FORCE_SERVER_500 to false)
- * to restore normal portfolio mode anytime.
- */
-const FORCE_SERVER_500 = import.meta.env.VITE_SERVER_DOWN !== 'false';
+import { IS_SERVER_500_MODE } from './config/serverMode';
 
 function isError500Route(): boolean {
-  if (FORCE_SERVER_500) return true;
+  if (IS_SERVER_500_MODE) return true;
   if (typeof window === 'undefined') return false;
   const path = window.location.pathname.replace(/\/+$/, '');
   const params = new URLSearchParams(window.location.search);
@@ -48,7 +42,7 @@ function AppContent() {
   if (showServerError) {
     return (
       <ServerError500
-        isServerOffline={FORCE_SERVER_500}
+        isServerOffline={IS_SERVER_500_MODE}
         onRetry={() => {
           window.history.replaceState({}, '', '/');
           setShowServerError(false);
