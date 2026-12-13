@@ -15,17 +15,42 @@ import { LatestWorks } from './components/LatestWorks';
 import { InsightsBlog } from './components/InsightsBlog';
 import { Footer } from './components/Footer';
 import { BookingModal } from './components/BookingModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { ServerError500 } from './components/ServerError500';
+
+function isError500Route(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const params = new URLSearchParams(window.location.search);
+  return path === '/500' || params.get('error') === '500';
+}
 
 function AppContent() {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [bookingTab, setBookingTab] = useState<'consultation' | 'basketball'>('consultation');
   const [bookingSession, setBookingSession] = useState(0);
+  const [showServerError, setShowServerError] = useState<boolean>(() => isError500Route());
 
   const handleOpenBooking = (type: 'consultation' | 'basketball' = 'consultation') => {
     setBookingTab(type);
     setBookingSession((prev) => prev + 1);
     setBookingModalOpen(true);
   };
+
+  if (showServerError) {
+    return (
+      <ServerError500
+        onRetry={() => {
+          window.history.replaceState({}, '', '/');
+          setShowServerError(false);
+        }}
+        onGoHome={() => {
+          window.history.replaceState({}, '', '/');
+          setShowServerError(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-dvh bg-[#F5F6F8] dark:bg-[#090B10] text-[#111111] dark:text-[#EDEDF0] flex flex-col selection:bg-[#111111] dark:selection:bg-white selection:text-white dark:selection:text-black relative overflow-x-clip transition-colors duration-300">
@@ -88,7 +113,9 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider>
-        <AppContent />
+        <ErrorBoundary>
+          <AppContent />
+        </ErrorBoundary>
       </AppProvider>
     </MotionConfig>
   );
