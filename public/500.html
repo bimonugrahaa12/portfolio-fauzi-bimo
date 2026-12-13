@@ -159,7 +159,16 @@
       }
 
       @media (max-width: 640px) {
-        .card { padding: 24px 20px; }
+        header { padding: calc(16px + env(safe-area-inset-top)) 16px 0; }
+        main { padding: 20px 14px; }
+        .shell { padding: 6px; border-radius: 26px; }
+        .card { padding: 22px 18px; border-radius: 20px; }
+        .actions { flex-direction: column; }
+        .btn-primary, .btn-secondary { width: 100%; }
+        .chips { display: grid; grid-template-columns: 1fr 1fr; }
+        .chip.email { grid-column: 1 / -1; justify-content: center; }
+        .chip { display: inline-flex; justify-content: center; align-items: center; min-height: 40px; border-radius: 12px; }
+        footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
       }
 
       .status-pill {
@@ -332,7 +341,7 @@
           <div class="contact-strip">
             <p class="contact-label">Butuh konsultasi perizinan atau koordinasi komunitas sekarang?</p>
             <div class="chips">
-              <a class="chip" href="mailto:bimonugroho.12jan@gmail.com">bimonugroho.12jan@gmail.com</a>
+              <a class="chip email" href="mailto:bimonugroho.12jan@gmail.com">bimonugroho.12jan@gmail.com</a>
               <a class="chip" href="https://jakevo.jakarta.go.id" target="_blank" rel="noopener noreferrer">JAKEVO DKI ↗</a>
               <a class="chip" href="https://oss.go.id" target="_blank" rel="noopener noreferrer">OSS-RBA ↗</a>
             </div>
